@@ -8,7 +8,7 @@ def exercise(app, folder):
     onset=next(i/32 for i in range(0,len(audio),640)
                if sum(map(abs,array.array('h',audio[i:i+640])))>=320*120)
     reference=Path('examples/train.txt').read_text().strip()
-    assert sp.check_output([app,'--version'],cwd=folder,text=True).strip()=='NamakASR 2.4.1 Live'
+    assert sp.check_output([app,'--version'],cwd=folder,text=True).strip()=='NamakASR 2.4.2 Live'
     p=sp.Popen([app,'--live'],cwd=folder,stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.PIPE)
     assert p.stderr.readline().startswith(b'Listening')
     start=time.perf_counter()

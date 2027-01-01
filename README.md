@@ -1,149 +1,63 @@
-<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/namakasr-live-2.4.1.svg" width="100%" alt="NamakASR 2.4.1 · Turn English speech into text."></a>
+# NamakASR 2.4.2 Live
 
-<p align="center">
-  <a href="https://github.com/novatsingh/NamakASR/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/novatsingh/NamakASR?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
-  <a href="https://github.com/novatsingh/NamakASR/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/novatsingh/NamakASR/test.yml?branch=main&amp;style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
-  <a href="https://github.com/novatsingh/NamakASR/releases"><img alt="Release downloads" src="https://img.shields.io/github/downloads/novatsingh/NamakASR/total?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-23513d?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
-</p>
+NamakASR transcribes English speech on your device. It runs the quantized **SpeedASR 65M** checkpoint. This project builds the inference engine, segmentation, scheduling and apps around that model. The original model weights were trained upstream.
 
-<p align="center"><a href="https://novatsingh.github.io/Namak/#listen"><strong>Try live dictation ↗</strong></a> · <a href="#quick-start">Quick start</a> · <a href="https://github.com/novatsingh/NamakASR/releases/latest">Downloads</a> · <a href="#measurements">Benchmarks</a> · <a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://colab.research.google.com/github/novatsingh/NamakASR/blob/main/demo.ipynb">Colab</a></p>
+[Listen to a reader](examples/bells.mp3) · [Check the transcript](examples/README.md) · [Try live dictation](https://novatsingh.github.io/Namak/#listen)
 
-**NamakASR** brings automatic speech recognition to Windows, macOS, Android, Linux and the browser.
-
-Transcribe English speech as you talk. [Open Namak Lab](https://novatsingh.github.io/Namak/#listen) and choose **Start live** for on-device dictation. The browser loads a 70 MB model on demand. You can try **Live sample** without granting microphone access.
-
-Live mode processes microphone audio locally. The separate **Transcribe** button for completed clips sends audio to a public Hugging Face Space. Use an offline app for private material.
-
-[▶ Listen to the 4.6 second sample](https://raw.githubusercontent.com/novatsingh/namakasr/main/examples/train.wav) &nbsp; · &nbsp; [View the expected transcript](examples/train.txt)
-
-> The train leaves at seven in the morning. Please meet me at the station.
-
-## New in 2.4 Live
-
-Windows, macOS and Android now support microphone dictation. The current phrase can change until you pause or stop. The decoder restores capitalization and punctuation. The 65M English model and Linux inference binaries are unchanged. Namak 0.31.0 compiles the live scheduler for the native apps and browser.
-
-A warm Linux replay of 40 prefixes measured **256.8 ms** median from detected activity to first draft and **530.5 ms** from the beginning of the recording. The first word matched the reference in 21 of 40 initial drafts. Early text is provisional. [Method, scope and device instructions](docs/streaming.md) · [Raw measurements](docs/live24.json)
+In the audiobook sample the reader says “wending their way.” On Linux, the recognizer wrote “winding their way.” The separate train announcement is synthetic audio from NamakTTS. We use it to catch changes in the decoder.
 
 ## Quick start
 
-Download the file for your device. **Windows, Mac and Android packages include the model** and work offline without Python or an account.
+Download the [latest package for your device](https://github.com/novatsingh/NamakASR/releases/latest). Extract the entire folder. The model is included.
 
-| Device | Download | First run |
+| Device | Dictate | Transcribe a file |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/NamakASR-2.4.1-Windows-x64.zip) | Extract the entire folder and double-click `Live.cmd`. |
-| Mac with Apple Silicon or Intel | [Universal ZIP](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/NamakASR-2.4.1-macOS-Universal.zip) | Extract the folder and open `Live.command`. |
-| Android 8+ · ARM64 or x86-64 | [Android APK](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/NamakASR-2.4.1-Android.apk) | Install the preview, open NamakASR and tap **Start dictation**. |
-| Linux x86-64-v3 | [Optimized build](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/NamakASR-2.4.1-Linux-x64.tar.gz) | Extract and run `./namakasr --demo` inside the folder. [Dependencies](#linux-setup) |
+| Windows x64 | Open `Live.cmd` | Drop a recording onto `Start.cmd` |
+| macOS, Apple Silicon or Intel | Open `Live.command` | Run `./namakasr input.wav result.txt` |
+| Android 8+, ARM64 or x86-64 | Tap **Start dictation** | Tap **Choose audio** |
+| Linux x86-64-v3 | [Pipe microphone audio](docs/streaming.md) | Run `./namakasr input.wav` |
 
-[Checksums](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/SHA256SUMS.txt) · [Android screenshot](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/preview.png) · [Build and test results](https://github.com/novatsingh/NamakASR/actions/workflows/native.yml)
+Press Enter to finish desktop dictation. Wait for a final phrase before copying the result. Use a fresh output filename. The file reader accepts 16 kHz mono PCM16 WAV and MPEG-1 Layer III MP3.
 
-<p align="center"><img src="https://github.com/novatsingh/NamakASR/releases/download/v2.4.1/preview.png" width="260" alt="NamakASR Android emulator screenshot from the 2.4.1 release test"></p>
+Windows builds are unsigned. The Mac app has an ad hoc signature. Android previews use temporary signing keys. Save transcripts before uninstalling an older preview.
 
-### Use your own audio
-
-On Android, tap **Choose audio** and select a compatible file. Tap **Transcribe selected audio** and save the transcript. All processing stays on the device.
-
-On Windows or macOS, open a terminal in the extracted folder. Supply a mono 16 kHz PCM16 WAV or MPEG-1 Layer III MP3 and a new output filename. The result is a plain text transcript.
-
-```sh
-./namakasr recording.wav transcript.txt
-```
-
-Long files are split at quiet points. Review the transcript for errors, especially near pauses. Keep the data files alongside the executable. Windows also supports dragging your input onto `Start.cmd`.
-
-<details>
-<summary>Supported systems, signing and test coverage</summary>
-
-- Windows x64 and Apple Silicon macOS passed native sample tests. The Mac binary also includes an Intel slice. The minimum macOS target is 11.
-- The APK passed its sample test in an Android 15 x86-64 emulator. ARM64 is included. Physical Android devices and Intel Macs have not been tested.
-- The Windows binary is unsigned. The Mac executable has an ad hoc signature and is not notarized. Your system may flag or block the download. Review the [source and build instructions](docs/portable.md) before using the preview.
-- This Android preview uses a temporary signing certificate. Save your results before uninstalling. An update signed with another certificate will require a fresh install.
-- The desktop and Android builds use portable CPU code. Linux-specific options and benchmark numbers below apply to the optimized build. Colab runs remotely.
-
-</details>
-
-On Windows and Mac, press Enter to finish dictation. The Start launchers still handle files. The Android preview installs alongside 2.3.0.
+**Browser privacy** — Live dictation runs locally after the 70 MB download. The separate **Transcribe** button sends a completed clip to a public Hugging Face Space. Use the offline apps for private conversations.
 
 ## Linux setup
 
-
-On Ubuntu 24.04 or Debian 13, install the dependencies once. The setup command downloads and verifies the **69.9 MB English model**. Subsequent transcriptions work offline.
+On Ubuntu 24.04 or Debian 13, install the dependencies and fetch the verified model once.
 
 ```sh
-sudo apt-get update
-sudo apt-get install -y git python3 make libdeflate0 libgomp1
-git clone --depth 1 https://github.com/novatsingh/namakasr.git
-cd namakasr
+sudo apt-get install git python3 make libdeflate0 libgomp1
+git clone --depth 1 https://github.com/novatsingh/NamakASR.git
+cd NamakASR
 make setup
-./namakasr --demo
-```
-
-You should see the sentence above. The launcher picks the optimized engine on compatible AMD CPUs and the AVX2 build on other x86-64-v3 machines. To force the compatibility build, use `NAMAKASR_COMPAT=1 ./namakasr --demo`.
-
-## Live and batch input on Linux
-
-```sh
+./namakasr examples/bells.mp3
 ./namakasr --live examples/train.wav
-./namakasr --batch examples/train.wav examples/train.wav
 ```
 
-Keep the latest partial for each phrase. Commit the text once when `final` is true. [Connect a microphone and handle revisions](docs/streaming.md).
+In a live application, replace the open draft on each update. Append it to the transcript only when `final` is true. File playback through the CLI runs as fast as the CPU allows. See [the event format, batch mode and microphone setup](docs/streaming.md).
 
-## Advanced Linux options
+## How soon can you trust the first word?
 
-```sh
-./namakasr recording.wav > transcript.txt
-./namakasr recording.mp3
-./namakasr --warm examples/train.wav examples/train.wav
-```
+We replayed [33 complete recordings](docs/dev-other.json), one per speaker from LibriSpeech dev-other. None of the speakers were in the 40-clip activity tuning set. The initial word was correct in **20 of 33** recordings. It eventually settled on the correct word in **31 of 33**.
 
-- File mode accepts mono 16 kHz PCM16 WAV or MPEG-1 Layer III MP3 up to one hour and 256 MiB. Convert other formats with `ffmpeg -i input.m4a -ac 1 -ar 16000 -c:a pcm_s16le recording.wav`.
-- Warm mode keeps the model loaded. It receives complete WAV clips up to 18 seconds and returns one JSON record per request. Without filenames, enter a path per line. It measures final transcription time after audio is available.
-- Set `NAMAK_THREADS` between 1 and 16 to control the long-file pool. The default is nine. Short requests use up to six threads.
-- Long audio uses pause shortening. Set `NAMAKASR_KEEP_PAUSES=1` if quiet speech goes missing. Review important transcripts. Non-speech may produce words.
+| Linux replay on AMD EPYC 9V74 | Median | p95 | Samples |
+| --- | ---: | ---: | ---: |
+| Recording start to first nonempty text | 659.0 ms | 853.4 ms | 33 |
+| Recording start to stable correct first word | 734.2 ms | 1353.6 ms | 31 |
+| Final audio sample to drained stream | 50.8 ms | 139.5 ms | 33 |
 
-## Historical file benchmarks
+The stable-word latency excludes recordings that never settled on the right word. We measured a warm worker with prerecorded audio. Microphone drivers, model loading and screen updates add costs. [Method and limitations](docs/streaming.md#complete-utterance-replay)
 
-Both versions ran on the same AMD EPYC 9V74 host and used the identical 69,877,120-byte model. The full LibriSpeech test-clean comparison preserves all 2,620 utterance boundaries. The separate 11-second and long-file tests follow our earlier workload definitions.
+In the earlier [40-clip development check](docs/streaming.md#latency-check), the first draft arrived a median 256.8 ms after detected activity, or 530.5 ms from recording start. Only 21 of the 40 drafts began with the correct word. Those clips were also used to tune activity detection.
 
-| Measurement | 2.2 Fast | 2.3 Fast |
-| --- | ---: | ---: |
-| Word error rate · all 2,620 clips | 2.5855% | 2.5987% |
-| Word edits · 53,027 words | 1,371 | 1,378 |
-| Serial requests · all clips | 173.9× | 178.4× |
-| Nine independent workers · all clips | 682.6× | 662.6× |
-| Long files · median throughput | 577.1× | 592.5× |
-| Warm 11 s clip · median | 57.2 ms | 50.7 ms |
-| Warm 11 s clip · p95 | 83.3 ms | 72.1 ms |
+For completed recordings, the [2.3 file benchmark](docs/fast23.md) measured 2.5987% word error on 2,620 LibriSpeech test-clean clips. That result describes read English with the existing Linux engine. It cannot predict the accuracy of an unfinished phrase in a noisy room.
 
-The 2.3 engine made seven more word edits on this set. Results describe read English on one Linux CPU. Short requests, parallel throughput, long files and live microphone delay measure different things.
+## Test and rebuild
 
-[Methods, targets and raw results](docs/fast23.md) · [2.2 results by speaker](docs/full22.json) · [2.3 results by speaker](docs/full23.json) · [Historical 2.1 comparison](docs/benchmark.md)
+Run `make test` and `NAMAKASR_COMPAT=1 make test` after setup. The Linux launcher selects the optimized engine on compatible AMD processors. The historical `namakssr` filenames and launcher remain for compatibility with existing scripts and benchmark checksums. Some legacy worker diagnostics use that earlier name.
 
-## How it works
+Rebuild with GCC 14 using `bash build.sh` or `bash build.sh --compat`. The Linux tensor and segment code uses pinned Namak 0.31. The [portable scheduler](docs/portable.md) uses the Namak 0.38 standalone header exporter. For offline builds supply `NAMAK_ARCHIVE` for the [0.31 release ZIP](https://github.com/novatsingh/Namak/releases/tag/v0.31.0) and `NAMAK_HEADER_ARCHIVE` for the [pinned 0.38 source ZIP](https://codeload.github.com/novatsingh/Namak/zip/96e82b3bd74c66aa9cf5fd7d9de93fed590bc127). The build verifies both archives.
 
-```mermaid
-flowchart LR
-    A[Audio] --> B[16 kHz mono PCM]
-    B --> C[Segment planner]
-    C --> D[SpeedASR Q8]
-    D --> E[Decode and merge]
-    E --> F[Transcript]
-```
-
-## Test or rebuild
-
-```sh
-make test
-NAMAKASR_COMPAT=1 make test
-python3 bench/check.py --compat
-```
-
-To rebuild with GCC 14, use `bash build.sh --compat` for x86-64-v3 or `bash build.sh` for Zen 4. The build downloads and verifies Namak 0.31.0. For offline use, set `NAMAK_ARCHIVE` to the original [compiler ZIP](https://github.com/novatsingh/Namak/releases/download/v0.31.0/Namak-0.31.0.zip). The engine reuses the SpeedASR checkpoint without further training.
-
-See [MIT terms](LICENSE) for original code, [model terms](licenses/SpeedASR.txt), [third-party attribution](NOTICE) and [contribution guidelines](CONTRIBUTING.md).
-
----
-
-**Explore the Namak projects** &nbsp; [Namak](https://github.com/novatsingh/namak) &nbsp; · &nbsp; [NamakTTS](https://github.com/novatsingh/namaktts) &nbsp; · &nbsp; **NamakASR Live**
+[Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT code](LICENSE) · [Model license](licenses/SpeedASR.txt) · [Audio credits](NOTICE)

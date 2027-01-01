@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.2 Live
+
+- Generate the portable scheduler through the Namak 0.38 header interface and check 6,400 boundary cases.
+- Add an audiobook sample and measure time to a stable first word on a separate set of speakers.
+- Check the installed Android version. Keep the model and existing Linux benchmark binaries.
+
 ## 2.4.1 Live
 
 - Adopted the name NamakASR across the desktop apps, Android preview, browser, releases and documentation.

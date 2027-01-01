@@ -52,3 +52,9 @@ Run `python3 bench/live24.py /path/to/LibriSpeech/test-clean` with ffmpeg on an 
 | First 20 ms block with mean absolute PCM16 level at least 120 | 256.8 ms | 38/40 |
 
 The activity threshold approximates speech onset. The median delay from the end of the audio in that draft to receiving its text was 14.1 ms. Only 21/40 first drafts began with the reference word, comparing lowercase English letters. Two drafts both began correctly and arrived within 300 ms of recording start. A draft can change substantially. These figures do not measure final accuracy or guarantee sub-300 ms latency on a device. Silence, environmental noise, short words and processing speed can change the outcome.
+
+## Complete utterance replay
+
+Run `python3 bench/replay.py /path/to/LibriSpeech/dev-other` on Linux with FFmpeg, the verified model and an AVX-512 VNNI host. [Raw results](dev-other.json) include the transcript and reference for the first lexicographically sorted recording per speaker. The script rejects overlap with the 40 speakers used to tune the activity detector. This is a separate developer-run check on read English. We did not retrain the checkpoint or tune the detector on these results.
+
+The benchmark feeds complete recordings in 20 ms blocks paced against a monotonic clock. The worker receives one silent warm-up. The first timestamp includes leading silence and can be a draft or final event. The stable timestamp is the earliest update after which the first English word remains correct through the final event. Stable latency is conditional on eventual success. The last timer starts at the scheduled end of the recording and includes any processing backlog and the final flush. It does not measure endpoint delay after a person stops speaking midstream. The p95 uses nearest rank. The [MP3 demo](../examples/README.md) is a separate conversion of one reading. The benchmark decodes the original FLAC.

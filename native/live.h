@@ -57,7 +57,7 @@ static int live_feed(const short *pcm16,int preview){
     meter(live.level[i]=sum/(float)BLOCK);
     int frames=++live.frames;
     if(!live.onset && live.level[i]>=120)live.onset=frames;
-    int action=fn_live_tick(frames,frames-live.last,live.quiet,live.last==0);
+    int action=namak_live_tick(frames,frames-live.last,live.quiet,live.last==0);
     if(frames==HORIZON){
         int cut=700;
         float best=1e20f;

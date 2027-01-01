@@ -15,8 +15,10 @@ def package(title,ver,build,dist,packdata,compile_app):
     packdata(build/'assets')
     activity='org.namak.'+title.lower()+'.MainActivity'
     package_id='org.namak.'+title.lower()+'.v24'
+    major, minor, patch = map(int, ver.split("."))
+    code = major * 1000000 + minor * 1000 + patch
     manifest=build/'AndroidManifest.xml'
-    manifest.write_text(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package_id}" android:versionCode="1" android:versionName="{ver}">
+    manifest.write_text(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package_id}" android:versionCode="{code}" android:versionName="{ver}">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application android:label="{title} Live" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar" android:icon="@drawable/icon" android:extractNativeLibs="true">

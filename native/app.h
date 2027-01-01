@@ -70,7 +70,7 @@ static int stream_pcm(void){
     return 0;
 }
 int main(int argc,char **argv){
-    if(argc==2&&!strcmp(argv[1],"--version")){puts("NamakASR 2.4.1 Live");return 0;}
+    if(argc==2&&!strcmp(argv[1],"--version")){puts("NamakASR 2.4.2 Live");return 0;}
     if(argc==2&&(!strcmp(argv[1],"--live")||!strcmp(argv[1],"--mic"))){
         if(setjmp(recover)){fprintf(stderr,"%s\n",reason);return 1;}
         load_model("namakssr-65m.q8");live_reset();

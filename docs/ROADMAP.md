@@ -1,8 +1,8 @@
 # NamakASR roadmap
 
-[Current release · 2.4.1](https://github.com/novatsingh/NamakASR/releases/tag/v2.4.1) · [Open issues](https://github.com/novatsingh/NamakASR/issues)
+[Downloads](https://github.com/novatsingh/NamakASR/releases/latest) · [Open issues](https://github.com/novatsingh/NamakASR/issues)
 
-These are proposed next steps. Dates and release numbers are open.
+The next step is to compare replay measurements with microphone behavior on real devices.
 
 - [ ] Score LibriSpeech test-other with the same normalization policy.
 - [ ] Measure final transcript delay and peak memory on ARM64 phones.

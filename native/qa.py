@@ -6,6 +6,8 @@ def adb(*args):
 pkg='org.namak.namakasr'
 apk=next(Path('dist').glob('*.apk'))
 print(adb('install','-r',apk))
+version = Path("VERSION").read_text().strip()
+assert "versionName=" + version in adb("shell", "dumpsys", "package", pkg + ".v24").decode()
 adb('shell','am','start','-W','-n',pkg+'.v24/'+pkg+'.MainActivity')
 def wait(label,tap=False):
     deadline=time.monotonic()+110

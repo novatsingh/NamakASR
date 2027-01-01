@@ -5,7 +5,7 @@ dir=$(mktemp -d);trap 'rm -rf "$dir"' EXIT
 python3 toolchain.py "$dir"
 export PYTHONPATH="$dir/Namak-0.31.0"
 compiler="$PYTHONPATH/namak.py"
-python3 native/schedule.py "$compiler"
+python3 native/schedule.py
 python3 "$compiler" --version | grep -Fx 'Namak 0.31.0'
 python3 "$compiler" tensor x86 -o "$dir/namak_tensor.h"
 cp "$dir/namak_tensor.h" src/namak_tensor.h

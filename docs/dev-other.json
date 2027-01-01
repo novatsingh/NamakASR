@@ -1,0 +1,322 @@
+{
+  "summary": {
+    "samples": 33,
+    "first_correct": 20,
+    "engine_sha256": "4574f709d0f1c5dfcec08becbb32bb638a1048d28fe0adc7318803016d51c935",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "first_ms": {
+      "count": 33,
+      "median": 659.0,
+      "p95": 853.4
+    },
+    "stable_correct_ms": {
+      "count": 31,
+      "median": 734.25,
+      "p95": 1353.64
+    },
+    "drain_ms": {
+      "count": 33,
+      "median": 50.75,
+      "p95": 139.46
+    }
+  },
+  "results": [
+    {
+      "clip": "116-288045-0000",
+      "reference": "AS I APPROACHED THE CITY I HEARD BELLS RINGING AND A LITTLE LATER I FOUND THE STREETS ASTIR WITH THRONGS OF WELL DRESSED PEOPLE IN FAMILY GROUPS WENDING THEIR WAY HITHER AND THITHER",
+      "transcript": "As I approached the city, I heard the bells ringing. And a little later I found the streets astir with throngs of well dressed people in family groups winding their way hither and thither.",
+      "first_ms": 802.81,
+      "first_correct": true,
+      "stable_correct_ms": 802.81,
+      "drain_ms": 144.95
+    },
+    {
+      "clip": "1255-138279-0000",
+      "reference": "IT WAS A NIGHT WHEN SORROW MAY COME TO THE BRIGHTEST WITHOUT CAUSING ANY GREAT SENSE OF INCONGRUITY WHEN WITH IMPRESSIBLE PERSONS LOVE BECOMES SOLICITOUSNESS HOPE SINKS TO MISGIVING AND FAITH TO HOPE WHEN THE EXERCISE OF MEMORY DOES NOT STIR FEELINGS OF REGRET AT OPPORTUNITIES FOR AMBITION THAT HAVE BEEN PASSED BY AND ANTICIPATION DOES NOT PROMPT TO ENTERPRISE",
+      "transcript": "It was a night when sorrow may come to the brightest, without causing any great sense of incongruity. When with impressible persons. Love becomes silsistersness. Hope sinks to misgiving. And faith to hope. When the exercise of memory does not stir feelings of regret at opportunities for ambition that have been passed by. And anticipation does not prompt to enterprise.",
+      "first_ms": 862.49,
+      "first_correct": true,
+      "stable_correct_ms": 862.49,
+      "drain_ms": 41.23
+    },
+    {
+      "clip": "1585-131718-0000",
+      "reference": "WHAT IS NECESSARY TO THE COMPLETENESS OF THE STORY AT THIS STAGE IS NOT TO RECAPITULATE BUT TO TAKE UP SOME OF THE LOOSE ENDS OF THREADS WOVEN IN AND FOLLOW THEM THROUGH UNTIL THE CLEAR AND COMPREHENSIVE PICTURE OF EVENTS CAN BE SEEN",
+      "transcript": "What is necessary to the completeness of the story at this stage is not to recapitulate, but to take up some of the loose ends of the threads, woven in and follow them through until the clear and comprehensive picture of the events can be seen.",
+      "first_ms": 278.22,
+      "first_correct": false,
+      "stable_correct_ms": 790.2,
+      "drain_ms": 104.41
+    },
+    {
+      "clip": "1630-102884-0000",
+      "reference": "IN MY RECENT TRAVELS IN THE WEST I HAVE FELT THAT OUT THERE FREEDOM AS AN IDEA HAS BECOME FEEBLE AND INEFFECTUAL",
+      "transcript": "In my recent travels in the West, I felt that out there freedom as an idea has become feeble and ineffectual.",
+      "first_ms": 853.4,
+      "first_correct": true,
+      "stable_correct_ms": 853.4,
+      "drain_ms": 80.9
+    },
+    {
+      "clip": "1650-157641-0000",
+      "reference": "THE SOCIAL ATTITUDE TOWARDS SMOKING IN EARLY VICTORIAN DAYS AND FOR SOME TIME LATER WAS CURIOUS",
+      "transcript": "The social attitude towards smoking in early Victorian days, and for some time later, was curious.",
+      "first_ms": 675.05,
+      "first_correct": true,
+      "stable_correct_ms": 675.05,
+      "drain_ms": 56.73
+    },
+    {
+      "clip": "1651-136854-0000",
+      "reference": "IN SEVENTEEN FIFTY HE CAME FORTH IN THE CHARACTER FOR WHICH HE WAS EMINENTLY QUALIFIED A MAJESTICK TEACHER OF MORAL AND RELIGIOUS WISDOM",
+      "transcript": "In seventeen fifty he came forth in the character for which he was eminently qualified. A majestic teacher of moral and religious wisdom.",
+      "first_ms": 665.79,
+      "first_correct": false,
+      "stable_correct_ms": 837.77,
+      "drain_ms": 41.81
+    },
+    {
+      "clip": "1686-142278-0000",
+      "reference": "HE WAS GONE",
+      "transcript": "He was gone.",
+      "first_ms": 425.89,
+      "first_correct": false,
+      "stable_correct_ms": 790.32,
+      "drain_ms": 31.05
+    },
+    {
+      "clip": "1701-141759-0000",
+      "reference": "IT WAS LONG SINCE THE ROSTOVS HAD NEWS OF NICHOLAS",
+      "transcript": "It was long since the Rostovs had news of Nicholas.",
+      "first_ms": 290.71,
+      "first_correct": false,
+      "stable_correct_ms": 587.13,
+      "drain_ms": 139.46
+    },
+    {
+      "clip": "2506-11267-0000",
+      "reference": "I SEE SHOALS OF THEM DEPART NOT PERHAPS WITHOUT AN INNATE LONGING TOO TO QUIT THE ISLAND ALONG WITH THOSE HAPPY SNOBS",
+      "transcript": "I see shores of them depart, not perhaps without an innate longing too to quit the island, along with those happy snobs.",
+      "first_ms": 748.32,
+      "first_correct": true,
+      "stable_correct_ms": 1756.11,
+      "drain_ms": 87.09
+    },
+    {
+      "clip": "3660-172182-0000",
+      "reference": "NOW THIS IS HOW ARTHUR HUNTED THE STAG",
+      "transcript": "Now this is how Author hunted the stag.",
+      "first_ms": 734.25,
+      "first_correct": true,
+      "stable_correct_ms": 734.25,
+      "drain_ms": 9.57
+    },
+    {
+      "clip": "3663-172005-0000",
+      "reference": "THE FAWN HAD TAKEN HIS MORNING MEAL AND NOW LAY CURLED UP ON A BED OF MOSS",
+      "transcript": "The fawn had taken this morning meal and now lay curled up on a bed of moss.",
+      "first_ms": 598.52,
+      "first_correct": true,
+      "stable_correct_ms": 598.52,
+      "drain_ms": 49.98
+    },
+    {
+      "clip": "3915-57461-0000",
+      "reference": "WE HAVE SUCCEEDED IN AMASSING TWO HUNDRED OUNCES OF SILVER ENOUGH I TRUST TO ERECT A HANDSOME BRONZE FIGURE",
+      "transcript": "We have succeeded in amassing two hundred ounces of silver, enough, I trust, to erect a handsome bronze figure.",
+      "first_ms": 278.97,
+      "first_correct": false,
+      "stable_correct_ms": 616.33,
+      "drain_ms": 23.44
+    },
+    {
+      "clip": "4153-185072-0000",
+      "reference": "HE TARRIED AT GENISHAU A FEW DAYS AND CAME UP TO GARDOW WHERE I THEN RESIDED HE WAS APPARENTLY WITHOUT ANY BUSINESS THAT WOULD SUPPORT HIM BUT HE SOON BECAME ACQUAINTED WITH MY SON THOMAS WITH WHOM HE HUNTED FOR A LONG TIME AND MADE HIS HOME WITH HIM AT MY HOUSE WINTER CAME ON AND HE CONTINUED HIS STAY",
+      "transcript": "He tarried at Geneshaw a few days, and came up the Gado, where I then resided. He was, apparently, without any business that would support him. But he soon became acquainted with my son Thomas, with whom he hunted for a long time, and made his home with him at my house. Winter came on, and he continued his day.",
+      "first_ms": 712.45,
+      "first_correct": true,
+      "stable_correct_ms": 712.45,
+      "drain_ms": 10.95
+    },
+    {
+      "clip": "4323-13259-0000",
+      "reference": "THE CHURCH BELLS WERE RINGING AND PEOPLE ON THE AVENUE GOING BY TO SERVICE TURNED CURIOUS INQUIRING LOOKS UP AT THE GREAT HOUSE AND THEN WENT ON TALKING OF THE RECENT EVENTS WHICH HAD SO STRANGELY ENTERED INTO AND MADE HISTORY IN THE CITY",
+      "transcript": "The church bells were ringing, and people on the avenue going by to service turned curious, inquiring looks up at the great house, and then went on, talking of the recent events which had so strangely entered into and made history in the city.",
+      "first_ms": 462.21,
+      "first_correct": true,
+      "stable_correct_ms": 462.21,
+      "drain_ms": 54.01
+    },
+    {
+      "clip": "4515-11057-0000",
+      "reference": "YET SO STRONG WAS THE EFFECT UPON HIM OF CONTEMPLATING A LARGE FORTUNE THAT IN DESPITE OF REASON AND DESIRE HE LIVED IN EAGER EXPECTATION OF THE WORD WHICH SHOULD MAKE HIM RICH",
+      "transcript": "Yet so strong was the effect upon him of contemplating a large fortune that. In despite of reason and desire, he lived in eager expectation of the word which should make him rich.",
+      "first_ms": 834.45,
+      "first_correct": false,
+      "stable_correct_ms": 1353.64,
+      "drain_ms": 50.86
+    },
+    {
+      "clip": "4570-102353-0000",
+      "reference": "WE HAD THEN BUT LITTLE OF THAT MINUTE AND ACCURATE KNOWLEDGE OF THE INTERIOR OF THE CONTINENT WHICH WAS REQUISITE FOR A DETERMINATION OF THE PROBLEM",
+      "transcript": "We had then but little of that minute and accurate knowledge of the interior of the continent, which was requisite for a determination of the problem.",
+      "first_ms": 746.61,
+      "first_correct": true,
+      "stable_correct_ms": 746.61,
+      "drain_ms": 74.36
+    },
+    {
+      "clip": "4572-112375-0000",
+      "reference": "HE HEARD THE PRINCE'S FURIOUS TREAD HE SAW HIS EYES GLOW FIERCELY RED",
+      "transcript": "He hauled the prince's furious tread. He saw his eyes glow fiercely red.",
+      "first_ms": 710.98,
+      "first_correct": true,
+      "stable_correct_ms": 710.98,
+      "drain_ms": 43.14
+    },
+    {
+      "clip": "4831-18525-0000",
+      "reference": "NEVER MIND POLLY SAID JASPER THERE'S ALL NEXT SUMMER AND AFTER OUR WINTER IN DRESDEN AND ALL OUR HARD WORK OVER MUSIC WON'T IT BE FINE THOUGH TO JAUNT ROUND AGAIN AND HIS EYES GLISTENED",
+      "transcript": "Never mind, Polly, said Jasper, there's all next summer, and after our winter in Dresden and all our hard work over music, won't it be fine, though, to jaunt round again, and his eyes glistened.",
+      "first_ms": 571.87,
+      "first_correct": true,
+      "stable_correct_ms": 571.87,
+      "drain_ms": 92.72
+    },
+    {
+      "clip": "5543-27761-0000",
+      "reference": "LELECHKA WAS A DELIGHTFUL CHILD",
+      "transcript": "Lilechka was a delightful child.",
+      "first_ms": 641.55,
+      "first_correct": false,
+      "stable_correct_ms": null,
+      "drain_ms": 16.97
+    },
+    {
+      "clip": "5849-50873-0000",
+      "reference": "CAPTAIN BULL THE COMMANDER OF A SMALL GARRISON AT SAYBROOK PERMITTED HIM TO LAND BUT WHEN THE GOVERNOR BEGAN TO READ HIS COMMISSION BULL ORDERED HIM TO BE SILENT",
+      "transcript": "Captain Bull, the commander of a small garrison at Saybrook. Mitted him to land. But when the governor began to read his commission, Bull ordered him to be silent.",
+      "first_ms": 668.84,
+      "first_correct": true,
+      "stable_correct_ms": 668.84,
+      "drain_ms": 104.16
+    },
+    {
+      "clip": "6123-59150-0000",
+      "reference": "HIS CHARACTERS GET DRUNK OR GO MAD WITH JEALOUSY OR FALL IN EPILEPTIC FITS OR RAVE HYSTERICALLY",
+      "transcript": "His characters get drunk or go mad with jealousy or fall in epileptic fits, or rave hysterically.",
+      "first_ms": 704.2,
+      "first_correct": true,
+      "stable_correct_ms": 704.2,
+      "drain_ms": 16.49
+    },
+    {
+      "clip": "6267-53049-0000",
+      "reference": "IT'S A SAD THING FOR A BODY TO LACK BRAINS WHEN SHE WANTS TO BE A TEACHER ISN'T IT",
+      "transcript": "it's a sad thing for a body to lack brains when she wants to be a teacher, isn't it?",
+      "first_ms": 475.86,
+      "first_correct": true,
+      "stable_correct_ms": 475.86,
+      "drain_ms": 46.87
+    },
+    {
+      "clip": "6455-66379-0000",
+      "reference": "HALLO COLONEL HOW D'YE SELL YOUR WOOD THIS TIME",
+      "transcript": "Hello, Colonel, how do you sell your wood this time?",
+      "first_ms": 533.63,
+      "first_correct": false,
+      "stable_correct_ms": null,
+      "drain_ms": 47.48
+    },
+    {
+      "clip": "6467-56885-0000",
+      "reference": "HIS BODY WAS LONG AND SLENDER HARD AND AGILE HIS SIGHT KEEN HIS AIM UNERRING",
+      "transcript": "His body was long and slender, hard and agile. His sight keen, his aim and erring.",
+      "first_ms": 659.0,
+      "first_correct": true,
+      "stable_correct_ms": 659.0,
+      "drain_ms": 26.51
+    },
+    {
+      "clip": "6599-38590-0000",
+      "reference": "WHATEVER HAND IT WAS THAT SHOT DOWN BOURBON ROME AFTER HIS DEATH WAS PLUNDERED DEVASTATED AND RAVAGED BY A BRUTAL GREEDY LICENTIOUS AND FANATICAL SOLDIERY",
+      "transcript": "Whatever hand it was that shot down Bourbon, Rome, after his death, was plundered, devastated, and ravaged by a brutal, greedy, licentious, and fanatical soldiery.",
+      "first_ms": 688.69,
+      "first_correct": true,
+      "stable_correct_ms": 688.69,
+      "drain_ms": 107.94
+    },
+    {
+      "clip": "6841-88291-0000",
+      "reference": "BUT SINCE THERE EXISTED FOR US NO RESPONSIBILITY WE EACH REPORTED DUTIFULLY AT THE ROLL CALL OF HABIT AND DROPPED BACK INTO OUR BLANKETS WITH A GRATEFUL SIGH",
+      "transcript": "But since there existed for us no responsibility, we each reported dutifully at the roll call of habit, and dropped back into our blankets with a grateful sigh.",
+      "first_ms": 591.42,
+      "first_correct": false,
+      "stable_correct_ms": 851.67,
+      "drain_ms": 52.49
+    },
+    {
+      "clip": "700-122866-0000",
+      "reference": "JUNIOR AVONLEA FOUND IT HARD TO SETTLE DOWN TO HUMDRUM EXISTENCE AGAIN",
+      "transcript": "Junior Avon Leef found it hard to settle down to humdrum existence again.",
+      "first_ms": 708.5,
+      "first_correct": true,
+      "stable_correct_ms": 708.5,
+      "drain_ms": 50.75
+    },
+    {
+      "clip": "7601-101619-0000",
+      "reference": "OUR EXTREMEST PLEASURE HAS SOME SORT OF GROANING AND COMPLAINING IN IT WOULD YOU NOT SAY THAT IT IS DYING OF PAIN",
+      "transcript": "Our extremist pleasure has some sort of groaning and complaining in it. Would you not say that it is dying of pain?",
+      "first_ms": 275.43,
+      "first_correct": false,
+      "stable_correct_ms": 854.2,
+      "drain_ms": 27.15
+    },
+    {
+      "clip": "7641-96252-0000",
+      "reference": "THUS WHEN DOGMAS LEAD IT WHAT THE MAN REALLY AND IN GENERAL WILLS REMAINS STILL THE SAME",
+      "transcript": "Thus, when dogmas lead it, what the man really and in general wills remains still the same.",
+      "first_ms": 390.86,
+      "first_correct": false,
+      "stable_correct_ms": 880.52,
+      "drain_ms": 105.36
+    },
+    {
+      "clip": "7697-105815-0000",
+      "reference": "HE NOW WENT ON TILL HE CAME TO THE HOUSE AT THE DOOR OF WHICH HE WAS TO KNOCK THIS HE DID TWO OR THREE TIMES",
+      "transcript": "He now went on till he came to the house at the door of which he was tonight, visited two or three times.",
+      "first_ms": 319.18,
+      "first_correct": false,
+      "stable_correct_ms": 1317.64,
+      "drain_ms": 87.29
+    },
+    {
+      "clip": "8173-294714-0000",
+      "reference": "I HAVE BEEN TOLD THAT MISTER VAN BRANDT IS IN PRISON FOR DEBT I SAID",
+      "transcript": "I have been told that Mr Van Brandt is in prison for debt, I said.",
+      "first_ms": 553.5,
+      "first_correct": true,
+      "stable_correct_ms": 553.5,
+      "drain_ms": 36.2
+    },
+    {
+      "clip": "8254-115543-0000",
+      "reference": "THE NEXT DAY EVERYBODY IN THE HOUSE BEGAN TO MAKE PREPARATIONS FOR THE JOURNEY",
+      "transcript": "The next day everybody in the house began to make preparations for the journey",
+      "first_ms": 816.44,
+      "first_correct": true,
+      "stable_correct_ms": 816.44,
+      "drain_ms": 42.59
+    },
+    {
+      "clip": "8288-274150-0000",
+      "reference": "AND AGAIN WHEN THE ARTIST FOLLOWING MALICORNE'S ADVICE WAS A LITTLE LATE IN ARRIVING AND WHEN SAINT AIGNAN HAD BEEN OBLIGED TO BE ABSENT FOR SOME TIME IT WAS INTERESTING TO OBSERVE THOUGH NO ONE WITNESSED THEM THOSE MOMENTS OF SILENCE FULL OF DEEP EXPRESSION WHICH UNITED IN ONE SIGH TWO SOULS MOST DISPOSED TO UNDERSTAND EACH OTHER AND WHO BY NO MEANS OBJECTED TO THE QUIET MEDITATION THEY ENJOYED TOGETHER",
+      "transcript": "And again, when the artist following Malicorn's advice was a little late in arriving, and when Saint Agnon had been obliged to be absent for some time, it was interesting to observe, that, though no one witnessed them, those moments of silence full of Deep expression, which united in one side two souls most disposed to understand each other, and who by no means objected to the quiet meditation they enjoyed together.",
+      "first_ms": 284.97,
+      "first_correct": false,
+      "stable_correct_ms": 795.78,
+      "drain_ms": 64.52
+    }
+  ]
+}

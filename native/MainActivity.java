@@ -57,7 +57,7 @@ public final class MainActivity extends Activity {
         });
         body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(22),dp(24),dp(22),dp(32));
         sc.addView(body);setContentView(sc);
-        label("N A M A K    /    O F F L I N E    /    2.4.1",12,ACCENT,0).setTypeface(Typeface.MONOSPACE);
+        label("N A M A K    /    O F F L I N E    /    2.4.2",12,ACCENT,0).setTypeface(Typeface.MONOSPACE);
         label("NamakASR Live",32,LIGHT,10).setTypeface(Typeface.DEFAULT_BOLD);
         label("English dictation on this device. Words can change until a pause.",16,MUTED,4);
         mic=button("Start dictation",true,v->{

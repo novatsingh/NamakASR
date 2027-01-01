@@ -1,4 +1,4 @@
-NamakASR 2.4.1 Live uses the SpeedASR 65M English checkpoint, which was packed
+NamakASR 2.4.2 Live uses the SpeedASR 65M English checkpoint, which was packed
 and quantized for deployment. NamakASR changes the inference engine, segment
 planner, scheduling, data layout and runtime interface. No new training was done.
 The MIT license covers original project code. The model is distributed separately
@@ -13,3 +13,10 @@ normalizes references and evaluates edit distance. https://creativecommons.org/l
 JFK fixture source: https://github.com/ggml-org/whisper.cpp/tree/master/samples
 The supplied train.wav example was synthesized with NamakTTS 0.7.0 and
 resampled from 24 kHz to 16 kHz. No personal recordings are included.
+
+examples/bells.mp3 is LibriSpeech dev-other 116-288045-0000, read by Steven
+Collins, resampled to 32 kHz and encoded as a 64 kb/s MPEG-1 Layer III file.
+docs/dev-other.json includes the LibriSpeech reference texts for the named
+recordings. The corpus and adapted audio are credited to Vassil Panayotov,
+Guoguo Chen, Daniel Povey and Sanjeev Khudanpur, https://www.openslr.org/12/
+under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
