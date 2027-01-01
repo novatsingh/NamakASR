@@ -1,7 +1,17 @@
-![NamakSSR Fast](docs/banner.svg)
+<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/banner.svg" width="100%" alt="NamakSSR 2.2.1 · Turn English speech into text."></a>
 
-<p align="center"><strong>Turn English audio into text with a 65M-parameter model that runs on your CPU.</strong></p>
-<p align="center"><a href="https://colab.research.google.com/github/novatsingh/namakssr/blob/main/demo.ipynb"><b>Open in Colab</b></a> · <a href="#quick-start">Quick start</a> · <a href="#results">Results</a> · <a href="models/README.md">Model</a> · <a href="https://github.com/novatsingh/namakssr/releases">Downloads</a> · <a href="LICENSE">License</a></p>
+<p align="center">
+  <a href="https://github.com/novatsingh/NamakSSR/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/novatsingh/NamakSSR?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
+  <a href="https://github.com/novatsingh/NamakSSR/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/novatsingh/NamakSSR/test.yml?branch=main&amp;style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
+  <a href="https://github.com/novatsingh/NamakSSR/releases"><img alt="Release downloads" src="https://img.shields.io/github/downloads/novatsingh/NamakSSR/total?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-23513d?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
+</p>
+
+<p align="center"><a href="https://novatsingh.github.io/Namak/#listen"><strong>Transcribe a recording ↗</strong></a> · <a href="#quick-start">Quick start</a> · <a href="https://github.com/novatsingh/NamakSSR/releases/latest">Downloads</a> · <a href="#measurements">Benchmarks</a> · <a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://colab.research.google.com/github/novatsingh/NamakSSR/blob/main/demo.ipynb">Colab</a></p>
+
+Transcribe English speech on a CPU with a **65M-parameter model**. [Use the sample](https://novatsingh.github.io/Namak/#listen) or record up to 30 seconds and press **Transcribe**. The browser sends a completed clip for recognition.
+
+The live demo sends submitted audio to a public Hugging Face Space. Use the offline downloads for private material. The free server may take a moment to wake up.
 
 [▶ Listen to the 4.6 second sample](https://raw.githubusercontent.com/novatsingh/namakssr/main/examples/train.wav) &nbsp; · &nbsp; [View the expected transcript](examples/train.txt)
 
@@ -19,6 +29,8 @@ Download the file for your device. **Windows, Mac and Android packages include t
 | Linux x86-64-v3 | [Optimized build](https://github.com/novatsingh/namakssr/releases/tag/v2.2.0) | Follow the [Linux instructions](#linux-setup). |
 
 [Checksums](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/SHA256SUMS.txt) · [Android screenshot](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/preview.png) · [Build and test results](https://github.com/novatsingh/namakssr/actions/runs/53110564206)
+
+<p align="center"><img src="https://novatsingh.github.io/Namak/ssr.png" width="260" alt="NamakSSR Android emulator screenshot from the 2.2.1 release test"></p>
 
 ### Use your own audio
 
@@ -42,6 +54,8 @@ Long files are split at quiet points. Review the transcript for errors, especial
 - The desktop and Android builds use portable CPU code. Linux-specific options and benchmark numbers below apply to the optimized build. Colab runs remotely.
 
 </details>
+
+The package version is `2.2.1`. The optimized Linux engine retains its original `2.2.0` version.
 
 ## Linux setup
 
@@ -72,7 +86,17 @@ You should see the sentence above. The launcher picks the optimized engine on co
 - Set `NAMAK_THREADS` between 1 and 16 to control the long-file pool. The default is nine. Short requests use up to six threads.
 - Long audio uses pause shortening. Set `NAMAKSSR_KEEP_PAUSES=1` if quiet speech goes missing. Review important transcripts. Non-speech may produce words.
 
+## Measurements
+
+![Word error rate on all 40 speakers and the 35 outside the earlier subset](docs/measurements.svg)
+
+**2.5855% word error rate** across all 2,620 original LibriSpeech test-clean clips, with 1,371 edits over 53,027 normalized words. Excluding the five speakers used earlier gives **2.6188%** over 2,283 clips. Read English in clean conditions differs from conversations, noisy rooms and live microphone input.
+
+[Per-speaker results](docs/corpus.json) · [Reproduce the full run](docs/benchmark.md#full-test-clean) · [Scoring script](bench/corpus.py)
+
 ## Results
+
+### Earlier long-file and latency tests
 
 The same AMD EPYC 9V74 host ran both versions with the same model. Throughput measures long files. Warm latency measures an 11-second clip after loading the model.
 
@@ -83,6 +107,17 @@ The same AMD EPYC 9V74 host ran both versions with the same model. Throughput me
 | Median warm latency | 128.8 ms | **53.1 ms** |
 
 These figures describe the Zen 4 build on a small development set. The AVX2 build has separate functional checks. [Read the method and limitations](docs/benchmark.md) or [inspect the measurements](docs/results.json).
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Audio] --> B[16 kHz mono PCM]
+    B --> C[Segment planner]
+    C --> D[SpeedASR Q8]
+    D --> E[Decode and merge]
+    E --> F[Transcript]
+```
 
 ## Test or rebuild
 
