@@ -1,0 +1,305 @@
+{
+  "dataset": "LibriSpeech test-clean",
+  "unit": "utterance",
+  "engine": "namakssr-engine",
+  "model_sha256": "b68a86414a20c9c24d809efbc07c9afedf2da2daed280f99a903f99b90097728",
+  "engine_sha256": "46fb6d41a0db02e66a15e56a9a4dc3d23521bb1e3cd0f973ace5208ca93c7db6",
+  "scores": {
+    "all": {
+      "utterances": 2620,
+      "words": 53027,
+      "edits": 1371,
+      "wer_percent": 2.5855,
+      "seconds": 19452.480625
+    },
+    "outside_previous_five_speakers": {
+      "utterances": 2283,
+      "words": 46089,
+      "edits": 1207,
+      "wer_percent": 2.6188,
+      "seconds": 17029.2554375
+    }
+  },
+  "speakers": {
+    "1089": {
+      "utterances": 64,
+      "words": 1251,
+      "edits": 18,
+      "wer_percent": 1.4388,
+      "seconds": 483.060125
+    },
+    "1188": {
+      "utterances": 45,
+      "words": 1304,
+      "edits": 21,
+      "wer_percent": 1.6104,
+      "seconds": 491.9349375
+    },
+    "121": {
+      "utterances": 62,
+      "words": 1150,
+      "edits": 38,
+      "wer_percent": 3.3043,
+      "seconds": 480.585
+    },
+    "1221": {
+      "utterances": 41,
+      "words": 1309,
+      "edits": 20,
+      "wer_percent": 1.5279,
+      "seconds": 484.345
+    },
+    "1284": {
+      "utterances": 63,
+      "words": 1492,
+      "edits": 26,
+      "wer_percent": 1.7426,
+      "seconds": 489.4350625
+    },
+    "1320": {
+      "utterances": 59,
+      "words": 1489,
+      "edits": 21,
+      "wer_percent": 1.4103,
+      "seconds": 481.2749375
+    },
+    "1580": {
+      "utterances": 105,
+      "words": 1545,
+      "edits": 23,
+      "wer_percent": 1.4887,
+      "seconds": 484.2800625
+    },
+    "1995": {
+      "utterances": 72,
+      "words": 1288,
+      "edits": 30,
+      "wer_percent": 2.3292,
+      "seconds": 483.755125
+    },
+    "2094": {
+      "utterances": 61,
+      "words": 1378,
+      "edits": 57,
+      "wer_percent": 4.1364,
+      "seconds": 485.645
+    },
+    "2300": {
+      "utterances": 42,
+      "words": 1212,
+      "edits": 14,
+      "wer_percent": 1.1551,
+      "seconds": 491.195
+    },
+    "237": {
+      "utterances": 88,
+      "words": 1437,
+      "edits": 26,
+      "wer_percent": 1.8093,
+      "seconds": 481.4849375
+    },
+    "260": {
+      "utterances": 82,
+      "words": 1291,
+      "edits": 30,
+      "wer_percent": 2.3238,
+      "seconds": 483.1150625
+    },
+    "2830": {
+      "utterances": 90,
+      "words": 1393,
+      "edits": 14,
+      "wer_percent": 1.005,
+      "seconds": 482.450125
+    },
+    "2961": {
+      "utterances": 46,
+      "words": 1157,
+      "edits": 34,
+      "wer_percent": 2.9386,
+      "seconds": 484.0750625
+    },
+    "3570": {
+      "utterances": 50,
+      "words": 1484,
+      "edits": 19,
+      "wer_percent": 1.2803,
+      "seconds": 482.86
+    },
+    "3575": {
+      "utterances": 57,
+      "words": 1399,
+      "edits": 40,
+      "wer_percent": 2.8592,
+      "seconds": 483.6251875
+    },
+    "3729": {
+      "utterances": 47,
+      "words": 1269,
+      "edits": 41,
+      "wer_percent": 3.2309,
+      "seconds": 481.69
+    },
+    "4077": {
+      "utterances": 39,
+      "words": 1287,
+      "edits": 21,
+      "wer_percent": 1.6317,
+      "seconds": 488.4749375
+    },
+    "4446": {
+      "utterances": 108,
+      "words": 1576,
+      "edits": 32,
+      "wer_percent": 2.0305,
+      "seconds": 480.15
+    },
+    "4507": {
+      "utterances": 60,
+      "words": 960,
+      "edits": 19,
+      "wer_percent": 1.9792,
+      "seconds": 483.295
+    },
+    "4970": {
+      "utterances": 63,
+      "words": 1357,
+      "edits": 34,
+      "wer_percent": 2.5055,
+      "seconds": 489.195
+    },
+    "4992": {
+      "utterances": 62,
+      "words": 1371,
+      "edits": 70,
+      "wer_percent": 5.1058,
+      "seconds": 492.34
+    },
+    "5105": {
+      "utterances": 56,
+      "words": 1310,
+      "edits": 38,
+      "wer_percent": 2.9008,
+      "seconds": 487.4600625
+    },
+    "5142": {
+      "utterances": 102,
+      "words": 1676,
+      "edits": 43,
+      "wer_percent": 2.5656,
+      "seconds": 484.245
+    },
+    "5639": {
+      "utterances": 42,
+      "words": 1471,
+      "edits": 41,
+      "wer_percent": 2.7872,
+      "seconds": 496.6899375
+    },
+    "5683": {
+      "utterances": 75,
+      "words": 1271,
+      "edits": 31,
+      "wer_percent": 2.439,
+      "seconds": 480.52
+    },
+    "61": {
+      "utterances": 104,
+      "words": 1500,
+      "edits": 71,
+      "wer_percent": 4.7333,
+      "seconds": 484.5849375
+    },
+    "672": {
+      "utterances": 75,
+      "words": 1117,
+      "edits": 21,
+      "wer_percent": 1.88,
+      "seconds": 496.165
+    },
+    "6829": {
+      "utterances": 91,
+      "words": 1513,
+      "edits": 47,
+      "wer_percent": 3.1064,
+      "seconds": 494.46
+    },
+    "6930": {
+      "utterances": 78,
+      "words": 1310,
+      "edits": 41,
+      "wer_percent": 3.1298,
+      "seconds": 480.0500625
+    },
+    "7021": {
+      "utterances": 59,
+      "words": 1201,
+      "edits": 26,
+      "wer_percent": 2.1649,
+      "seconds": 488.49
+    },
+    "7127": {
+      "utterances": 71,
+      "words": 1270,
+      "edits": 45,
+      "wer_percent": 3.5433,
+      "seconds": 499.0049375
+    },
+    "7176": {
+      "utterances": 74,
+      "words": 1469,
+      "edits": 47,
+      "wer_percent": 3.1995,
+      "seconds": 483.445
+    },
+    "7729": {
+      "utterances": 47,
+      "words": 1147,
+      "edits": 31,
+      "wer_percent": 2.7027,
+      "seconds": 489.9450625
+    },
+    "8224": {
+      "utterances": 32,
+      "words": 1025,
+      "edits": 24,
+      "wer_percent": 2.3415,
+      "seconds": 494.565
+    },
+    "8230": {
+      "utterances": 44,
+      "words": 1239,
+      "edits": 9,
+      "wer_percent": 0.7264,
+      "seconds": 494.8
+    },
+    "8455": {
+      "utterances": 71,
+      "words": 1377,
+      "edits": 44,
+      "wer_percent": 3.1954,
+      "seconds": 481.855
+    },
+    "8463": {
+      "utterances": 74,
+      "words": 1251,
+      "edits": 36,
+      "wer_percent": 2.8777,
+      "seconds": 483.02
+    },
+    "8555": {
+      "utterances": 62,
+      "words": 1380,
+      "edits": 72,
+      "wer_percent": 5.2174,
+      "seconds": 482.0850625
+    },
+    "908": {
+      "utterances": 57,
+      "words": 1101,
+      "edits": 56,
+      "wer_percent": 5.0863,
+      "seconds": 482.83
+    }
+  }
+}
