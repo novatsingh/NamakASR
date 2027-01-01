@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1 Live
+
+- Renamed NamakSSR to NamakASR across the desktop apps, Android preview, browser, releases and documentation.
+- Added `./namakasr` and retained the Linux `./namakssr` alias. Existing model files and inference binaries work unchanged.
+
 ## 2.4.0 Live
 
 - Added local microphone input on Windows, macOS and Android, plus PCM input on desktops.

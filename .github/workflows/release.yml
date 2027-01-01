@@ -24,7 +24,7 @@ jobs:
         run: |
           version=$(cat VERSION)
           [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
-          name="NamakSSR-$version"
+          name="NamakASR-$version"
           out="$RUNNER_TEMP/assets"
           folder="$RUNNER_TEMP/$name"
           mkdir "$out" "$folder"
@@ -42,4 +42,4 @@ jobs:
             echo "Tag v$version already exists."
             exit 1
           fi
-          gh release create "v$version" "$RUNNER_TEMP"/assets/* --target "$GITHUB_SHA" --title "NamakSSR $version" --notes-file docs/release.md
+          gh release create "v$version" "$RUNNER_TEMP"/assets/* --target "$GITHUB_SHA" --title "NamakASR $version" --notes-file docs/release.md

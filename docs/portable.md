@@ -1,4 +1,4 @@
-# Native NamakSSR
+# Native NamakASR
 
 The portable engine uses the same 65M Q8 checkpoint, English feature extraction, encoder structure, vocabulary and beam search as the main engine. It consumes one audio stream at a time and uses a portable signed dot product. Long audio is split at quiet boundaries. The Linux performance measurements in the main README apply only to the optimized engine.
 
@@ -20,8 +20,8 @@ See the [workflow](../.github/workflows/native.yml) for the exact build steps. D
 
 ## Version 2.4
 
-`native/schedule.py` extracts the pure scheduler from the strict Namak 0.31.0 output for `src/live.namak`. The Linux build regenerates the header and CI checks it for drift. Portable projection uses signed SIMD with a scalar fallback. Windows uses WinMM, macOS uses Audio Queue Services and Android uses AudioRecord. Android's application ID is `org.namak.namakssr.v24`.
+`native/schedule.py` extracts the pure scheduler from the strict Namak 0.31.0 output for `src/live.namak`. The Linux build regenerates the header and CI checks it for drift. Portable projection uses signed SIMD with a scalar fallback. Windows uses WinMM, macOS uses Audio Queue Services and Android uses AudioRecord. Android's application ID is `org.namak.namakasr.v24`.
 
 Desktop CI sends the train recording to the packaged program at real-time cadence. The emulator replays the same audio through the installed JNI path and checks microphone start and stop separately. No physical microphone or speaker is required. The Windows and Mac tests exercise raw PCM input, not a physical capture driver.
 
-To produce the browser reactor, install `ziglang==0.13.0` in a Python environment and run `python3 native/web.py`. Distribute `build/web/namakssr.wasm` with the verified Q8 checkpoint, model license and credits. The worker owns one module and processes one stream at a time.
+To produce the browser reactor, install `ziglang==0.13.0` in a Python environment and run `python3 native/web.py`. Distribute `build/web/namakasr.wasm` with the verified Q8 checkpoint, model license and credits. The worker owns one module and processes one stream at a time.

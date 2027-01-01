@@ -1,6 +1,6 @@
-# Contributing to NamakSSR
+# Contributing to NamakASR
 
-Try the [interactive demo](https://novatsingh.github.io/Namak/#listen) or [install the current preview](https://github.com/novatsingh/NamakSSR/releases/latest). Choose a [roadmap item](docs/ROADMAP.md) or [report a problem](https://github.com/novatsingh/NamakSSR/issues/new/choose). Include the version, operating system, CPU or phone model, steps, expected result and what happened.
+Try the [interactive demo](https://novatsingh.github.io/Namak/#listen) or [install the current preview](https://github.com/novatsingh/NamakASR/releases/latest). Choose a [roadmap item](docs/ROADMAP.md) or [report a problem](https://github.com/novatsingh/NamakASR/issues/new/choose). Include the version, operating system, CPU or phone model, steps, expected result and what happened.
 
 ## Before a pull request
 

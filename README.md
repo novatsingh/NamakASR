@@ -1,19 +1,21 @@
-<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/banner.svg" width="100%" alt="NamakSSR 2.4.0 · Turn English speech into text."></a>
+<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/banner.svg" width="100%" alt="NamakASR 2.4.1 · Turn English speech into text."></a>
 
 <p align="center">
-  <a href="https://github.com/novatsingh/NamakSSR/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/novatsingh/NamakSSR?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
-  <a href="https://github.com/novatsingh/NamakSSR/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/novatsingh/NamakSSR/test.yml?branch=main&amp;style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
-  <a href="https://github.com/novatsingh/NamakSSR/releases"><img alt="Release downloads" src="https://img.shields.io/github/downloads/novatsingh/NamakSSR/total?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
+  <a href="https://github.com/novatsingh/NamakASR/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/novatsingh/NamakASR?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
+  <a href="https://github.com/novatsingh/NamakASR/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/novatsingh/NamakASR/test.yml?branch=main&amp;style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
+  <a href="https://github.com/novatsingh/NamakASR/releases"><img alt="Release downloads" src="https://img.shields.io/github/downloads/novatsingh/NamakASR/total?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-23513d?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
 </p>
 
-<p align="center"><a href="https://novatsingh.github.io/Namak/#listen"><strong>Transcribe a recording ↗</strong></a> · <a href="#quick-start">Quick start</a> · <a href="https://github.com/novatsingh/NamakSSR/releases/latest">Downloads</a> · <a href="#measurements">Benchmarks</a> · <a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://colab.research.google.com/github/novatsingh/NamakSSR/blob/main/demo.ipynb">Colab</a></p>
+<p align="center"><a href="https://novatsingh.github.io/Namak/#listen"><strong>Try live dictation ↗</strong></a> · <a href="#quick-start">Quick start</a> · <a href="https://github.com/novatsingh/NamakASR/releases/latest">Downloads</a> · <a href="#measurements">Benchmarks</a> · <a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://colab.research.google.com/github/novatsingh/NamakASR/blob/main/demo.ipynb">Colab</a></p>
+
+**NamakASR** means Namak Automatic Speech Recognition. Version 2.4.1 renames NamakSSR 2.4.0 and keeps the same model. Existing Linux scripts can still use `./namakssr`.
 
 Transcribe English speech as you talk. [Open Namak Lab](https://novatsingh.github.io/Namak/#listen) and choose **Start live** for on-device dictation. The browser loads a 70 MB model on demand. You can try **Live sample** without granting microphone access.
 
 Live mode processes microphone audio locally. The separate **Transcribe** button for completed clips sends audio to a public Hugging Face Space. Use an offline app for private material.
 
-[▶ Listen to the 4.6 second sample](https://raw.githubusercontent.com/novatsingh/namakssr/main/examples/train.wav) &nbsp; · &nbsp; [View the expected transcript](examples/train.txt)
+[▶ Listen to the 4.6 second sample](https://raw.githubusercontent.com/novatsingh/namakasr/main/examples/train.wav) &nbsp; · &nbsp; [View the expected transcript](examples/train.txt)
 
 > The train leaves at seven in the morning. Please meet me at the station.
 
@@ -29,14 +31,14 @@ Download the file for your device. **Windows, Mac and Android packages include t
 
 | Device | Download | First run |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/NamakSSR-2.4.0-Windows-x64.zip) | Extract the entire folder and double-click `Live.cmd`. |
-| Mac with Apple Silicon or Intel | [Universal ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/NamakSSR-2.4.0-macOS-Universal.zip) | Extract the folder and open `Live.command`. |
-| Android 8+ · ARM64 or x86-64 | [Android APK](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/NamakSSR-2.4.0-Android.apk) | Install the preview, open NamakSSR and tap **Start dictation**. |
-| Linux x86-64-v3 | [Optimized build](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/NamakSSR-2.4.0-Linux-x64.tar.gz) | Extract and run `./namakssr --demo` inside the folder. [Dependencies](#linux-setup) |
+| Windows x64 | [Windows ZIP](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/NamakASR-2.4.1-Windows-x64.zip) | Extract the entire folder and double-click `Live.cmd`. |
+| Mac with Apple Silicon or Intel | [Universal ZIP](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/NamakASR-2.4.1-macOS-Universal.zip) | Extract the folder and open `Live.command`. |
+| Android 8+ · ARM64 or x86-64 | [Android APK](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/NamakASR-2.4.1-Android.apk) | Install the preview, open NamakASR and tap **Start dictation**. |
+| Linux x86-64-v3 | [Optimized build](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/NamakASR-2.4.1-Linux-x64.tar.gz) | Extract and run `./namakasr --demo` inside the folder. [Dependencies](#linux-setup) |
 
-[Checksums](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/SHA256SUMS.txt) · [Android screenshot](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/preview.png) · [Build and test results](https://github.com/novatsingh/NamakSSR/actions/workflows/native.yml)
+[Checksums](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/SHA256SUMS.txt) · [Android screenshot](https://github.com/novatsingh/namakasr/releases/download/v2.4.1/preview.png) · [Build and test results](https://github.com/novatsingh/NamakASR/actions/workflows/native.yml)
 
-<p align="center"><img src="https://github.com/novatsingh/NamakSSR/releases/download/v2.4.0/preview.png" width="260" alt="NamakSSR Android emulator screenshot from the 2.4.0 release test"></p>
+<p align="center"><img src="https://github.com/novatsingh/NamakASR/releases/download/v2.4.1/preview.png" width="260" alt="NamakASR Android emulator screenshot from the 2.4.1 release test"></p>
 
 ### Use your own audio
 
@@ -45,7 +47,7 @@ On Android, tap **Choose audio** and select a compatible file. Tap **Transcribe 
 On Windows or macOS, open a terminal in the extracted folder. Supply a mono 16 kHz PCM16 WAV or MPEG-1 Layer III MP3 and a new output filename. The result is a plain text transcript.
 
 ```sh
-./namakssr recording.wav transcript.txt
+./namakasr recording.wav transcript.txt
 ```
 
 Long files are split at quiet points. Review the transcript for errors, especially near pauses. Keep the data files alongside the executable. Windows also supports dragging your input onto `Start.cmd`.
@@ -71,19 +73,19 @@ On Ubuntu 24.04 or Debian 13, install the dependencies once. The setup command d
 ```sh
 sudo apt-get update
 sudo apt-get install -y git python3 make libdeflate0 libgomp1
-git clone --depth 1 https://github.com/novatsingh/namakssr.git
-cd namakssr
+git clone --depth 1 https://github.com/novatsingh/namakasr.git
+cd namakasr
 make setup
-./namakssr --demo
+./namakasr --demo
 ```
 
-You should see the sentence above. The launcher picks the optimized engine on compatible AMD CPUs and the AVX2 build on other x86-64-v3 machines. To force the compatibility build, use `NAMAKSSR_COMPAT=1 ./namakssr --demo`.
+You should see the sentence above. The launcher picks the optimized engine on compatible AMD CPUs and the AVX2 build on other x86-64-v3 machines. To force the compatibility build, use `NAMAKASR_COMPAT=1 ./namakasr --demo`.
 
 ## Live and batch input on Linux
 
 ```sh
-./namakssr --live examples/train.wav
-./namakssr --batch examples/train.wav examples/train.wav
+./namakasr --live examples/train.wav
+./namakasr --batch examples/train.wav examples/train.wav
 ```
 
 Keep the latest partial for each phrase. Commit the text once when `final` is true. [Connect a microphone and handle revisions](docs/streaming.md).
@@ -91,9 +93,9 @@ Keep the latest partial for each phrase. Commit the text once when `final` is tr
 ## Advanced Linux options
 
 ```sh
-./namakssr recording.wav > transcript.txt
-./namakssr recording.mp3
-./namakssr --warm examples/train.wav examples/train.wav
+./namakasr recording.wav > transcript.txt
+./namakasr recording.mp3
+./namakasr --warm examples/train.wav examples/train.wav
 ```
 
 - File mode accepts mono 16 kHz PCM16 WAV or MPEG-1 Layer III MP3 up to one hour and 256 MiB. Convert other formats with `ffmpeg -i input.m4a -ac 1 -ar 16000 -c:a pcm_s16le recording.wav`.
@@ -134,7 +136,7 @@ flowchart LR
 
 ```sh
 make test
-NAMAKSSR_COMPAT=1 make test
+NAMAKASR_COMPAT=1 make test
 python3 bench/check.py bin/namakssr-avx2
 ```
 
@@ -144,4 +146,4 @@ See [MIT terms](LICENSE) for original code, [model terms](licenses/SpeedASR.txt)
 
 ---
 
-**Explore the Namak projects** &nbsp; [Namak](https://github.com/novatsingh/namak) &nbsp; · &nbsp; [NamakTTS](https://github.com/novatsingh/namaktts) &nbsp; · &nbsp; **NamakSSR Fast**
+**Explore the Namak projects** &nbsp; [Namak](https://github.com/novatsingh/namak) &nbsp; · &nbsp; [NamakTTS](https://github.com/novatsingh/namaktts) &nbsp; · &nbsp; **NamakASR Live**

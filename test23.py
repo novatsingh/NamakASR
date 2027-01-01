@@ -16,12 +16,14 @@ with wave.open(str(sample)) as wav:
 
 
 def invoke(*args, data=b'', ok=True):
-    p = sp.run([base/'namakssr',*args],input=data,capture_output=True,timeout=90)
+    p = sp.run([base/'namakasr',*args],input=data,capture_output=True,timeout=90)
     assert (p.returncode==0)==ok and b'Traceback' not in p.stderr, p.stderr
     return [json.loads(row) for row in p.stdout.splitlines()] if ok else []
 
 
-assert '2.4.0' in sp.check_output([base/'namakssr','--version'],text=True)
+for name in ('namakasr','namakssr'):
+    version = sp.check_output([base/name,'--version'],text=True)
+    assert version.startswith('NamakASR 2.4.1 Live')
 results=invoke('--live',sample,'--partial-ms','1200')
 assert any(not r['final'] for r in results)
 assert ' '.join(r['text'] for r in results if r['final'] and r['text'])==expected

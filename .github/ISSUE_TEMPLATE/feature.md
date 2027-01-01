@@ -1,6 +1,6 @@
 ---
 name: Feature proposal
-about: Suggest a change to NamakSSR with an example
+about: Suggest a change to NamakASR with an example
 title: ""
 ---
 

@@ -42,7 +42,7 @@ def install():
         print("Installed model verified.")
         return
     local=args.file or ROOT.parent/"release-assets"/NAME
-    repo=args.repo or "novatsingh/namakssr"
+    repo=args.repo or "novatsingh/NamakASR"
     if not re.fullmatch(r"[\w.-]+/[\w.-]+",repo):
         parser.error("Expected a GitHub owner/repository")
     MODEL.parent.mkdir(exist_ok=True)

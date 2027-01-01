@@ -1,24 +1,24 @@
 # Live English dictation
 
-- **Windows and macOS** — Unpack the folder, open `Live.cmd` or `Live.command`, allow microphone access and press Enter to finish. You can also pipe 16 kHz mono PCM16 into `namakssr --live` for JSON output. Keep the working directory beside the model.
+- **Windows and macOS** — Unpack the folder, open `Live.cmd` or `Live.command`, allow microphone access and press Enter to finish. You can also pipe 16 kHz mono PCM16 into `namakasr --live` for JSON output. Keep the working directory beside the model.
 - **Android** — Tap **Start dictation**, allow microphone access and tap **Stop** when finished. Capturing stops when the app leaves the foreground. Use **Live sample** without a microphone.
 - **Browser** — Select **Start live** in [Namak Lab](https://novatsingh.github.io/Namak/#listen). Live audio stays in the browser.
 
 ## Linux
 
-NamakSSR 2.4 includes a local Linux stream reader. It prints one JSON event per line. Each event identifies the audio range in milliseconds, the current text and whether that range is final.
+NamakASR 2.4 includes a local Linux stream reader. It prints one JSON event per line. Each event identifies the audio range in milliseconds, the current text and whether that range is final.
 
 ## Try a file first
 
 ```sh
-./namakssr --live examples/train.wav
-./namakssr --live examples/train.wav --partial-ms 0
+./namakasr --live examples/train.wav
+./namakasr --live examples/train.wav --partial-ms 0
 ```
 
 The first command prints revisions. The second prints only the committed chunks. File playback processes data as fast as possible. For a live input on a Linux computer with ALSA capture tools, run the following command and speak into the selected microphone.
 
 ```sh
-arecord -q -t raw -f S16_LE -c 1 -r 16000 -d 15 | ./namakssr --live
+arecord -q -t raw -f S16_LE -c 1 -r 16000 -d 15 | ./namakasr --live
 ```
 
 Other capture tools can pipe raw mono little-endian PCM16 at 16 kHz to standard input. End the pipe to commit the last phrase. No audio is sent to an online service by this command.
@@ -36,11 +36,11 @@ The reader checks 20 ms blocks. Approximately half a second of relative quiet af
 ## Many independent files
 
 ```sh
-./namakssr --batch first.wav second.wav third.wav
-./namakssr --warm first.wav second.wav
+./namakasr --batch first.wav second.wav third.wav
+./namakasr --warm first.wav second.wav
 ```
 
-Both commands accept 16 kHz mono PCM16 WAV clips up to 18 seconds. Batch mode distributes files over CPU lanes, shares the checkpoint and returns results in input order. It groups up to 64 clips at a time. Warm mode processes one clip at a time. For longer recordings use `./namakssr recording.wav` or `--live`.
+Both commands accept 16 kHz mono PCM16 WAV clips up to 18 seconds. Batch mode distributes files over CPU lanes, shares the checkpoint and returns results in input order. It groups up to 64 clips at a time. Warm mode processes one clip at a time. For longer recordings use `./namakasr recording.wav` or `--live`.
 
 ## Latency check
 

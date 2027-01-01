@@ -3,7 +3,7 @@ import re, subprocess as sp, time, xml.etree.ElementTree as ET
 from pathlib import Path
 def adb(*args):
     return sp.check_output(['adb',*map(str,args)])
-pkg='org.namak.namakssr'
+pkg='org.namak.namakasr'
 apk=next(Path('dist').glob('*.apk'))
 print(adb('install','-r',apk))
 adb('shell','am','start','-W','-n',pkg+'.v24/'+pkg+'.MainActivity')

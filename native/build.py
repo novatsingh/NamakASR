@@ -4,7 +4,7 @@ import sys, os, subprocess as sp, shutil as sh, platform, zipfile, lzma, hashlib
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
 tts=Path('namaktts.py').exists()
-title='NamakTTS' if tts else 'NamakSSR'
+title='NamakTTS' if tts else 'NamakASR'
 exe=title.lower()
 ver='0.7.1' if tts else Path('VERSION').read_text().strip()
 model='namakssr-65m.q8'
@@ -95,10 +95,10 @@ else:
 manual=('Use a plain UTF-8 text file up to 4096 bytes. The output is 24 kHz mono WAV.' if tts else 'Use 16 kHz mono PCM16 WAV or MPEG-1 Layer III MP3. The output is a text file.')
 (folder/'START-HERE.txt').write_text(f'{title} {ver}\n\nExtract the complete folder first. Run {launcher.name} to try {sample.name}.\n{manual}\n\nFrom a terminal in this folder, run\n./{exe} {sample.name} result.{ext}\nUse a new output name each time.\n\nhttps://github.com/novatsingh/{exe}\n')
 if target=='windows':
-    (folder/'Live.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nnamakssr.exe --mic\r\npause\r\n')
+    (folder/'Live.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nnamakasr.exe --mic\r\npause\r\n')
 else:
     live=folder/'Live.command'
-    live.write_text('#!/bin/bash\ncd "$(dirname "$0")" || exit 1\n./namakssr --mic\n')
+    live.write_text('#!/bin/bash\ncd "$(dirname "$0")" || exit 1\n./namakasr --mic\n')
     live.chmod(0o755)
 with (folder/'START-HERE.txt').open('a') as guide:
     guide.write('\nOpen Live.cmd on Windows or Live.command on macOS to transcribe your microphone offline. Allow microphone access and press Enter to finish. The last line can change until confirmed. Use --live for raw 16 kHz mono PCM16 on stdin with JSON events on stdout.\n')

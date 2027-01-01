@@ -1,6 +1,6 @@
 #ifdef __ANDROID__
 #include <jni.h>
-JNIEXPORT jstring JNICALL Java_org_namak_namakssr_MainActivity_runNative(
+JNIEXPORT jstring JNICALL Java_org_namak_namakasr_MainActivity_runNative(
     JNIEnv *env,jobject self,jstring data,jstring input,jstring output,jstring style){
     const char *a=(*env)->GetStringUTFChars(env,data,NULL);
     const char *b=(*env)->GetStringUTFChars(env,input,NULL);
@@ -13,7 +13,7 @@ JNIEXPORT jstring JNICALL Java_org_namak_namakssr_MainActivity_runNative(
     (*env)->ReleaseStringUTFChars(env,style,d);
     return (*env)->NewStringUTF(env,err?err:"");
 }
-JNIEXPORT jstring JNICALL Java_org_namak_namakssr_MainActivity_beginLive(
+JNIEXPORT jstring JNICALL Java_org_namak_namakasr_MainActivity_beginLive(
         JNIEnv *env,jclass cls,jstring path){
     const char *s=(*env)->GetStringUTFChars(env,path,NULL);
     if(!s)return NULL;
@@ -22,7 +22,7 @@ JNIEXPORT jstring JNICALL Java_org_namak_namakssr_MainActivity_beginLive(
     (*env)->ReleaseStringUTFChars(env,path,s);
     return (*env)->NewStringUTF(env,reason?reason:"");
 }
-JNIEXPORT jstring JNICALL Java_org_namak_namakssr_MainActivity_feedLive(
+JNIEXPORT jstring JNICALL Java_org_namak_namakasr_MainActivity_feedLive(
         JNIEnv *env,jclass cls,jshortArray buf,jboolean preview){
     short frame[BLOCK];
     if(buf){
@@ -70,7 +70,7 @@ static int stream_pcm(void){
     return 0;
 }
 int main(int argc,char **argv){
-    if(argc==2&&!strcmp(argv[1],"--version")){puts("NamakSSR 2.4.0 Live");return 0;}
+    if(argc==2&&!strcmp(argv[1],"--version")){puts("NamakASR 2.4.1 Live");return 0;}
     if(argc==2&&(!strcmp(argv[1],"--live")||!strcmp(argv[1],"--mic"))){
         if(setjmp(recover)){fprintf(stderr,"%s\n",reason);return 1;}
         load_model("namakssr-65m.q8");live_reset();
@@ -81,7 +81,7 @@ int main(int argc,char **argv){
         fprintf(stderr,"Pipe PCM to --live on Linux\n");return 2;
 #endif
     }
-    if(argc<3||argc>4){fprintf(stderr,"namakssr --mic | --live | recording.wav transcript.txt\n");return 2;}
+    if(argc<3||argc>4){fprintf(stderr,"namakasr --mic | --live | recording.wav transcript.txt\n");return 2;}
     const char *err=speech("namakssr-65m.q8",argv[1],argv[2],argc==4?argv[3]:"natural");
     if(err){fprintf(stderr,"%s\n",err);return 1;}
     printf("Saved %s\n",argv[2]);return 0;
