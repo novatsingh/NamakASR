@@ -1,7 +1,7 @@
 {
   "title": "NamakASR Live",
-  "version": "2.4.1",
-  "commit": "4e01a7af5bd570c3ea6f21c221929e7bf14bbf03",
-  "run": 53137990277,
-  "test_run": 53137990349
+  "version": "2.4.2",
+  "commit": "9df087c05ecef0be992fe6395bc24cae548a5283",
+  "run": 53161159641,
+  "test_run": 53161159654
 }
