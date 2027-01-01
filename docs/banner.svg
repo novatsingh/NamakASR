@@ -6,7 +6,7 @@
 <rect width="1200" height="320" rx="18" fill="#091019"/><rect width="1200" height="320" rx="18" fill="url(#a)"/>
 <rect x="575" y="20" width="600" height="280" fill="url(#p)"/>
 <g transform="translate(64 52)" fill="url(#b)"><path d="M0 9 16 0 32 9 16 18Z M0 13 14 21V37L0 29Z M18 21 32 13V29L18 37Z"/></g>
-<text x="113" y="79" font-family="monospace" fill="#96F9FF" font-weight="bold" font-size="20" letter-spacing="3">V2.2.0  /  FAST</text>
+<text x="113" y="79" font-family="monospace" fill="#96F9FF" font-weight="bold" font-size="20" letter-spacing="3">V2.2.1  /  FAST</text>
 <text x="58" y="190" font-family="DejaVu Sans,Arial,sans-serif" letter-spacing="-4.5" font-weight="bold" font-size="88" fill="#F6FAFF">NamakSSR</text>
 <text x="64" y="253" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" fill="#C9D5E3">Speech to text</text>
 <rect x="606" y="157.0" width="5" height="6.0" rx="2.5" fill="url(#b)"/>

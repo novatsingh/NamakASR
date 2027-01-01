@@ -7,17 +7,44 @@
 
 > The train leaves at seven in the morning. Please meet me at the station.
 
-## Where can I run it?
-
-| Device | How to try it |
-| --- | --- |
-| Windows 10 or 11 | Open Ubuntu in WSL2 on a compatible Intel or AMD PC. Run the commands below inside Ubuntu. |
-| macOS, Android or iPhone | [Open the notebook in Colab](https://colab.research.google.com/github/novatsingh/namakssr/blob/main/demo.ipynb) and run both cells on a hosted CPU. |
-| Linux PC or server | Run locally on an x86-64-v3 processor with Python 3.11+ and glibc 2.35+, libdeflate0 and libgomp1. |
-
-The AVX2 build passed [model download and transcription tests on Ubuntu 24.04](https://github.com/novatsingh/namakssr/actions/runs/53109245284). Both builds passed local tests on Debian 13. WSL2 and Colab need a compatible CPU and are unverified here. Colab runs on a remote machine. Keep private material on your own computer. This release has no native Windows, Mac or mobile app.
-
 ## Quick start
+
+Download the file for your device. **Windows, Mac and Android packages include the model** and work offline without Python or an account.
+
+| Device | Download | First run |
+| --- | --- | --- |
+| Windows x64 | [Windows ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/NamakSSR-2.2.1-Windows-x64.zip) | Extract the entire folder and double-click `Start.cmd`. |
+| Mac with Apple Silicon or Intel | [Universal ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/NamakSSR-2.2.1-macOS-Universal.zip) | Extract the folder and open `Start.command`. |
+| Android 8+ · ARM64 or x86-64 | [Android APK](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/NamakSSR-2.2.1-Android.apk) | Install the preview, open NamakSSR and tap **Transcribe sample**. |
+| Linux x86-64-v3 | [Optimized build](https://github.com/novatsingh/namakssr/releases/tag/v2.2.0) | Follow the [Linux instructions](#linux-setup). |
+
+[Checksums](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/SHA256SUMS.txt) · [Android screenshot](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/preview.png) · [Build and test results](https://github.com/novatsingh/namakssr/actions/runs/53110564206)
+
+### Use your own audio
+
+On Android, tap **Choose audio** and select a compatible file. Tap **Transcribe selected audio** and save the transcript. All processing stays on the device.
+
+On a computer, open a terminal in the extracted folder. Supply a mono 16 kHz PCM16 WAV or MPEG-1 Layer III MP3 and a new output filename. The result is a plain text transcript.
+
+```sh
+./namakssr recording.wav transcript.txt
+```
+
+Long files are split at quiet points. Review the transcript for errors, especially near pauses. Keep the data files alongside the executable. Windows also supports dragging your input onto `Start.cmd`.
+
+<details>
+<summary>Supported systems, signing and test coverage</summary>
+
+- Windows x64 and Apple Silicon macOS passed native sample tests. The Mac binary also includes an Intel slice. The minimum macOS target is 11.
+- The APK passed its sample test in an Android 15 x86-64 emulator. ARM64 is included. Physical Android devices and Intel Macs have not been tested.
+- The Windows binary is unsigned. The Mac executable has an ad hoc signature and is not notarized. Your system may flag or block the download. Review the [source and build instructions](docs/portable.md) before using the preview.
+- This Android preview uses a temporary signing certificate. Save your results before uninstalling. An update signed with another certificate will require a fresh install.
+- The desktop and Android builds use portable CPU code. Linux-specific options and benchmark numbers below apply to the optimized build. Colab runs remotely.
+
+</details>
+
+## Linux setup
+
 
 On Ubuntu 24.04 or Debian 13, install the dependencies once. The setup command downloads and verifies the **69.9 MB English model**. Subsequent transcriptions work offline.
 
@@ -32,7 +59,7 @@ make setup
 
 You should see the sentence above. The launcher picks the optimized engine on compatible AMD CPUs and the AVX2 build on other x86-64-v3 machines. To force the compatibility build, use `NAMAKSSR_COMPAT=1 ./namakssr --demo`.
 
-## Transcribe your own audio
+## Advanced Linux options
 
 ```sh
 ./namakssr recording.wav > transcript.txt
