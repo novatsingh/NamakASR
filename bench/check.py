@@ -3,6 +3,7 @@ import os,subprocess as sp,sys,struct,wave,tempfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 exe=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else root/'bin/namakssr-engine'
+if sys.argv[1:]==['--compat']:exe=root/'bin/namakssr-avx2'
 cmd=[exe,root/'models/namakssr-65m.q8']
 def exact(p,n):
  z=p.stdout.read(n)

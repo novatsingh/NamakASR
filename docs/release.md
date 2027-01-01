@@ -1,5 +1,7 @@
-Download **NamakSSR-2.2.0.tar.gz** for the complete offline package. It includes the verified English model and both CPU builds. Extract it and run `./namakssr --demo` to transcribe the sample.
+# NamakASR downloads
 
-The included engines require an x86-64-v3 Linux environment with glibc 2.35+, libgomp1 and libdeflate0. Use Python 3.11+ for model checks and warm mode. The standalone Q8 file is provided for source checkouts. The SpeedASR model has its own Apache 2.0 license.
+[Latest release](https://github.com/novatsingh/NamakASR/releases/latest) · [Quick start](../README.md#quick-start) · [Try live dictation](https://novatsingh.github.io/Namak/#listen)
 
-[Quick start](https://github.com/novatsingh/namakssr#quick-start) · [Browser demo](https://colab.research.google.com/github/novatsingh/namakssr/blob/main/demo.ipynb) · [Test results](https://github.com/novatsingh/namakssr/actions/runs/53109245284)
+Choose the archive for your operating system. Offline packages include the verified English model. For a source checkout, follow the [model setup instructions](../models/README.md).
+
+[Release archive](https://github.com/novatsingh/NamakASR/releases) · [Version 2.2 Linux package and original instructions](https://github.com/novatsingh/NamakASR/releases/tag/v2.2.0)

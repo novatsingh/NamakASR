@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 base=$(cd "$(dirname "$0")" && pwd)
+if [[ -n "${NAMAKASR_KEEP_PAUSES:-}" ]]; then export NAMAKSSR_KEEP_PAUSES="$NAMAKASR_KEEP_PAUSES"; fi
 case "${1:-}" in
   --version) echo 'NamakASR 2.4.1 Live • Namak 0.31.0'; exit 0 ;;
   -h|--help|'') echo 'Usage: ./namakasr FILE.wav | FILE.mp3 | --demo | --batch FILE.wav ... | --live [FILE.wav] | --warm [FILE.wav ...] | --version'; exit 0 ;;

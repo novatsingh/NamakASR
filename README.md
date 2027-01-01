@@ -1,4 +1,4 @@
-<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/banner.svg" width="100%" alt="NamakASR 2.4.1 · Turn English speech into text."></a>
+<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/namakasr-live-2.4.1.svg" width="100%" alt="NamakASR 2.4.1 · Turn English speech into text."></a>
 
 <p align="center">
   <a href="https://github.com/novatsingh/NamakASR/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/novatsingh/NamakASR?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
@@ -9,7 +9,7 @@
 
 <p align="center"><a href="https://novatsingh.github.io/Namak/#listen"><strong>Try live dictation ↗</strong></a> · <a href="#quick-start">Quick start</a> · <a href="https://github.com/novatsingh/NamakASR/releases/latest">Downloads</a> · <a href="#measurements">Benchmarks</a> · <a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://colab.research.google.com/github/novatsingh/NamakASR/blob/main/demo.ipynb">Colab</a></p>
 
-**NamakASR** means Namak Automatic Speech Recognition. Version 2.4.1 renames NamakSSR 2.4.0 and keeps the same model. Existing Linux scripts can still use `./namakssr`.
+**NamakASR** brings automatic speech recognition to Windows, macOS, Android, Linux and the browser.
 
 Transcribe English speech as you talk. [Open Namak Lab](https://novatsingh.github.io/Namak/#listen) and choose **Start live** for on-device dictation. The browser loads a 70 MB model on demand. You can try **Live sample** without granting microphone access.
 
@@ -101,7 +101,7 @@ Keep the latest partial for each phrase. Commit the text once when `final` is tr
 - File mode accepts mono 16 kHz PCM16 WAV or MPEG-1 Layer III MP3 up to one hour and 256 MiB. Convert other formats with `ffmpeg -i input.m4a -ac 1 -ar 16000 -c:a pcm_s16le recording.wav`.
 - Warm mode keeps the model loaded. It receives complete WAV clips up to 18 seconds and returns one JSON record per request. Without filenames, enter a path per line. It measures final transcription time after audio is available.
 - Set `NAMAK_THREADS` between 1 and 16 to control the long-file pool. The default is nine. Short requests use up to six threads.
-- Long audio uses pause shortening. Set `NAMAKSSR_KEEP_PAUSES=1` if quiet speech goes missing. Review important transcripts. Non-speech may produce words.
+- Long audio uses pause shortening. Set `NAMAKASR_KEEP_PAUSES=1` if quiet speech goes missing. Review important transcripts. Non-speech may produce words.
 
 ## Historical file benchmarks
 
@@ -137,7 +137,7 @@ flowchart LR
 ```sh
 make test
 NAMAKASR_COMPAT=1 make test
-python3 bench/check.py bin/namakssr-avx2
+python3 bench/check.py --compat
 ```
 
 To rebuild with GCC 14, use `bash build.sh --compat` for x86-64-v3 or `bash build.sh` for Zen 4. The build downloads and verifies Namak 0.31.0. For offline use, set `NAMAK_ARCHIVE` to the original [compiler ZIP](https://github.com/novatsingh/Namak/releases/download/v0.31.0/Namak-0.31.0.zip). The engine reuses the SpeedASR checkpoint without further training.

@@ -90,6 +90,6 @@ def run(directory, name):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory',type=Path)
-    parser.add_argument('engine',choices=['baseline22','namakssr-engine'])
+    parser.add_argument('engine',choices=['baseline22','namakasr-engine','namakssr-engine'])
     args=parser.parse_args()
-    print(json.dumps(run(args.directory,args.engine),indent=2))
+    print(json.dumps(run(args.directory,args.engine.replace('namakasr-', 'namakssr-')),indent=2))

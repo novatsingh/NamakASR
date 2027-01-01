@@ -1,4 +1,4 @@
-# NamakSSR 2.3 Fast vs 2.2 Fast
+# NamakASR 2.3 Fast vs 2.2 Fast
 
 | Measurement | 2.2 Fast | 2.3 Fast |
 | --- | ---: | ---: |
@@ -15,6 +15,8 @@ The goals were 700× long-file speed, below 2% word error rate on the full corpu
 ## One model and the same CPU
 
 Both engines used the unchanged SpeedASR English Q8 checkpoint on one AMD EPYC 9V74 Linux host, logical CPUs 0–8. No training, external language model, reference-driven corrections or transcript cache were used. The 2.2 executable in `bin/baseline22` has the same hash as the released engine. [Verify the numbers](../bench/verify23.py) against the checked-in binaries and measurement files.
+
+<a id="full-test-clean"></a>
 
 ### All 2,620 original recordings
 
@@ -59,7 +61,7 @@ root="$PWD"
 mkdir rerun && cd rerun
 bash "$root/bench/fetch.sh"
 tar -xzf test-clean.tar.gz
-python "$root/bench/full23.py" LibriSpeech/test-clean namakssr-engine > full23.json
+python "$root/bench/full23.py" LibriSpeech/test-clean namakasr-engine > full23.json
 python "$root/bench/full23.py" LibriSpeech/test-clean baseline22 > full22.json
 python "$root/bench/parallel23.py" LibriSpeech/test-clean > parallel23.json
 python "$root/bench/run.py" --fast23 speed23.json

@@ -8,14 +8,14 @@ from normalizers import EnglishTextNormalizer
 root=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('directory',type=Path,help='Extracted LibriSpeech/test-clean')
-p.add_argument('--engine',default='namakssr-engine',choices=['baseline22','namakssr-engine','namakssr-avx2'])
+p.add_argument('--engine',default='namakssr-engine',choices=['baseline22','namakasr-engine','namakasr-avx2','namakssr-engine','namakssr-avx2'])
 args=p.parse_args()
 audio=sorted(args.directory.glob('*/*/*.flac'))
 refs={k:r for txt in args.directory.glob('*/*/*.trans.txt')
       for k,r in (line.split(' ',1) for line in txt.read_text().splitlines())}
 if len(audio)!=2620 or set(refs)!={f.stem for f in audio}:sys.exit('Expected all 2,620 recordings with references')
 model=root/'models/namakssr-65m.q8'
-engine=root/'bin'/args.engine
+engine=root/'bin'/args.engine.replace('namakasr-', 'namakssr-')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 norm=EnglishTextNormalizer()
 def totals():return dict(utterances=0,samples=0,words=0,edits=0)

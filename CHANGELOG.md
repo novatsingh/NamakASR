@@ -2,8 +2,8 @@
 
 ## 2.4.1 Live
 
-- Renamed NamakSSR to NamakASR across the desktop apps, Android preview, browser, releases and documentation.
-- Added `./namakasr` and retained the Linux `./namakssr` alias. Existing model files and inference binaries work unchanged.
+- Adopted the name NamakASR across the desktop apps, Android preview, browser, releases and documentation.
+- Added `./namakasr` and retained the previous Linux command as an alias. Existing model files and inference binaries work unchanged.
 
 ## 2.4.0 Live
 
