@@ -1,4 +1,4 @@
-/* Offsets into the exact NamakSSR release image. */
+/* Offsets into the exact NamakASR release image. */
 static const int conv0[2]={64,384};
 static const int conv4[2]={448,9664};
 static const int conv7[2]={9792,157248};

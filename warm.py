@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One model load. Send a WAV path per line or pass a list on the command line."""
-import os,sys,subprocess as sp,struct,wave,json,time
+import sys,subprocess as sp,struct,wave,json,time
 from pathlib import Path
+from model import engine_name
 root=Path(__file__).resolve().parent
 def transcribe(worker,path):
  start=time.perf_counter()
@@ -16,7 +17,7 @@ def transcribe(worker,path):
  output=worker.stdout.read(size)
  if len(output)!=size:raise RuntimeError('Incomplete reply')
  return dict(file=path,ms=round((time.perf_counter()-start)*1000,3),text=output.decode())
-engine='namakssr-engine' if os.environ.get('NAMAKSSR_ENGINE')=='namakssr-engine' else 'namakssr-avx2'
+engine=engine_name()
 with sp.Popen([root/'bin'/engine,root/'models/namakssr-65m.q8','--adaptive'],stdin=sp.PIPE,stdout=sp.PIPE) as w:
  if w.stdout.read(4)!=b'NA20':sys.exit('Startup failed')
  print('Ready for WAV paths',file=sys.stderr)

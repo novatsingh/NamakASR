@@ -2,8 +2,8 @@
 import argparse
 import array
 import json
-import os
 from pathlib import Path
+from model import engine_name
 import struct
 import subprocess as sp
 import sys
@@ -100,7 +100,7 @@ def main():
     args=parser.parse_args()
     if args.partial_ms and not 200<=args.partial_ms<=16000:
         parser.error('Choose 200..16000 ms or 0')
-    engine = 'namakssr-engine' if os.getenv('NAMAKSSR_ENGINE')=='namakssr-engine' else 'namakssr-avx2'
+    engine = engine_name()
     cmd = [ROOT/'bin'/engine,ROOT/'models/namakssr-65m.q8','--adaptive']
     source = wave.open(args.wav,'rb') if args.wav else None
     try:

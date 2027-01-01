@@ -1,4 +1,4 @@
-// NamakSSR 2.3.0 Fast | Namak 0.31.0: offline, fixed-shape SpeedASR transducer runtime.
+// NamakASR 2.3.0 Fast | Namak 0.31.0: offline, fixed-shape SpeedASR transducer runtime.
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -47,7 +47,7 @@ static double now(void){struct timespec x;clock_gettime(CLOCK_MONOTONIC,&x);retu
 #endif
 #define MAXS 57600000
 typedef uint64_t U;
-static void fail(const char *s){fprintf(stderr,"NamakSSR: %s\n",s);
+static void fail(const char *s){fprintf(stderr,"NamakASR: %s\n",s);
 #ifdef BUNDLED
  app_failure(s);
 #endif
@@ -155,8 +155,8 @@ static void serve(void){
  }
 }
 int ENTRY(int argc,PathChar **argv){
- if(argc==2&&MATCH(argv[1],"--version")){puts("NamakSSR 2.3.0 Fast | Namak 0.31.0 | " BACKEND " | SpeedASR 65M Q8");return 0;}
- if(argc!=3&&argc!=4)fail("Usage: namakssr-engine models/namakssr-65m.q8 [--greedy] FILE.wav or FILE.mp3");
+ if(argc==2&&MATCH(argv[1],"--version")){puts("NamakASR 2.3.0 Fast | Namak 0.31.0 | " BACKEND " | SpeedASR 65M Q8");return 0;}
+ if(argc!=3&&argc!=4)fail("Usage: ENGINE MODEL.q8 [--greedy] FILE.wav or FILE.mp3");
  if(argc==4){if(!MATCH(argv[2],"--greedy"))fail("Unknown option");beam_size=1;}
  double cold=now();
 #ifdef BUNDLED

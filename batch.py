@@ -1,7 +1,7 @@
 """Transcribe up to 64 independent short recordings per batch with one checkpoint."""
 import json
-import os
 from pathlib import Path
+from model import engine_name
 import struct
 import subprocess as sp
 import sys
@@ -50,8 +50,8 @@ def request(worker, clips):
 
 def main(paths):
     if not paths:
-        raise ValueError('Usage: ./namakssr --batch clip1.wav clip2.wav ...')
-    name='namakssr-engine' if os.getenv('NAMAKSSR_ENGINE')=='namakssr-engine' else 'namakssr-avx2'
+        raise ValueError('Usage: ./namakasr --batch clip1.wav clip2.wav ...')
+    name=engine_name()
     with sp.Popen([ROOT/'bin'/name,ROOT/'models/namakssr-65m.q8','--batch'],
                   stdin=sp.PIPE,stdout=sp.PIPE) as worker:
         if worker.stdout.read(4)!=b'NB23':

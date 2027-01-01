@@ -1,4 +1,4 @@
-"""Fetch the pinned Namak source archive or verify a local copy for offline builds."""
+"""Fetch the Namak 0.31 compiler archive for NamakASR or verify a local copy for offline builds."""
 from pathlib import Path
 import hashlib
 import io

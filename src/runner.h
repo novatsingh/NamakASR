@@ -1,7 +1,7 @@
-// NamakSSR 2.3 Linux scheduler. A single request owns the queue.
+// NamakASR 2.3 Linux scheduler. A single request owns the queue.
 // Encoder scratch is private. The same checkpoint is mapped once.
 #include <stdatomic.h>
-extern int namakssr_plan(int n,int original),namakssr_cut(int left,int future,int quiet);
+extern int namakasr_plan(int n,int original),namakasr_cut(int left,int future,int quiet);
 static int workers;
 typedef struct{int off,n,id;} Part;
 static Part *jobs;
@@ -117,7 +117,7 @@ static char *many(short *pcm,int n){
   if(i<n)quick(raw,n,text);
   if(!pcm)free(raw);return text;
  }
- int m=namakssr_plan(n,original);
+ int m=namakasr_plan(n,original);
  int capacity=n/64000+2;
  Part *parts=mem(sizeof(Part)*capacity);sentences=mem(capacity*sizeof(char*));
  int off=0,i=0;
@@ -127,7 +127,7 @@ static char *many(short *pcm,int n){
    int remain=m-i-1;
    if(remain<0)fail("Segment count");
    l=remain?boundary(raw+off,left,left/(remain+1)):left;
-   l=namakssr_cut(left,remain,l);
+   l=namakasr_cut(left,remain,l);
   }
   if(l<=0||l>288000||i>=capacity)fail("Invalid segment length");
   parts[i]=(Part){off,l,i};off+=l;i++;

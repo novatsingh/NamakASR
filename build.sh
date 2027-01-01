@@ -13,7 +13,7 @@ cp "$dir/namak_tensor.h" src/namak_tensor.h
 python3 -c 'from tensor.gen import quant;print("\n".join(quant(r,2) for r in (1,2,3,4)));print(quant(4,1))' > src/join.h
 # Generate and link the NAMAK wave planner into the runtime.
 python3 "$compiler" emit --strict src/plan.namak > "$dir/plan.c"
-echo 'int namakssr_plan(int n,int original){return (int)fn_pieces(n,original);} int namakssr_cut(int n,int f,int q){return (int)fn_clamp_cut(n,f,q);}' >> "$dir/plan.c"
+echo 'int namakasr_plan(int n,int original){return (int)fn_pieces(n,original);} int namakasr_cut(int n,int f,int q){return (int)fn_clamp_cut(n,f,q);}' >> "$dir/plan.c"
 gcc -O3 -std=gnu11 -Dmain=planner_example -c "$dir/plan.c" -o "$dir/plan.o"
 mkdir -p bin
 target=bin/namakssr-engine

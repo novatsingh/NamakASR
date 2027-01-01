@@ -8,6 +8,11 @@ MODEL=ROOT/"models"/NAME
 SIZE=69877120
 DIGEST="b68a86414a20c9c24d809efbc07c9afedf2da2daed280f99a903f99b90097728"
 
+def engine_name():
+    # Keep the on-disk names tied to the published benchmark checksums.
+    selected=os.getenv('NAMAKASR_ENGINE',os.getenv('NAMAKSSR_ENGINE',''))
+    return 'namakssr-engine' if selected in ('namakasr-engine','namakssr-engine') else 'namakssr-avx2'
+
 def verify(path):
     if path.stat().st_size!=SIZE:
         raise ValueError("Unexpected file size")

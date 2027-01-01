@@ -3,8 +3,11 @@ import json,subprocess,sys
 from pathlib import Path
 from model import ROOT,MODEL,verify
 verify(MODEL)
+for cli_name in ('namakasr','namakssr'):
+    output=subprocess.check_output([ROOT/cli_name,'--help'],text=True)
+    assert output.startswith('Usage: ./namakasr ')
 def cli(*args):
-    return subprocess.check_output([ROOT/'namakssr',*args],text=True).strip()
+    return subprocess.check_output([ROOT/'namakasr',*args],text=True).strip()
 expected=(ROOT/'examples/train.txt').read_text().strip()
 clip=ROOT/'examples/train.wav'
 assert cli('--demo')==expected

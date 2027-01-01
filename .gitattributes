@@ -5,3 +5,5 @@
 *.q8 binary
 *.vsix binary
 bin/* binary
+
+bin/*.md text diff merge=text eol=lf
