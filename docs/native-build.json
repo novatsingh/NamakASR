@@ -1,6 +1,7 @@
 {
-  "title": "NamakSSR",
-  "version": "2.2.1",
-  "commit": "dfe77f3dc0d52cb1dafe8203e3114ecbb99cae61",
-  "run": 53110564206
+  "title": "NamakSSR Fast",
+  "version": "2.3.0",
+  "commit": "f26ab9d8bdf664ce81c14d1d2bdc8e573f7cfa0b",
+  "run": 53126908154,
+  "test_run": 53126908172
 }
