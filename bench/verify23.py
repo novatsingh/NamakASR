@@ -46,3 +46,12 @@ for run,batch in zip(serial,bulk['results'],strict=True):
     assert len(samples)==160 and median(samples)==timing['warm']['median_ms']
     assert sorted(samples)[151]==timing['warm']['p95_ms']
     print(name,total['wer_percent'],timing['speed'],median(samples))
+
+rerun = read('file-check-2.4.2')
+for key in ('engine_sha256', 'model_sha256', 'corpus_sha256', 'output_sha256', 'speakers'):
+    if rerun[key] != serial[1][key]:
+        raise ValueError('2.4.2 file regression mismatch in ' + key)
+for key in ('clips', 'samples', 'words', 'insert', 'delete', 'replace', 'edits', 'wer_percent'):
+    if rerun['totals'][key] != serial[1]['totals'][key]:
+        raise ValueError('2.4.2 file total mismatch in ' + key)
+print('2.4.2 file regression matched all 2,620 transcripts by aggregate digest')

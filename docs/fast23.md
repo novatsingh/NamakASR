@@ -68,3 +68,19 @@ python "$root/bench/run.py" --fast23 speed23.json
 ```
 
 Use the shipped executables to reproduce the recorded hashes. The results include model, audio and executable fingerprints. A local rebuild can change the binary hash. Read [the data attribution](../NOTICE) and [the earlier measurements](benchmark.md) for context.
+
+## 2.4.2 regression check
+
+We reran the optimized Linux worker on the 2,620 original test-clean clips. The [new run](file-check-2.4.2.json) and [2.3 baseline](full23.json) match on the model, worker, input and transcript SHA-256 digests and all 40 per-speaker counts.
+
+| File recognition | 2.4.2 rerun |
+| --- | ---: |
+| Reference words | 53,027 |
+| Insertions / deletions / substitutions | 100 / 206 / 1,072 |
+| Word error rate | 2.5987% |
+| Median / p95 request time | 33.64 / 113.40 ms |
+| Serial throughput | 165.87× |
+
+The first attempt stopped after the 1,600-clip progress message. The worker stream ended before the next reply header could be decoded. Its cause is unknown. A fresh process ran the full set from the beginning with exit code 0. No partial results are included. Other build work was running on the host. Use this run to check transcript stability. The timing conditions differed from the original benchmark.
+
+Run `python3 bench/full23.py /path/to/LibriSpeech/test-clean namakasr-engine` with the benchmark dependencies on a compatible AVX-512 VNNI Linux machine. This checks completed utterances. See [the separate live replay](streaming.md#complete-utterance-replay) for first-word timing.

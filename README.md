@@ -52,7 +52,7 @@ The stable-word latency excludes recordings that never settled on the right word
 
 In the earlier [40-clip development check](docs/streaming.md#latency-check), the first draft arrived a median 256.8 ms after detected activity, or 530.5 ms from recording start. Only 21 of the 40 drafts began with the correct word. Those clips were also used to tune activity detection.
 
-For completed recordings, the [2.3 file benchmark](docs/fast23.md) measured 2.5987% word error on 2,620 LibriSpeech test-clean clips. That result describes read English with the existing Linux engine. It cannot predict the accuracy of an unfinished phrase in a noisy room.
+For completed recordings, the [2.4.2 rerun](docs/fast23.md#242-regression-check) reproduced 2.5987% word error on 2,620 LibriSpeech test-clean clips. That result describes read English with the existing Linux engine. It cannot predict the accuracy of an unfinished phrase in a noisy room.
 
 ## Test and rebuild
 
