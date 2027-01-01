@@ -1,0 +1,10 @@
+NovaASR 1.6.0 | Offline English transcription
+Uses the pretrained SpeedAudio261119/SpeedASR-v1-65M model and its token table
+https://huggingface.co/SpeedAudio261119/SpeedASR-v1-65M/tree/276f8857aecf2667740567c73c83d681501eb534
+Model license: Apache 2.0. Modified here for deployment: quantized and packed
+encoder projections, reordered kernels, matrix sums, float decoder and vocabulary.
+No additional training. Independent native inference implementation by NovaASR.
+Architecture reference: Icefall Zipformer, Copyright 2021-2023 Xiaomi Corp.
+Fangjun Kuang, Daniel Povey, Zengwei Yao and other contributors. See the enclosed licenses.
+MP3 decoder: minimp3 by lieff and contributors, CC0 1.0.
+https://github.com/lieff/minimp3

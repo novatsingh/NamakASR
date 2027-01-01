@@ -1,0 +1,20 @@
+// Durable cut points across thread counts. All values are samples at 16 kHz.
+// Leave room for at least four and at most sixteen seconds per future job.
+fn pieces(samples: u64) -> u64 {
+    var jobs = (samples + 96000) / 192000;
+    if jobs < 2 { jobs = 2; }
+    return jobs;
+}
+
+fn clamp_cut(left: u64, future: u64, quiet: u64) -> u64 {
+    var chosen = quiet;
+    if chosen < 64000 { chosen = 64000; }
+    if chosen > 256000 { chosen = 256000; }
+    if left > future * 256000 + chosen { chosen = left - future * 256000; }
+    if left < future * 64000 + chosen { chosen = left - future * 64000; }
+    return chosen;
+}
+fn main() {
+    print(pieces(7680000));
+    print(clamp_cut(290000, 1, 248000));
+}

@@ -1,0 +1,445 @@
+{
+  "audio": {
+    "1284": {
+      "sha256": "942234ce87f15fda27ac13f16329f0ae89a5e91da7c59dd95e8e852ad2c1434d",
+      "seconds": 475.2650625,
+      "reference_sha256": "2b0a8a96ccdb5ac6a470821bada1df12aa6260a8006ec9f6555a107c9c096c27"
+    },
+    "1995": {
+      "sha256": "c7a7487a466891019522f77fbf4496697ec1df99530a1523e0c46ec187621eed",
+      "seconds": 478.175125,
+      "reference_sha256": "aeda3d5830968181bd55ccba04ee302aad8dbb1ae4f3ce6ce9df8006fab19155"
+    },
+    "260": {
+      "sha256": "5e99b0c4092c9d1de3afb87bd767215a11cb4ba82ae4671266d590dee06b8cfb",
+      "seconds": 478.1200625,
+      "reference_sha256": "642602fa154693aed2abddd8a25d439e40f644cd2dae1eaec8408999355b848c"
+    },
+    "1320": {
+      "sha256": "1396febaf5cfd2d878128fab77b63f606ccb1fa2ced214a65b368350843f8c3c",
+      "seconds": 477.1249375,
+      "reference_sha256": "9f0aae103ec4010c30f1eea3a00bdaed1dc7891133d7f35d8f63ae36b3b16d9c"
+    },
+    "2094": {
+      "sha256": "69ffac1df2645b722884e2ac86e945ba877fbe5857902810b58f13d4cea43378",
+      "seconds": 472.925,
+      "reference_sha256": "aa85a562d6eb60a7aa9480f7d52220244f89b33d5fe28f654c2f670d63aaf1e5"
+    },
+    "jfk": {
+      "sha256": "59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e",
+      "seconds": 11.0
+    }
+  },
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "allowed_processors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "threads_max": 9,
+  "timed_audio_s": 1431.56025,
+  "model_sha256": "b68a86414a20c9c24d809efbc07c9afedf2da2daed280f99a903f99b90097728",
+  "executables": {
+    "baseline21": "903689e74d7d702c5f3117f18bfdfa00d390ac4e8cbe8131020a81d0784e5807",
+    "namakssr-engine": "46fb6d41a0db02e66a15e56a9a4dc3d23521bb1e3cd0f973ace5208ca93c7db6"
+  },
+  "results": {
+    "baseline21": {
+      "cold_jfk": [
+        {
+          "seconds": 0.176301164,
+          "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.1255 s after load | 0.0000 s read | 0.1723 s total | 87.6x | beam 4"
+        },
+        {
+          "seconds": 0.183858926,
+          "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.1357 s after load | 0.0000 s read | 0.1806 s total | 81.1x | beam 4"
+        },
+        {
+          "seconds": 0.297234462,
+          "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.1293 s after load | 0.0000 s read | 0.2945 s total | 85.1x | beam 4"
+        },
+        {
+          "seconds": 0.204669735,
+          "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.1261 s after load | 0.0000 s read | 0.2007 s total | 87.2x | beam 4"
+        },
+        {
+          "seconds": 0.179692025,
+          "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.1280 s after load | 0.0000 s read | 0.1759 s total | 85.9x | beam 4"
+        }
+      ],
+      "rounds": [
+        {
+          "files": {
+            "1284": {
+              "seconds": 1.081607079,
+              "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n475.265 audio seconds | 0.9603 s after load | 0.0000 s read | 1.0747 s total | 494.9x | beam 4"
+            },
+            "1995": {
+              "seconds": 1.029481174,
+              "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n478.175 audio seconds | 0.9743 s after load | 0.0000 s read | 1.0228 s total | 490.8x | beam 4"
+            },
+            "260": {
+              "seconds": 1.004913735,
+              "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n478.120 audio seconds | 0.9416 s after load | 0.0000 s read | 0.9974 s total | 507.8x | beam 4"
+            }
+          },
+          "total_s": 3.116001988
+        },
+        {
+          "files": {
+            "1284": {
+              "seconds": 0.993142859,
+              "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n475.265 audio seconds | 0.9050 s after load | 0.0000 s read | 0.9864 s total | 525.2x | beam 4"
+            },
+            "1995": {
+              "seconds": 1.067947391,
+              "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n478.175 audio seconds | 1.0087 s after load | 0.0000 s read | 1.0559 s total | 474.0x | beam 4"
+            },
+            "260": {
+              "seconds": 0.913903052,
+              "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n478.120 audio seconds | 0.8605 s after load | 0.0000 s read | 0.9062 s total | 555.6x | beam 4"
+            }
+          },
+          "total_s": 2.9749933019999997
+        },
+        {
+          "files": {
+            "1284": {
+              "seconds": 0.999432651,
+              "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n475.265 audio seconds | 0.9447 s after load | 0.0000 s read | 0.9914 s total | 503.1x | beam 4"
+            },
+            "1995": {
+              "seconds": 1.071705585,
+              "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n478.175 audio seconds | 1.0193 s after load | 0.0000 s read | 1.0648 s total | 469.1x | beam 4"
+            },
+            "260": {
+              "seconds": 0.982807678,
+              "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n478.120 audio seconds | 0.9223 s after load | 0.0000 s read | 0.9751 s total | 518.4x | beam 4"
+            }
+          },
+          "total_s": 3.053945914
+        }
+      ],
+      "wer_by_file": {
+        "1284": {
+          "words": 1460,
+          "errors": 25,
+          "wer": 1.7123287671232876,
+          "insert": 1,
+          "delete": 2,
+          "replace": 22
+        },
+        "1995": {
+          "words": 1274,
+          "errors": 32,
+          "wer": 2.511773940345369,
+          "insert": 0,
+          "delete": 6,
+          "replace": 26
+        },
+        "260": {
+          "words": 1276,
+          "errors": 25,
+          "wer": 1.9592476489028212,
+          "insert": 2,
+          "delete": 5,
+          "replace": 18
+        },
+        "1320": {
+          "words": 1477,
+          "errors": 21,
+          "wer": 1.4218009478672986,
+          "insert": 0,
+          "delete": 0,
+          "replace": 21
+        },
+        "2094": {
+          "words": 1338,
+          "errors": 57,
+          "wer": 4.260089686098655,
+          "insert": 6,
+          "delete": 4,
+          "replace": 47
+        }
+      },
+      "warm": {
+        "excluded_first_ms": 131.710541,
+        "requests_ms": [
+          143.759774,
+          153.212212,
+          129.427074,
+          128.720818,
+          129.691146,
+          128.926117,
+          125.368952,
+          125.953536,
+          125.843538,
+          127.004475,
+          127.663616,
+          128.352763,
+          128.745304,
+          127.541478,
+          150.376999,
+          127.543555,
+          122.990015,
+          125.702966,
+          122.90022,
+          123.10606,
+          122.91957,
+          122.729884,
+          299.399975,
+          131.003681,
+          131.299184,
+          129.275951,
+          137.647053,
+          128.209197,
+          149.754314,
+          145.533986,
+          134.762063,
+          139.589515,
+          145.818364,
+          127.847883,
+          125.778459,
+          129.18898,
+          123.887065,
+          130.551224,
+          131.926867,
+          130.151007
+        ],
+        "median_ms": 128.8357105,
+        "p95_ms": 150.376999
+      },
+      "cold_jfk_median_ms": 183.858926,
+      "wall_s": 3.053945914,
+      "speed": 468.7575649055847,
+      "extra_files": {
+        "1320": {
+          "seconds": 1.204772997,
+          "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n477.125 audio seconds | 1.1464 s after load | 0.0002 s read | 1.1959 s total | 416.2x | beam 4"
+        },
+        "2094": {
+          "seconds": 1.267930807,
+          "log": "SALT 0.16: up to 9 independent CPU lanes\nCPU AVX512-VNNI, 1 thread(s) per lane\n472.925 audio seconds | 1.1705 s after load | 0.0001 s read | 1.2583 s total | 404.0x | beam 4"
+        }
+      },
+      "words": 6825,
+      "errors": 160,
+      "wer": 2.3443223443223444,
+      "targets": {
+        "speed": false,
+        "wer": false,
+        "warm": false
+      },
+      "transcript_sha256": {
+        "1284": "96e0ec683af63ad006493e76f4af736485d5d608cab10c158f01285a5953909d",
+        "1995": "6f38aa89bf5b5fc7f25d49d34f0fe04db5b21cd49aba19a4e4edf6ef00521182",
+        "260": "c7b9b4476f5f893a5d24bf9d4e23f8cde3ccdaba2e9103d9077fcdc265da2f53",
+        "jfk": "37d003a932256f11d07e00d0c1478443140ea5e87d817b0f8bc577c1d2aa2e1b",
+        "1320": "f97ea938cbf1a08b59b14b753422393f7f29e46e1c00dd353528c3055456afaa",
+        "2094": "56acc2ada49ccfd15e0d74c84157984298c23ffa74add97ccc82b68eb456ab47"
+      }
+    },
+    "namakssr-engine": {
+      "cold_jfk": [
+        {
+          "seconds": 0.079544168,
+          "log": "CPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.0659 s after load | 0.0000 s read | 0.0729 s total | 167.0x | beam 4"
+        },
+        {
+          "seconds": 0.101559171,
+          "log": "CPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.0890 s after load | 0.0000 s read | 0.0969 s total | 123.7x | beam 4"
+        },
+        {
+          "seconds": 0.066094825,
+          "log": "CPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.0537 s after load | 0.0000 s read | 0.0617 s total | 204.7x | beam 4"
+        },
+        {
+          "seconds": 0.07802483,
+          "log": "CPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.0648 s after load | 0.0000 s read | 0.0744 s total | 169.8x | beam 4"
+        },
+        {
+          "seconds": 0.060653199,
+          "log": "CPU AVX512-VNNI, 1 thread(s) per lane\n11.000 audio seconds | 0.0513 s after load | 0.0000 s read | 0.0589 s total | 214.6x | beam 4"
+        }
+      ],
+      "rounds": [
+        {
+          "files": {
+            "1284": {
+              "seconds": 0.88269705,
+              "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 451.515 of 475.265 seconds after pause shortening.\n475.265 audio seconds | 0.8642 s after load | 0.0000 s read | 0.8718 s total | 550.0x | beam 4"
+            },
+            "1995": {
+              "seconds": 0.919298629,
+              "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 450.445 of 478.175 seconds after pause shortening.\n478.175 audio seconds | 0.8987 s after load | 0.0000 s read | 0.9088 s total | 532.1x | beam 4"
+            },
+            "260": {
+              "seconds": 0.734265811,
+              "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 431.320 of 478.120 seconds after pause shortening.\n478.120 audio seconds | 0.7171 s after load | 0.0002 s read | 0.7264 s total | 666.7x | beam 4"
+            }
+          },
+          "total_s": 2.5362614900000002
+        },
+        {
+          "files": {
+            "1284": {
+              "seconds": 0.871721851,
+              "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 451.515 of 475.265 seconds after pause shortening.\n475.265 audio seconds | 0.8544 s after load | 0.0000 s read | 0.8624 s total | 556.3x | beam 4"
+            },
+            "1995": {
+              "seconds": 0.794885299,
+              "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 450.445 of 478.175 seconds after pause shortening.\n478.175 audio seconds | 0.7760 s after load | 0.0000 s read | 0.7851 s total | 616.2x | beam 4"
+            },
+            "260": {
+              "seconds": 0.771652554,
+              "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 431.320 of 478.120 seconds after pause shortening.\n478.120 audio seconds | 0.7533 s after load | 0.0004 s read | 0.7630 s total | 634.7x | beam 4"
+            }
+          },
+          "total_s": 2.438259704
+        },
+        {
+          "files": {
+            "1284": {
+              "seconds": 0.986683086,
+              "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 451.515 of 475.265 seconds after pause shortening.\n475.265 audio seconds | 0.9715 s after load | 0.0000 s read | 0.9796 s total | 489.2x | beam 4"
+            },
+            "1995": {
+              "seconds": 0.959498746,
+              "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 450.445 of 478.175 seconds after pause shortening.\n478.175 audio seconds | 0.9443 s after load | 0.0000 s read | 0.9520 s total | 506.4x | beam 4"
+            },
+            "260": {
+              "seconds": 0.812030107,
+              "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 431.320 of 478.120 seconds after pause shortening.\n478.120 audio seconds | 0.7962 s after load | 0.0000 s read | 0.8048 s total | 600.5x | beam 4"
+            }
+          },
+          "total_s": 2.7582119389999997
+        }
+      ],
+      "wer_by_file": {
+        "1284": {
+          "words": 1460,
+          "errors": 25,
+          "wer": 1.7123287671232876,
+          "insert": 2,
+          "delete": 2,
+          "replace": 21
+        },
+        "1995": {
+          "words": 1274,
+          "errors": 33,
+          "wer": 2.5902668759811616,
+          "insert": 1,
+          "delete": 6,
+          "replace": 26
+        },
+        "260": {
+          "words": 1276,
+          "errors": 26,
+          "wer": 2.0376175548589344,
+          "insert": 2,
+          "delete": 7,
+          "replace": 17
+        },
+        "1320": {
+          "words": 1477,
+          "errors": 22,
+          "wer": 1.4895057549085986,
+          "insert": 0,
+          "delete": 0,
+          "replace": 22
+        },
+        "2094": {
+          "words": 1338,
+          "errors": 52,
+          "wer": 3.8863976083707024,
+          "insert": 4,
+          "delete": 4,
+          "replace": 44
+        }
+      },
+      "warm": {
+        "excluded_first_ms": 143.74668,
+        "requests_ms": [
+          56.639109,
+          39.392255,
+          41.343136,
+          39.287918,
+          44.566377,
+          52.73167,
+          49.937364,
+          79.774007,
+          43.700376,
+          64.740708,
+          58.975283,
+          54.293546,
+          36.693322,
+          38.326034,
+          56.226059,
+          54.06249,
+          46.567252,
+          52.574224,
+          54.949855,
+          70.142559,
+          49.925019,
+          51.155042,
+          45.724817,
+          45.460591,
+          52.785391,
+          49.307778,
+          65.057567,
+          60.110426,
+          53.302947,
+          94.695229,
+          54.666224,
+          51.969603,
+          64.508805,
+          52.81113,
+          51.543155,
+          62.062922,
+          88.613045,
+          58.145088,
+          82.039407,
+          66.015962
+        ],
+        "median_ms": 53.057038500000004,
+        "p95_ms": 82.039407
+      },
+      "cold_jfk_median_ms": 78.02483000000001,
+      "wall_s": 2.5362614900000002,
+      "speed": 564.4371669263487,
+      "extra_files": {
+        "1320": {
+          "seconds": 0.791988705,
+          "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 461.735 of 477.125 seconds after pause shortening.\n477.125 audio seconds | 0.7727 s after load | 0.0005 s read | 0.7826 s total | 617.5x | beam 4"
+        },
+        "2094": {
+          "seconds": 0.896802758,
+          "log": "CPU AVX512-VNNI, 1 thread(s) per lane\nKept 463.095 of 472.925 seconds after pause shortening.\n472.925 audio seconds | 0.8808 s after load | 0.0002 s read | 0.8881 s total | 536.9x | beam 4"
+        }
+      },
+      "words": 6825,
+      "errors": 158,
+      "wer": 2.3150183150183152,
+      "targets": {
+        "speed": false,
+        "wer": false,
+        "warm": false
+      },
+      "transcript_sha256": {
+        "1284": "3a828bb7f45611188151853a553339da059b858e39cf7d27f0e89100a0ea9e52",
+        "1995": "ef4a07030874d9989d40a5e69fc4c15ab7f96b108ed7e3b13771af1e65709628",
+        "260": "5d5773fb05a11f04e217598f936ed92765ea45c8a6bd050027736336cdb01c7c",
+        "jfk": "37d003a932256f11d07e00d0c1478443140ea5e87d817b0f8bc577c1d2aa2e1b",
+        "1320": "940228d5559fe22acf1606fb03b67b5ed3930799e2399729567391b299254731",
+        "2094": "a2945b16ff2d0357a1054c36edeec6c9df130b38dd98fdded345233c3d73bc67"
+      }
+    }
+  }
+}

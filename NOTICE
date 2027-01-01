@@ -1,0 +1,14 @@
+NamakSSR 2.2.0 Fast uses the SpeedASR 65M English checkpoint, which was packed
+and quantized for deployment. NamakSSR changes the inference engine, segment
+planner, scheduling, data layout and runtime interface. No new training was done.
+The MIT license covers original project code. The model is distributed separately
+under Apache 2.0. See licenses/SpeedASR.txt and the original credits in LICENSES.txt.
+The unmodified 2.1 comparison binary retains its historical product name.
+The OpenAI Whisper normalizer is MIT licensed. See licenses/Whisper.txt.
+The benchmark uses LibriSpeech ASR corpus by Vassil Panayotov, Guoguo Chen,
+Daniel Povey and Sanjeev Khudanpur (CC BY 4.0, https://www.openslr.org/12/).
+The benchmark concatenates utterances per speaker, converts audio to WAV,
+normalizes references and evaluates edit distance. https://creativecommons.org/licenses/by/4.0/
+JFK fixture source: https://github.com/ggml-org/whisper.cpp/tree/master/samples
+The supplied train.wav example was synthesized with NamakTTS 0.7.0 and
+resampled from 24 kHz to 16 kHz. No personal recordings are included.

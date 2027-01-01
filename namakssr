@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -eu
+base=$(cd "$(dirname "$0")" && pwd)
+case "${1:-}" in
+  --version) echo 'NamakSSR 2.2.0 Fast • Namak 0.19.0'; exit 0 ;;
+  -h|--help|'') echo 'Usage: ./namakssr FILE.wav | FILE.mp3 | --demo | --warm [FILE.wav ...] | --version'; exit 0 ;;
+esac
+if [[ "$(uname -sm)" != 'Linux x86_64' ]]; then
+  echo 'Use a compatible x86-64 Linux environment or open demo.ipynb in Colab.' >&2
+  exit 2
+fi
+flags=" $(awk '/^flags/ {print; exit}' /proc/cpuinfo) "
+for feature in avx2 fma f16c bmi1 bmi2 movbe abm; do
+  [[ "$flags" == *" $feature "* ]] || { echo "Requires x86-64-v3. Missing $feature." >&2; exit 2; }
+done
+export NAMAKSSR_ENGINE=namakssr-avx2
+if [[ "${NAMAKSSR_COMPAT:-0}" != 1 ]] && grep -q 'AuthenticAMD' /proc/cpuinfo && [[ "$flags" == *" avx512_vnni "* && "$flags" == *" avx512bw "* && "$flags" == *" avx512vl "* && "$flags" == *" avx512dq "* ]]; then
+  export NAMAKSSR_ENGINE=namakssr-engine
+fi
+model="$base/models/namakssr-65m.q8"
+if [[ ! -r "$model" ]]; then echo 'Run python3 model.py first.' >&2; exit 2; fi
+if [[ "$1" == --demo ]]; then set -- "$base/examples/train.wav"; fi
+if [[ "$1" == --warm ]]; then shift; exec python3 "$base/warm.py" "$@"; fi
+[[ $# -eq 1 && -f "$1" ]] || { echo 'Pass one WAV or MP3 file.' >&2; exit 2; }
+exec "$base/bin/$NAMAKSSR_ENGINE" "$model" "$1"
