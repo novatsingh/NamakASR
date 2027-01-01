@@ -1,7 +1,7 @@
 ![NamakSSR Fast](docs/banner.svg)
 
 <p align="center"><strong>Turn English audio into text with a 65M-parameter model that runs on your CPU.</strong></p>
-<p align="center"><a href="https://colab.research.google.com/github/novatsingh/namakssr/blob/main/demo.ipynb"><b>Open in Colab</b></a> · <a href="#quick-start">Quick start</a> · <a href="#results">Results</a> · <a href="models/README.md">Model</a> · <a href="LICENSE">License</a></p>
+<p align="center"><a href="https://colab.research.google.com/github/novatsingh/namakssr/blob/main/demo.ipynb"><b>Open in Colab</b></a> · <a href="#quick-start">Quick start</a> · <a href="#results">Results</a> · <a href="models/README.md">Model</a> · <a href="https://github.com/novatsingh/namakssr/releases">Downloads</a> · <a href="LICENSE">License</a></p>
 
 [▶ Listen to the 4.6 second sample](https://raw.githubusercontent.com/novatsingh/namakssr/main/examples/train.wav) &nbsp; · &nbsp; [View the expected transcript](examples/train.txt)
 
@@ -15,7 +15,7 @@
 | macOS, Android or iPhone | [Open the notebook in Colab](https://colab.research.google.com/github/novatsingh/namakssr/blob/main/demo.ipynb) and run both cells on a hosted CPU. |
 | Linux PC or server | Run locally on an x86-64-v3 processor with Python 3.11+ and glibc 2.35+, libdeflate0 and libgomp1. |
 
-The packaged executables were tested on Debian 13. WSL2 and Colab need a compatible CPU and are unverified here. Colab runs on a remote machine. Keep private material on your own computer. This release has no native Windows, Mac or mobile app.
+The AVX2 build passed [model download and transcription tests on Ubuntu 24.04](https://github.com/novatsingh/namakssr/actions/runs/53109245284). Both builds passed local tests on Debian 13. WSL2 and Colab need a compatible CPU and are unverified here. Colab runs on a remote machine. Keep private material on your own computer. This release has no native Windows, Mac or mobile app.
 
 ## Quick start
 
