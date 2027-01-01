@@ -22,6 +22,8 @@ emit('rows',s[:i]+'''   memcpy(d,r,n*sizeof(float));
 s=get('compact')
 emit('compact',s[:s.index('#ifndef _WIN32')]+s[s.index('  compute(&j'):])
 s=get('encoder')
+# Short previews may pad to 600 ms. Final decoding still uses the original one-second floor.
+s=s.replace('frames<100','frames<60')
 s=s[:s.index('#if !defined(USE_CUDA)')]+'''
 #include "projection.h"
 static void run(Job a){

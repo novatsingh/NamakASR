@@ -36,10 +36,15 @@ def events(reader, infer, partial_ms):
     pending = bytearray()
     energy = []
     start = last = quiet = 0
-    peak = 0
+    peak = voiced = 0
+    onset = None
     def result(n, final):
-        nonlocal last, start, peak, quiet
+        nonlocal last, start, peak, quiet, voiced, onset
         text = infer(bytes(pending[:n]))
+        if voiced < 2:
+            text = ''
+        if not final:
+            text = text.rstrip('.!?')
         item = dict(start_ms=start//32, end_ms=(start+n)//32,
                     final=final, text=text)
         if final:
@@ -48,6 +53,8 @@ def events(reader, infer, partial_ms):
             del energy[:(n+FRAME*2-1)//(FRAME*2)]
             peak = max(energy,default=0)
             quiet = last = 0
+            onset = next((i for i,v in enumerate(energy) if v>=120),None)
+            voiced = sum(v >= max(40,peak*.035) for v in energy)
         else:
             last = n
         return item
@@ -64,6 +71,9 @@ def events(reader, infer, partial_ms):
         level = sum(map(abs,samples)) / len(samples)
         peak = max(level, peak*.995)
         quiet = quiet+1 if level < max(40,peak*.035) else 0
+        if level >= 120 and onset is None:
+            onset = len(energy)
+        voiced += int(quiet == 0)
         pending.extend(raw)
         energy.append(level)
         if len(energy) >= 800:
@@ -71,8 +81,14 @@ def events(reader, infer, partial_ms):
             yield result(cut*FRAME*2,True)
         elif quiet >= 25 and len(pending) >= RATE*2:
             yield result(len(pending),True)
-        elif partial_ms and len(pending)-last >= partial_ms*32:
-            yield result(len(pending),False)
+        elif partial_ms != 0 and voiced >= 2 and quiet < 5:
+            # Same automatic cadence as src/live.namak. An explicit interval
+            # continues to select a fixed cadence for existing API users.
+            count = len(energy)
+            step = 260 if not last or count < 100 else 500 if count < 250 else 1000 if count < 500 else 1600
+            enough = count-onset>=12 if onset is not None else voiced>=25
+            if enough and len(pending)-last >= (partial_ms or step)*32:
+                yield result(len(pending),False)
     if pending:
         yield result(len(pending),True)
 
@@ -80,7 +96,7 @@ def events(reader, infer, partial_ms):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('wav',nargs='?',help='16 kHz mono PCM16 WAV. Omit for raw s16le on stdin')
-    parser.add_argument('--partial-ms',type=int,default=800,help='0 for final events only')
+    parser.add_argument('--partial-ms',type=int,default=None,help='Adaptive by default, 0 for final events only')
     args=parser.parse_args()
     if args.partial_ms and not 200<=args.partial_ms<=16000:
         parser.error('Choose 200..16000 ms or 0')

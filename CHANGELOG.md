@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.0 Live
+
+- Added local microphone input on Windows, macOS and Android, plus PCM input on desktops.
+- Compiled the streaming schedule with Namak 0.31.0 and added a WebAssembly SIMD target for Namak Lab.
+- Added speech activity checks, revisable drafts and real-time replay tests. Final phrases retain the decoder's case and punctuation.
+- Kept the 2.3 Q8 weights and Linux inference binaries. No training was performed.
+
 ## 2.3.0 Fast
 
 - Built the Linux planner and optimized joiner kernels with Namak 0.31.0. Kept the existing English model and weights.

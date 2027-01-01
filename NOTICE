@@ -1,4 +1,4 @@
-NamakSSR 2.3.0 Fast uses the SpeedASR 65M English checkpoint, which was packed
+NamakSSR 2.4.0 Live uses the SpeedASR 65M English checkpoint, which was packed
 and quantized for deployment. NamakSSR changes the inference engine, segment
 planner, scheduling, data layout and runtime interface. No new training was done.
 The MIT license covers original project code. The model is distributed separately

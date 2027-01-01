@@ -1,0 +1,20 @@
+// One tick is 20 ms of 16 kHz mono input. Pulse 1 revises, 2 commits.
+// Let the first word arrive before the regular refresh interval. Bound
+// repeat work on long utterances without clipping the saved audio.
+fn live_tick(frames: u64, elapsed: u64, quiet: u64, first: u64) -> u64 {
+    var step = 12;
+    if frames > 99 { step = 24; }
+    if frames > 249 { step = 49; }
+    if frames > 499 { step = 79; }
+    if first == 1 { step = 12; }
+    var action = 0;
+    if elapsed > step { action = 1; }
+    if quiet > 24 && frames > 49 { action = 2; }
+    if frames > 799 { action = 2; }
+    return action;
+}
+
+fn main() {
+    print(live_tick(13, 13, 0, 1));
+    print(live_tick(50, 10, 25, 0));
+}

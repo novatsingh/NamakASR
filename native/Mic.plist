@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.namak.namakssr.live</string>
+<key>CFBundleName</key><string>NamakSSR Live</string>
+<key>NSMicrophoneUsageDescription</key><string>Transcribe your microphone locally while Live is running.</string>
+</dict></plist>

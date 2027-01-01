@@ -1,4 +1,4 @@
-<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/banner.svg" width="100%" alt="NamakSSR 2.3.0 · Turn English speech into text."></a>
+<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/banner.svg" width="100%" alt="NamakSSR 2.4.0 · Turn English speech into text."></a>
 
 <p align="center">
   <a href="https://github.com/novatsingh/NamakSSR/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/novatsingh/NamakSSR?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
@@ -9,19 +9,19 @@
 
 <p align="center"><a href="https://novatsingh.github.io/Namak/#listen"><strong>Transcribe a recording ↗</strong></a> · <a href="#quick-start">Quick start</a> · <a href="https://github.com/novatsingh/NamakSSR/releases/latest">Downloads</a> · <a href="#measurements">Benchmarks</a> · <a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://colab.research.google.com/github/novatsingh/NamakSSR/blob/main/demo.ipynb">Colab</a></p>
 
-Transcribe English speech on a CPU with a **65M-parameter model**. [Use the sample](https://novatsingh.github.io/Namak/#listen) or record up to 30 seconds and press **Transcribe**. The browser sends a completed clip for recognition.
+Transcribe English speech as you talk. [Open Namak Lab](https://novatsingh.github.io/Namak/#listen) and choose **Start live** for on-device dictation. The browser loads a 70 MB model on demand. You can try **Live sample** without granting microphone access.
 
-The web demo runs separately from the downloadable builds. It sends submitted audio to a public Hugging Face Space. Use the offline downloads for private material. The free server may take a moment to wake up.
+Live mode processes microphone audio locally. The separate **Transcribe** button for completed clips sends audio to a public Hugging Face Space. Use an offline app for private material.
 
 [▶ Listen to the 4.6 second sample](https://raw.githubusercontent.com/novatsingh/namakssr/main/examples/train.wav) &nbsp; · &nbsp; [View the expected transcript](examples/train.txt)
 
 > The train leaves at seven in the morning. Please meet me at the station.
 
-## New in 2.3 Fast
+## New in 2.4 Live
 
-Watch the transcript change while you speak, or send a folder of short clips through one loaded model. The Linux build uses Namak 0.31 to plan segments and generate CPU kernels. All packages use the existing English checkpoint without training.
+Windows, macOS and Android now support microphone dictation. The current phrase can change until you pause or stop. The decoder restores capitalization and punctuation. The 65M English model and Linux inference binaries are unchanged. Namak 0.31.0 compiles the live scheduler for the native apps and browser.
 
-[Live input guide](docs/streaming.md) · [What changed and how we measured it](docs/fast23.md)
+A warm Linux replay of 40 prefixes measured **256.8 ms** median from detected activity to first draft and **530.5 ms** from the beginning of the recording. The first word matched the reference in 21 of 40 initial drafts. Early text is provisional. [Method, scope and device instructions](docs/streaming.md) · [Raw measurements](docs/live24.json)
 
 ## Quick start
 
@@ -29,14 +29,14 @@ Download the file for your device. **Windows, Mac and Android packages include t
 
 | Device | Download | First run |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/NamakSSR-2.3.0-Windows-x64.zip) | Extract the entire folder and double-click `Start.cmd`. |
-| Mac with Apple Silicon or Intel | [Universal ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/NamakSSR-2.3.0-macOS-Universal.zip) | Extract the folder and open `Start.command`. |
-| Android 8+ · ARM64 or x86-64 | [Android APK](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/NamakSSR-2.3.0-Android.apk) | Install the preview, open NamakSSR and tap **Transcribe sample**. |
-| Linux x86-64-v3 | [Optimized build](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/NamakSSR-2.3.0-Linux-x64.tar.gz) | Extract and run `./namakssr --demo` inside the folder. [Dependencies](#linux-setup) |
+| Windows x64 | [Windows ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/NamakSSR-2.4.0-Windows-x64.zip) | Extract the entire folder and double-click `Live.cmd`. |
+| Mac with Apple Silicon or Intel | [Universal ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/NamakSSR-2.4.0-macOS-Universal.zip) | Extract the folder and open `Live.command`. |
+| Android 8+ · ARM64 or x86-64 | [Android APK](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/NamakSSR-2.4.0-Android.apk) | Install the preview, open NamakSSR and tap **Start dictation**. |
+| Linux x86-64-v3 | [Optimized build](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/NamakSSR-2.4.0-Linux-x64.tar.gz) | Extract and run `./namakssr --demo` inside the folder. [Dependencies](#linux-setup) |
 
-[Checksums](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/SHA256SUMS.txt) · [Android screenshot](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/preview.png) · [Build and test results](https://github.com/novatsingh/NamakSSR/actions/workflows/native.yml)
+[Checksums](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/SHA256SUMS.txt) · [Android screenshot](https://github.com/novatsingh/namakssr/releases/download/v2.4.0/preview.png) · [Build and test results](https://github.com/novatsingh/NamakSSR/actions/workflows/native.yml)
 
-<p align="center"><img src="https://github.com/novatsingh/NamakSSR/releases/download/v2.3.0/preview.png" width="260" alt="NamakSSR Android emulator screenshot from the 2.3.0 release test"></p>
+<p align="center"><img src="https://github.com/novatsingh/NamakSSR/releases/download/v2.4.0/preview.png" width="260" alt="NamakSSR Android emulator screenshot from the 2.4.0 release test"></p>
 
 ### Use your own audio
 
@@ -61,7 +61,7 @@ Long files are split at quiet points. Review the transcript for errors, especial
 
 </details>
 
-The mobile and desktop previews process files. Linux x64 also supports incremental input and short-clip batches. The new APK installs alongside 2.2.1.
+On Windows and Mac, press Enter to finish dictation. The Start launchers still handle files. The Android preview installs alongside 2.3.0.
 
 ## Linux setup
 
@@ -101,7 +101,7 @@ Keep the latest partial for each phrase. Commit the text once when `final` is tr
 - Set `NAMAK_THREADS` between 1 and 16 to control the long-file pool. The default is nine. Short requests use up to six threads.
 - Long audio uses pause shortening. Set `NAMAKSSR_KEEP_PAUSES=1` if quiet speech goes missing. Review important transcripts. Non-speech may produce words.
 
-## Measurements
+## Historical file benchmarks
 
 Both versions ran on the same AMD EPYC 9V74 host and used the identical 69,877,120-byte model. The full LibriSpeech test-clean comparison preserves all 2,620 utterance boundaries. The separate 11-second and long-file tests follow our earlier workload definitions.
 
@@ -115,7 +115,7 @@ Both versions ran on the same AMD EPYC 9V74 host and used the identical 69,877,1
 | Warm 11 s clip · median | 57.2 ms | 50.7 ms |
 | Warm 11 s clip · p95 | 83.3 ms | 72.1 ms |
 
-The new engine made seven more word edits on this set. Results describe read English on one Linux CPU. Short requests, parallel throughput, long files and live microphone delay measure different things.
+The 2.3 engine made seven more word edits on this set. Results describe read English on one Linux CPU. Short requests, parallel throughput, long files and live microphone delay measure different things.
 
 [Methods, targets and raw results](docs/fast23.md) · [2.2 results by speaker](docs/full22.json) · [2.3 results by speaker](docs/full23.json) · [Historical 2.1 comparison](docs/benchmark.md)
 

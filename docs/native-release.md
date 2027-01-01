@@ -1,16 +1,16 @@
-## NamakSSR 2.3 Fast
+## NamakSSR 2.4 Live
 
-Transcribe English audio offline with the same 65M Q8 model. This release adds adaptive decoding, reuse of cached predictions and a second pass on uncertain segments. No model training was performed.
+Use English dictation offline. The 65M Q8 model is unchanged. Namak 0.31.0 compiles the live scheduler. No new training was used.
 
-On the benchmark CPU, median long-file speed rose from 577.1× to 592.5× and warm latency fell from 57.2 to 50.7 ms. Nine-worker throughput fell from 682.6× to 662.6×. Across 2,620 clips the word error rate rose from 2.5855% to 2.5987%.
-
-| Download | Start here |
+| Device | Start dictation |
 | --- | --- |
-| Windows x64 ZIP | Extract the folder and run `Start.cmd`. |
-| macOS Universal ZIP | Extract and open `Start.command`. |
-| Android APK | Install the preview and tap **Transcribe sample**. This build installs alongside 2.2.1. |
-| Linux x64 tar.gz | Extract, enter the folder and run `./namakssr --demo`. Try `./namakssr --live examples/train.wav` for revisable output. |
+| Windows x64 | Extract the folder and run Live.cmd. |
+| Mac Universal | Extract the folder and open Live.command. |
+| Android 8+ | Install the APK, tap Start dictation and allow microphone access. The preview installs alongside 2.3. |
+| Linux x64 | Use the [microphone guide](https://github.com/novatsingh/NamakSSR/blob/v2.4.0/docs/streaming.md) or try ./namakssr --live examples/train.wav. |
 
-All four packages include the model. The GitHub-generated source archives require model setup. Use the [full comparison](https://github.com/novatsingh/NamakSSR/blob/v2.3.0/docs/fast23.md) for results and limitations. Linux measurements apply only to the optimized engine. The Windows binary is unsigned, macOS uses an ad hoc signature and Android uses a temporary test certificate. Physical Android devices and Intel Macs were not exercised.
+[Try Namak Lab](https://novatsingh.github.io/Namak/#listen) · [Build and replay tests](https://github.com/novatsingh/NamakSSR/actions/workflows/native.yml)
 
-Verify checksums with SHA256SUMS.txt and provenance with `gh attestation verify FILE --repo novatsingh/NamakSSR`.
+The first visible words are provisional. In a warm Linux replay with 40 speakers, median time to the first draft was 256.8 ms from detected activity and 530.5 ms including leading silence. The first word matched in 21/40 initial drafts. Other devices can take longer.
+
+Packages include the model. Source archives require model setup. The Windows binary is unsigned, macOS uses ad hoc signing without notarization and Android uses a temporary test certificate. Tests used simulated audio, Apple Silicon and an Android 15 x86-64 emulator. Intel Macs and physical Android devices remain untested.

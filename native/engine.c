@@ -1,11 +1,13 @@
-// Portable single-stream engine for 64-bit phones and desktops.
+// Portable single-stream engine for phones, desktops and browsers.
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 #include <math.h>
+#ifndef __wasm__
 #include <setjmp.h>
+#endif
 #define PI 3.14159265358979323846
 #define MAX_T 1500
 #define MAX_BATCH 1
@@ -15,9 +17,13 @@
 typedef uint64_t U;
 typedef char PathChar;
 #define OPENPATH(p) fopen(p,"rb")
+#ifdef __wasm__
+static void fail(const char *s){ __builtin_trap(); }
+#else
 static jmp_buf recover;
 static const char *reason;
 static void fail(const char *s){ reason=s; longjmp(recover,1); }
+#endif
 static void *mem(size_t n){ void *p=calloc(1,n);if(!p) fail("Insufficient memory");return p; }
 static void team(void(*fn)(void*,int,int),void*ctx,int n,int parallel){fn(ctx,0,n);}
 static float dot(const float *a,const float *b,int n){
@@ -30,6 +36,10 @@ static float dot(const float *a,const float *b,int n){
 #include "features.h"
 #include "encoder.inc"
 #include "decoder.inc"
+#include "live.h"
+#ifdef __wasm__
+#include "web.h"
+#else
 #include "input.h"
 #include "boundary.inc"
 
@@ -91,3 +101,4 @@ static const char *speech(const char *path,const char *source,const char *dest,c
     return reason;
 }
 #include "app.h"
+#endif

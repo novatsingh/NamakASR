@@ -18,6 +18,10 @@ See the [workflow](../.github/workflows/native.yml) for the exact build steps. D
 
 [Model terms](../licenses/SpeedASR.txt) · [Project credits](../NOTICE)
 
-## Version 2.3
+## Version 2.4
 
-The mobile and desktop apps share the new prediction cache, adaptive beam and wider search on uncertain phrases. Their portable inference path retains the platform-specific projection and file segmentation. The Linux streaming reader, batch scheduler and AVX-512 fusion are separate. The Android preview has the application ID `org.namak.namakssr.v23` so that the older, separately signed preview can stay installed. The launcher label is NamakSSR 2.3.
+`native/schedule.py` extracts the pure scheduler from the strict Namak 0.31.0 output for `src/live.namak`. The Linux build regenerates the header and CI checks it for drift. Portable projection uses signed SIMD with a scalar fallback. Windows uses WinMM, macOS uses Audio Queue Services and Android uses AudioRecord. Android's application ID is `org.namak.namakssr.v24`.
+
+Desktop CI sends the train recording to the packaged program at real-time cadence. The emulator replays the same audio through the installed JNI path and checks microphone start and stop separately. No physical microphone or speaker is required. The Windows and Mac tests exercise raw PCM input, not a physical capture driver.
+
+To produce the browser reactor, install `ziglang==0.13.0` in a Python environment and run `python3 native/web.py`. Distribute `build/web/namakssr.wasm` with the verified Q8 checkpoint, model license and credits. The worker owns one module and processes one stream at a time.

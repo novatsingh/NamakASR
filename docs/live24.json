@@ -1,0 +1,377 @@
+{
+  "summary": {
+    "engine": "namakssr-engine",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "samples": 40,
+    "partial_count": 40,
+    "under_300": 8,
+    "speech_under_300": 38,
+    "median_speech_ms": 256.8,
+    "first_word_correct": 21,
+    "correct_under_300": 2,
+    "median_first_ms": 530.45,
+    "median_delay_ms": 14.05
+  },
+  "results": [
+    {
+      "clip": "1089-134686-0000",
+      "speech_ms": 253.9,
+      "first_ms": 813.9,
+      "onset_ms": 560.0,
+      "end_ms": 800,
+      "delay_ms": 13.9,
+      "first_word_correct": true
+    },
+    {
+      "clip": "1188-133604-0000",
+      "speech_ms": 263.2,
+      "first_ms": 823.2,
+      "onset_ms": 560.0,
+      "end_ms": 800,
+      "delay_ms": 23.2,
+      "first_word_correct": true
+    },
+    {
+      "clip": "121-121726-0000",
+      "speech_ms": 253.3,
+      "first_ms": 473.3,
+      "onset_ms": 220.0,
+      "end_ms": 460,
+      "delay_ms": 13.3,
+      "first_word_correct": true
+    },
+    {
+      "clip": "1221-135766-0000",
+      "speech_ms": 249.0,
+      "first_ms": 309.0,
+      "onset_ms": 60.0,
+      "end_ms": 300,
+      "delay_ms": 9.0,
+      "first_word_correct": false
+    },
+    {
+      "clip": "1284-1180-0000",
+      "speech_ms": 251.8,
+      "first_ms": 531.8,
+      "onset_ms": 280.0,
+      "end_ms": 520,
+      "delay_ms": 11.8,
+      "first_word_correct": true
+    },
+    {
+      "clip": "1320-122612-0000",
+      "speech_ms": 253.7,
+      "first_ms": 353.7,
+      "onset_ms": 100.0,
+      "end_ms": 340,
+      "delay_ms": 13.7,
+      "first_word_correct": false
+    },
+    {
+      "clip": "1580-141083-0000",
+      "speech_ms": 250.8,
+      "first_ms": 510.8,
+      "onset_ms": 260.0,
+      "end_ms": 500,
+      "delay_ms": 10.8,
+      "first_word_correct": false
+    },
+    {
+      "clip": "1995-1826-0000",
+      "speech_ms": 250.2,
+      "first_ms": 530.2,
+      "onset_ms": 280.0,
+      "end_ms": 520,
+      "delay_ms": 10.2,
+      "first_word_correct": true
+    },
+    {
+      "clip": "2094-142345-0000",
+      "speech_ms": 271.5,
+      "first_ms": 271.5,
+      "onset_ms": 0.0,
+      "end_ms": 260,
+      "delay_ms": 11.5,
+      "first_word_correct": false
+    },
+    {
+      "clip": "2300-131720-0000",
+      "speech_ms": 269.5,
+      "first_ms": 269.5,
+      "onset_ms": 0.0,
+      "end_ms": 260,
+      "delay_ms": 9.5,
+      "first_word_correct": true
+    },
+    {
+      "clip": "237-126133-0000",
+      "speech_ms": 247.2,
+      "first_ms": 527.2,
+      "onset_ms": 280.0,
+      "end_ms": 520,
+      "delay_ms": 7.2,
+      "first_word_correct": true
+    },
+    {
+      "clip": "260-123286-0000",
+      "speech_ms": 248.3,
+      "first_ms": 828.3,
+      "onset_ms": 580.0,
+      "end_ms": 820,
+      "delay_ms": 8.3,
+      "first_word_correct": false
+    },
+    {
+      "clip": "2830-3979-0000",
+      "speech_ms": 284.2,
+      "first_ms": 284.2,
+      "onset_ms": 0.0,
+      "end_ms": 260,
+      "delay_ms": 24.2,
+      "first_word_correct": false
+    },
+    {
+      "clip": "2961-960-0000",
+      "speech_ms": null,
+      "first_ms": 637.1,
+      "onset_ms": null,
+      "end_ms": 600,
+      "delay_ms": 37.1,
+      "first_word_correct": false
+    },
+    {
+      "clip": "3570-5694-0000",
+      "speech_ms": 277.2,
+      "first_ms": 717.2,
+      "onset_ms": 440.0,
+      "end_ms": 680,
+      "delay_ms": 37.2,
+      "first_word_correct": false
+    },
+    {
+      "clip": "3575-170457-0000",
+      "speech_ms": 280.2,
+      "first_ms": 660.2,
+      "onset_ms": 380.0,
+      "end_ms": 620,
+      "delay_ms": 40.2,
+      "first_word_correct": true
+    },
+    {
+      "clip": "3729-6852-0000",
+      "speech_ms": 281.3,
+      "first_ms": 821.3,
+      "onset_ms": 540.0,
+      "end_ms": 780,
+      "delay_ms": 41.3,
+      "first_word_correct": true
+    },
+    {
+      "clip": "4077-13751-0000",
+      "speech_ms": 270.3,
+      "first_ms": 270.3,
+      "onset_ms": 0.0,
+      "end_ms": 260,
+      "delay_ms": 10.3,
+      "first_word_correct": false
+    },
+    {
+      "clip": "4446-2271-0000",
+      "speech_ms": 253.3,
+      "first_ms": 773.3,
+      "onset_ms": 520.0,
+      "end_ms": 760,
+      "delay_ms": 13.3,
+      "first_word_correct": false
+    },
+    {
+      "clip": "4507-16021-0000",
+      "speech_ms": 250.0,
+      "first_ms": 510.0,
+      "onset_ms": 260.0,
+      "end_ms": 500,
+      "delay_ms": 10.0,
+      "first_word_correct": true
+    },
+    {
+      "clip": "4970-29093-0000",
+      "speech_ms": 256.8,
+      "first_ms": 576.8,
+      "onset_ms": 320.0,
+      "end_ms": 560,
+      "delay_ms": 16.8,
+      "first_word_correct": true
+    },
+    {
+      "clip": "4992-23283-0000",
+      "speech_ms": 273.9,
+      "first_ms": 573.9,
+      "onset_ms": 300.0,
+      "end_ms": 540,
+      "delay_ms": 33.9,
+      "first_word_correct": false
+    },
+    {
+      "clip": "5105-28233-0000",
+      "speech_ms": 270.0,
+      "first_ms": 270.0,
+      "onset_ms": 0.0,
+      "end_ms": 260,
+      "delay_ms": 10.0,
+      "first_word_correct": false
+    },
+    {
+      "clip": "5142-33396-0000",
+      "speech_ms": 254.9,
+      "first_ms": 514.9,
+      "onset_ms": 260.0,
+      "end_ms": 500,
+      "delay_ms": 14.9,
+      "first_word_correct": true
+    },
+    {
+      "clip": "5639-40744-0000",
+      "speech_ms": 251.0,
+      "first_ms": 751.0,
+      "onset_ms": 500.0,
+      "end_ms": 740,
+      "delay_ms": 11.0,
+      "first_word_correct": false
+    },
+    {
+      "clip": "5683-32865-0000",
+      "speech_ms": 255.9,
+      "first_ms": 835.9,
+      "onset_ms": 580.0,
+      "end_ms": 820,
+      "delay_ms": 15.9,
+      "first_word_correct": true
+    },
+    {
+      "clip": "61-70968-0000",
+      "speech_ms": 324.0,
+      "first_ms": 324.0,
+      "onset_ms": 0.0,
+      "end_ms": 260,
+      "delay_ms": 64.0,
+      "first_word_correct": false
+    },
+    {
+      "clip": "672-122797-0000",
+      "speech_ms": 276.7,
+      "first_ms": 576.7,
+      "onset_ms": 300.0,
+      "end_ms": 540,
+      "delay_ms": 36.7,
+      "first_word_correct": false
+    },
+    {
+      "clip": "6829-68769-0000",
+      "speech_ms": 257.2,
+      "first_ms": 637.2,
+      "onset_ms": 380.0,
+      "end_ms": 620,
+      "delay_ms": 17.2,
+      "first_word_correct": false
+    },
+    {
+      "clip": "6930-75918-0000",
+      "speech_ms": 252.8,
+      "first_ms": 452.8,
+      "onset_ms": 200.0,
+      "end_ms": 440,
+      "delay_ms": 12.8,
+      "first_word_correct": false
+    },
+    {
+      "clip": "7021-79730-0000",
+      "speech_ms": 249.7,
+      "first_ms": 469.7,
+      "onset_ms": 220.0,
+      "end_ms": 460,
+      "delay_ms": 9.7,
+      "first_word_correct": true
+    },
+    {
+      "clip": "7127-75946-0000",
+      "speech_ms": 254.2,
+      "first_ms": 274.2,
+      "onset_ms": 20.0,
+      "end_ms": 260,
+      "delay_ms": 14.2,
+      "first_word_correct": false
+    },
+    {
+      "clip": "7176-88083-0000",
+      "speech_ms": 279.6,
+      "first_ms": 539.6,
+      "onset_ms": 260.0,
+      "end_ms": 500,
+      "delay_ms": 39.6,
+      "first_word_correct": true
+    },
+    {
+      "clip": "7729-102255-0000",
+      "speech_ms": 275.5,
+      "first_ms": 515.5,
+      "onset_ms": 240.0,
+      "end_ms": 480,
+      "delay_ms": 35.5,
+      "first_word_correct": true
+    },
+    {
+      "clip": "8224-274381-0000",
+      "speech_ms": 277.0,
+      "first_ms": 277.0,
+      "onset_ms": 0.0,
+      "end_ms": 260,
+      "delay_ms": 17.0,
+      "first_word_correct": false
+    },
+    {
+      "clip": "8230-279154-0000",
+      "speech_ms": 270.7,
+      "first_ms": 530.7,
+      "onset_ms": 260.0,
+      "end_ms": 500,
+      "delay_ms": 30.7,
+      "first_word_correct": true
+    },
+    {
+      "clip": "8455-210777-0000",
+      "speech_ms": 253.3,
+      "first_ms": 693.3,
+      "onset_ms": 440.0,
+      "end_ms": 680,
+      "delay_ms": 13.3,
+      "first_word_correct": true
+    },
+    {
+      "clip": "8463-287645-0000",
+      "speech_ms": 280.6,
+      "first_ms": 640.6,
+      "onset_ms": 360.0,
+      "end_ms": 600,
+      "delay_ms": 40.6,
+      "first_word_correct": true
+    },
+    {
+      "clip": "8555-284447-0000",
+      "speech_ms": 276.2,
+      "first_ms": 656.2,
+      "onset_ms": 380.0,
+      "end_ms": 620,
+      "delay_ms": 36.2,
+      "first_word_correct": true
+    },
+    {
+      "clip": "908-157963-0000",
+      "speech_ms": 247.7,
+      "first_ms": 287.7,
+      "onset_ms": 40.0,
+      "end_ms": 280,
+      "delay_ms": 7.7,
+      "first_word_correct": true
+    }
+  ]
+}

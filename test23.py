@@ -21,7 +21,7 @@ def invoke(*args, data=b'', ok=True):
     return [json.loads(row) for row in p.stdout.splitlines()] if ok else []
 
 
-assert '2.3.0' in sp.check_output([base/'namakssr','--version'],text=True)
+assert '2.4.0' in sp.check_output([base/'namakssr','--version'],text=True)
 results=invoke('--live',sample,'--partial-ms','1200')
 assert any(not r['final'] for r in results)
 assert ' '.join(r['text'] for r in results if r['final'] and r['text'])==expected

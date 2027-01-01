@@ -37,6 +37,10 @@ def compile_app(cc,tag,out,flags):
     args=['-std=gnu11','-O3','-fno-strict-aliasing','-Inative','-I'+str(build),*flags,'native/engine.c']
     if tts:args.append(Path('build/objects')/(tag+'.o'))
     else:args+=['-iquote','src','src/audio.c','-ffast-math']
+    if tag=='windows':args+=['-lwinmm']
+    if tag in ('intel','mac'):
+        args+=['-framework','AudioToolbox','-Wl,-sectcreate,__TEXT,__info_plist,native/Mic.plist']
+        args+=['-mcpu=apple-m1'] if tag=='mac' else ['-mssse3']
     run(cc,*args,'-lm','-o',out)
 if target=='android':
     import android
@@ -75,6 +79,8 @@ with tempfile.TemporaryDirectory(prefix='Namak test ') as tmp:
     else:
         assert (test/result).read_text().strip()==Path('examples/train.txt').read_text().strip()
         print('Transcript matched reference')
+        from stream_test import exercise
+        exercise(app,test)
     before=(test/result).read_bytes()
     assert sp.run([app,sample.name,result],cwd=test).returncode!=0 and (test/result).read_bytes()==before
     print('Native example sensitivity and file protection checks passed on',platform.platform(),platform.machine())
@@ -88,6 +94,14 @@ else:
     launcher.chmod(0o755)
 manual=('Use a plain UTF-8 text file up to 4096 bytes. The output is 24 kHz mono WAV.' if tts else 'Use 16 kHz mono PCM16 WAV or MPEG-1 Layer III MP3. The output is a text file.')
 (folder/'START-HERE.txt').write_text(f'{title} {ver}\n\nExtract the complete folder first. Run {launcher.name} to try {sample.name}.\n{manual}\n\nFrom a terminal in this folder, run\n./{exe} {sample.name} result.{ext}\nUse a new output name each time.\n\nhttps://github.com/novatsingh/{exe}\n')
+if target=='windows':
+    (folder/'Live.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nnamakssr.exe --mic\r\npause\r\n')
+else:
+    live=folder/'Live.command'
+    live.write_text('#!/bin/bash\ncd "$(dirname "$0")" || exit 1\n./namakssr --mic\n')
+    live.chmod(0o755)
+with (folder/'START-HERE.txt').open('a') as guide:
+    guide.write('\nOpen Live.cmd on Windows or Live.command on macOS to transcribe your microphone offline. Allow microphone access and press Enter to finish. The last line can change until confirmed. Use --live for raw 16 kHz mono PCM16 on stdin with JSON events on stdout.\n')
 label='Windows-x64' if target=='windows' else 'macOS-Universal'
 with zipfile.ZipFile(dist/f'{title}-{ver}-{label}.zip','w',zipfile.ZIP_DEFLATED) as z:
     for file in folder.iterdir():z.write(file,arcname=title+'/'+file.name)

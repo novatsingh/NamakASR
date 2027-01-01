@@ -27,6 +27,7 @@ jobs:
           curl -fsSL --retry 3 https://github.com/novatsingh/Namak/releases/download/v0.31.0/Namak-0.31.0.zip -o "$NAMAK_ARCHIVE"
           bash build.sh
           bash build.sh --compat
+          git diff --exit-code -- native/schedule.h
           if grep -qw avx2 /proc/cpuinfo; then
             NAMAKSSR_COMPAT=1 make test
             python3 bench/check.py bin/namakssr-avx2
