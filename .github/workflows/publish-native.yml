@@ -15,8 +15,11 @@ jobs:
     permissions:
       contents: write
       actions: read
+      attestations: write
+      id-token: write
+      artifact-metadata: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with: {persist-credentials: false, fetch-depth: 2}
       - name: Check the workflow, source revision and result
         env:
@@ -28,12 +31,31 @@ jobs:
           [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/run.json"
           jq -e --arg sha "$revision" '.conclusion=="success" and .head_sha==$sha and .head_branch=="main" and .event=="push" and .path==".github/workflows/native.yml"' "$RUNNER_TEMP/run.json"
+          tests=$(jq -er '.test_run' docs/native-build.json)
+          [[ "$tests" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$tests" > "$RUNNER_TEMP/tests.json"
+          jq -e --arg sha "$revision" '.conclusion=="success" and .head_sha==$sha and .head_branch=="main" and .event=="push" and .path==".github/workflows/test.yml"' "$RUNNER_TEMP/tests.json"
+          git diff --exit-code "$revision" HEAD -- . ':(exclude)docs/native-build.json'
           echo "SOURCE_RUN=$run" >> "$GITHUB_ENV"
+      - name: Package the checked Linux engines with the same model
+        run: |
+          version=$(cat VERSION)
+          [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          [[ "$version" == "$(jq -er '.version' docs/native-build.json)" ]]
+          name="NamakSSR-$version"
+          sha256sum -c SHA256SUMS
+          python3 model.py
+          python3 bench/verify23.py
+          mkdir release "$RUNNER_TEMP/$name"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/$name"
+          cp models/namakssr-65m.q8 "$RUNNER_TEMP/$name/models/"
+          tar -czf "release/$name-Linux-x64.tar.gz" -C "$RUNNER_TEMP" "$name"
+          tar -tzf "release/$name-Linux-x64.tar.gz" > "$RUNNER_TEMP/contents"
+          grep -Fx "$name/bin/namakssr-engine" "$RUNNER_TEMP/contents"
       - name: Download exactly the three tested packages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir release
           for os in android windows mac; do
             gh run download "$SOURCE_RUN" -n "app-$os" -D release
           done
@@ -46,8 +68,11 @@ jobs:
           for f in *.zip *.apk; do unzip -tq "$f"; done
           unzip -Z1 *.apk | grep -Fx 'lib/arm64-v8a/libspeech.so'
           unzip -Z1 *.apk | grep -Fx 'lib/x86_64/libspeech.so'
-          sha256sum *.apk *.zip preview.png > SHA256SUMS.txt
+          sha256sum *.apk *.zip *.tar.gz preview.png > SHA256SUMS.txt
           cat SHA256SUMS.txt
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: 'release/*'
       - name: Publish versioned assets and Android screenshot
         env:
           GH_TOKEN: ${{ github.token }}

@@ -22,7 +22,7 @@ with sp.Popen(cmd+['--worker'],stdin=sp.PIPE,stdout=sp.PIPE) as p:
   assert exact(p,4)==bytes(4)
  p.stdin.close();assert p.wait()==0
 print('silence and mixed request lengths passed')
-for args,data in [(['--adaptive'],struct.pack('<I',288001)),(['--adaptive'],struct.pack('<I',16000)+b'x'),(['--worker'],struct.pack('<I',65))]:
+for args,data in [(['--batch'],struct.pack('<I',0)),(['--batch'],struct.pack('<II',1,288001)),(['--adaptive'],struct.pack('<I',288001)),(['--adaptive'],struct.pack('<I',16000)+b'x'),(['--worker'],struct.pack('<I',65))]:
  assert sp.run(cmd+args,input=data,capture_output=True).returncode==2
 with tempfile.TemporaryDirectory() as td:
  f=Path(td)/'bad.wav';f.write_bytes(b'RIFF'+bytes(35))

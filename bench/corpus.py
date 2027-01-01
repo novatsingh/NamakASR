@@ -8,7 +8,7 @@ from normalizers import EnglishTextNormalizer
 root=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('directory',type=Path,help='Extracted LibriSpeech/test-clean')
-p.add_argument('--engine',default='namakssr-engine',choices=['namakssr-engine','namakssr-avx2'])
+p.add_argument('--engine',default='namakssr-engine',choices=['baseline22','namakssr-engine','namakssr-avx2'])
 args=p.parse_args()
 audio=sorted(args.directory.glob('*/*/*.flac'))
 refs={k:r for txt in args.directory.glob('*/*/*.trans.txt')

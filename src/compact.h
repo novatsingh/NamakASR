@@ -1,7 +1,7 @@
 // Scratch is in floats. The stem and each successive encoder stage have
 // different lifetimes. Keep persistent state at the low end of the arena.
 // Max 18 seconds -> 1800 frames -> at most 896 encoded time rows.
-enum {NAMAK_ARENA=4650000, NAMAK_STRIPE=48};
+enum {NAMAK_ARENA=4650000, NAMAK_STRIPE=72};
 static LOCAL float *scratch;
 static float common_pe[2*MAX_T*48];
 static float *take(int *cursor,int count){
@@ -57,8 +57,7 @@ static void stem_tiled(float *f,int t){
   compute(&j,start,start+size*19);
   float *res=a+start*128;
   linear(stem1,dw+start*128,mid,size*19,0);
-  op(ACT,size*19,384,mid,mid,0,0,0,0,0,0,1);
-  linear(stem2,mid,res,size*19,1);
+  activated_projection(stem2,mid,res,size*19,1,1);
   op(TRANS,size,2432,res,dw,0,0,0,0,0,0,0);
   linear(stem3,dw,Y+base*192,size,0);
  }

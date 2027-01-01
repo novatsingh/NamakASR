@@ -1,0 +1,437 @@
+{
+  "engine": "namakssr-engine",
+  "engine_sha256": "4574f709d0f1c5dfcec08becbb32bb638a1048d28fe0adc7318803016d51c935",
+  "model_sha256": "b68a86414a20c9c24d809efbc07c9afedf2da2daed280f99a903f99b90097728",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "thread_limit": 9,
+  "corpus_sha256": "30e6292e975f22a59f2bf6e248a1513c6096119dee2c8ac47fe430ad46d83a3b",
+  "output_sha256": "2237bf1be91a0e6afcdff2da787aa8582b7ab516d1b31f70cbd2c2382143d1c2",
+  "totals": {
+    "clips": 2620,
+    "samples": 311239690,
+    "words": 53027,
+    "insert": 100,
+    "delete": 206,
+    "replace": 1072,
+    "edits": 1378,
+    "wer_percent": 2.5987,
+    "audio_seconds": 19452.480625,
+    "request_seconds": 109.023688056,
+    "speed_x": 178.42434953226163,
+    "median_ms": 32.429775500000005,
+    "p95_ms": 101.05233
+  },
+  "speakers": {
+    "1089": {
+      "clips": 64,
+      "samples": 7728962,
+      "words": 1251,
+      "insert": 2,
+      "delete": 3,
+      "replace": 13,
+      "edits": 18,
+      "wer_percent": 1.4388
+    },
+    "1188": {
+      "clips": 45,
+      "samples": 7870959,
+      "words": 1304,
+      "insert": 0,
+      "delete": 4,
+      "replace": 17,
+      "edits": 21,
+      "wer_percent": 1.6104
+    },
+    "121": {
+      "clips": 62,
+      "samples": 7689360,
+      "words": 1150,
+      "insert": 3,
+      "delete": 8,
+      "replace": 30,
+      "edits": 41,
+      "wer_percent": 3.5652
+    },
+    "1221": {
+      "clips": 41,
+      "samples": 7749520,
+      "words": 1309,
+      "insert": 2,
+      "delete": 5,
+      "replace": 13,
+      "edits": 20,
+      "wer_percent": 1.5279
+    },
+    "1284": {
+      "clips": 63,
+      "samples": 7830961,
+      "words": 1492,
+      "insert": 1,
+      "delete": 2,
+      "replace": 23,
+      "edits": 26,
+      "wer_percent": 1.7426
+    },
+    "1320": {
+      "clips": 59,
+      "samples": 7700399,
+      "words": 1489,
+      "insert": 0,
+      "delete": 0,
+      "replace": 21,
+      "edits": 21,
+      "wer_percent": 1.4103
+    },
+    "1580": {
+      "clips": 105,
+      "samples": 7748481,
+      "words": 1545,
+      "insert": 1,
+      "delete": 6,
+      "replace": 16,
+      "edits": 23,
+      "wer_percent": 1.4887
+    },
+    "1995": {
+      "clips": 72,
+      "samples": 7740082,
+      "words": 1288,
+      "insert": 2,
+      "delete": 5,
+      "replace": 22,
+      "edits": 29,
+      "wer_percent": 2.2516
+    },
+    "2094": {
+      "clips": 61,
+      "samples": 7770320,
+      "words": 1378,
+      "insert": 3,
+      "delete": 4,
+      "replace": 51,
+      "edits": 58,
+      "wer_percent": 4.209
+    },
+    "2300": {
+      "clips": 42,
+      "samples": 7859120,
+      "words": 1212,
+      "insert": 1,
+      "delete": 3,
+      "replace": 10,
+      "edits": 14,
+      "wer_percent": 1.1551
+    },
+    "237": {
+      "clips": 88,
+      "samples": 7703759,
+      "words": 1437,
+      "insert": 0,
+      "delete": 4,
+      "replace": 21,
+      "edits": 25,
+      "wer_percent": 1.7397
+    },
+    "260": {
+      "clips": 82,
+      "samples": 7729841,
+      "words": 1291,
+      "insert": 3,
+      "delete": 5,
+      "replace": 24,
+      "edits": 32,
+      "wer_percent": 2.4787
+    },
+    "2830": {
+      "clips": 90,
+      "samples": 7719202,
+      "words": 1393,
+      "insert": 1,
+      "delete": 1,
+      "replace": 12,
+      "edits": 14,
+      "wer_percent": 1.005
+    },
+    "2961": {
+      "clips": 46,
+      "samples": 7745201,
+      "words": 1157,
+      "insert": 1,
+      "delete": 6,
+      "replace": 28,
+      "edits": 35,
+      "wer_percent": 3.0251
+    },
+    "3570": {
+      "clips": 50,
+      "samples": 7725760,
+      "words": 1484,
+      "insert": 0,
+      "delete": 5,
+      "replace": 17,
+      "edits": 22,
+      "wer_percent": 1.4825
+    },
+    "3575": {
+      "clips": 57,
+      "samples": 7738003,
+      "words": 1399,
+      "insert": 0,
+      "delete": 10,
+      "replace": 31,
+      "edits": 41,
+      "wer_percent": 2.9307
+    },
+    "3729": {
+      "clips": 47,
+      "samples": 7707040,
+      "words": 1269,
+      "insert": 3,
+      "delete": 7,
+      "replace": 30,
+      "edits": 40,
+      "wer_percent": 3.1521
+    },
+    "4077": {
+      "clips": 39,
+      "samples": 7815599,
+      "words": 1287,
+      "insert": 1,
+      "delete": 2,
+      "replace": 18,
+      "edits": 21,
+      "wer_percent": 1.6317
+    },
+    "4446": {
+      "clips": 108,
+      "samples": 7682400,
+      "words": 1576,
+      "insert": 2,
+      "delete": 11,
+      "replace": 19,
+      "edits": 32,
+      "wer_percent": 2.0305
+    },
+    "4507": {
+      "clips": 60,
+      "samples": 7732720,
+      "words": 960,
+      "insert": 2,
+      "delete": 4,
+      "replace": 11,
+      "edits": 17,
+      "wer_percent": 1.7708
+    },
+    "4970": {
+      "clips": 63,
+      "samples": 7827120,
+      "words": 1357,
+      "insert": 4,
+      "delete": 7,
+      "replace": 24,
+      "edits": 35,
+      "wer_percent": 2.5792
+    },
+    "4992": {
+      "clips": 62,
+      "samples": 7877440,
+      "words": 1371,
+      "insert": 4,
+      "delete": 13,
+      "replace": 52,
+      "edits": 69,
+      "wer_percent": 5.0328
+    },
+    "5105": {
+      "clips": 56,
+      "samples": 7799361,
+      "words": 1310,
+      "insert": 6,
+      "delete": 4,
+      "replace": 29,
+      "edits": 39,
+      "wer_percent": 2.9771
+    },
+    "5142": {
+      "clips": 102,
+      "samples": 7747920,
+      "words": 1676,
+      "insert": 3,
+      "delete": 4,
+      "replace": 35,
+      "edits": 42,
+      "wer_percent": 2.506
+    },
+    "5639": {
+      "clips": 42,
+      "samples": 7947039,
+      "words": 1471,
+      "insert": 0,
+      "delete": 4,
+      "replace": 38,
+      "edits": 42,
+      "wer_percent": 2.8552
+    },
+    "5683": {
+      "clips": 75,
+      "samples": 7688320,
+      "words": 1271,
+      "insert": 0,
+      "delete": 5,
+      "replace": 27,
+      "edits": 32,
+      "wer_percent": 2.5177
+    },
+    "61": {
+      "clips": 104,
+      "samples": 7753359,
+      "words": 1500,
+      "insert": 3,
+      "delete": 9,
+      "replace": 60,
+      "edits": 72,
+      "wer_percent": 4.8
+    },
+    "672": {
+      "clips": 75,
+      "samples": 7938640,
+      "words": 1117,
+      "insert": 1,
+      "delete": 5,
+      "replace": 13,
+      "edits": 19,
+      "wer_percent": 1.701
+    },
+    "6829": {
+      "clips": 91,
+      "samples": 7911360,
+      "words": 1513,
+      "insert": 11,
+      "delete": 6,
+      "replace": 30,
+      "edits": 47,
+      "wer_percent": 3.1064
+    },
+    "6930": {
+      "clips": 78,
+      "samples": 7680801,
+      "words": 1310,
+      "insert": 1,
+      "delete": 7,
+      "replace": 34,
+      "edits": 42,
+      "wer_percent": 3.2061
+    },
+    "7021": {
+      "clips": 59,
+      "samples": 7815840,
+      "words": 1201,
+      "insert": 2,
+      "delete": 6,
+      "replace": 21,
+      "edits": 29,
+      "wer_percent": 2.4147
+    },
+    "7127": {
+      "clips": 71,
+      "samples": 7984079,
+      "words": 1270,
+      "insert": 2,
+      "delete": 5,
+      "replace": 37,
+      "edits": 44,
+      "wer_percent": 3.4646
+    },
+    "7176": {
+      "clips": 74,
+      "samples": 7735120,
+      "words": 1469,
+      "insert": 4,
+      "delete": 8,
+      "replace": 33,
+      "edits": 45,
+      "wer_percent": 3.0633
+    },
+    "7729": {
+      "clips": 47,
+      "samples": 7839121,
+      "words": 1147,
+      "insert": 4,
+      "delete": 2,
+      "replace": 25,
+      "edits": 31,
+      "wer_percent": 2.7027
+    },
+    "8224": {
+      "clips": 32,
+      "samples": 7913040,
+      "words": 1025,
+      "insert": 3,
+      "delete": 2,
+      "replace": 19,
+      "edits": 24,
+      "wer_percent": 2.3415
+    },
+    "8230": {
+      "clips": 44,
+      "samples": 7916800,
+      "words": 1239,
+      "insert": 0,
+      "delete": 1,
+      "replace": 8,
+      "edits": 9,
+      "wer_percent": 0.7264
+    },
+    "8455": {
+      "clips": 71,
+      "samples": 7709680,
+      "words": 1377,
+      "insert": 8,
+      "delete": 5,
+      "replace": 31,
+      "edits": 44,
+      "wer_percent": 3.1954
+    },
+    "8463": {
+      "clips": 74,
+      "samples": 7728320,
+      "words": 1251,
+      "insert": 7,
+      "delete": 3,
+      "replace": 26,
+      "edits": 36,
+      "wer_percent": 2.8777
+    },
+    "8555": {
+      "clips": 62,
+      "samples": 7713361,
+      "words": 1380,
+      "insert": 4,
+      "delete": 10,
+      "replace": 58,
+      "edits": 72,
+      "wer_percent": 5.2174
+    },
+    "908": {
+      "clips": 57,
+      "samples": 7725280,
+      "words": 1101,
+      "insert": 5,
+      "delete": 5,
+      "replace": 45,
+      "edits": 55,
+      "wer_percent": 4.9955
+    }
+  }
+}

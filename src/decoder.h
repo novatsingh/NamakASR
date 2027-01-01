@@ -5,7 +5,17 @@
 typedef struct{int n,ids[MAX_STEPS+4];float score,p[512];} Hyp;
 typedef struct{int index,tok;float score;} Pick;
 static int beam_size=4;
+// Prediction depends on exactly three IDs and immutable weights. A cache
+// collision just misses. Workers never share writable prediction entries.
+typedef struct {int ids[3],valid;float projection[512];} Prediction;
+static LOCAL Prediction recent[32];
 static void predict(Hyp *a){
+ const int *ids=a->ids+a->n;
+ unsigned hash=(unsigned)ids[0]*961u+(unsigned)ids[1]*31u+(unsigned)ids[2];
+ Prediction *slot=recent+(hash&31);
+ if(slot->valid&&!memcmp(ids,slot->ids,sizeof slot->ids)){
+  memcpy(a->p,slot->projection,sizeof a->p);return;
+ }
  float v[512];const float *e=(float*)(weights+embed[0]),*cw=(float*)(weights+dconv[0]);
  const int *prefix=a->ids+a->n;
  for(int j=0;j<512;j++){
@@ -14,6 +24,9 @@ static void predict(Hyp *a){
  }
  const float *w=(float*)(weights+proj[0]),*b=(float*)(weights+proj[1]);
  for(int j=0;j<512;j++)a->p[j]=dot(v,w+j*512,512)+b[j];
+ memcpy(slot->ids,ids,sizeof slot->ids);
+ memcpy(slot->projection,a->p,sizeof a->p);
+ slot->valid=1;
 }
 static void restore(char *raw,char *text){
  char *q=raw;
@@ -53,7 +66,12 @@ static void search(float *enc,int frames,char *text,int beam_size){
   float inp[MAX_BEAM][512],scores[MAX_BEAM][512];
   for(int b=0;b<count;b++)for(int u=0;u<512;u++)inp[b][u]=tanhf(enc[i*512+u]+h[b].p[u]);
   // Reuse each joiner row across the four active hypotheses.
-  if(vnni==1 && count<=4){project4(inp,scores,count);}else{
+  #ifdef NAMAK_FAST23
+  if(vnni==1){
+   for(int b=0;b<count;b+=4)project4(inp+b,scores+b,imin(count-b,4));
+  }else
+  #endif
+  {
    for(int b=0;b<count;b++)for(int k=0;k<500;k++)scores[b][k]=dot(inp[b],w+k*512,512)+bias[k];
   }
   for(int b=0;b<count;b++){
@@ -68,7 +86,11 @@ static void search(float *enc,int frames,char *text,int beam_size){
   }
   int nc=0;
   for(int k=0;k<beam_size;k++){
-   Pick pick=top[k];Hyp *q=next+nc;*q=h[pick.index];q->score=pick.score;
+   // Trim unlikely paths on confident frames. The second pass keeps
+   // its full beam. Always retain the best path, including a blank.
+   if(beam_size==4 && top[k].score<top[0].score-8.0f)break;
+   Pick pick=top[k];Hyp *q=next+nc,*prev=h+pick.index;
+   q->n=prev->n;memcpy(q->ids,prev->ids,(3+q->n)*sizeof(int));q->score=pick.score;
    if(pick.tok&&pick.tok!=7){q->ids[3+q->n++]=pick.tok;}
    int dup=0;for(int j=0;j<nc;j++){
     if(next[j].n==q->n&&!memcmp(next[j].ids+3,q->ids+3,q->n*4)){
@@ -81,7 +103,7 @@ static void search(float *enc,int frames,char *text,int beam_size){
      for(int z=0;z<count;z++)if(!memcmp(h[z].ids+h[z].n,q->ids+q->n,12)){reused=h+z;break;}
      if(reused)memcpy(q->p,reused->p,sizeof q->p);
      else predict(q);
-    }
+    }else memcpy(q->p,prev->p,sizeof q->p);
     nc++;
    }
   }
@@ -97,4 +119,10 @@ static void search(float *enc,int frames,char *text,int beam_size){
  *s=0;restore(raw,text);
 }
 
-static void decode(float *enc,int frames,char *text){search(enc,frames,text,beam_size);}
+static void decode(float *enc,int frames,char *text){
+ search(enc,frames,text,beam_size);
+ // Reuse the original encoder states. A high cost means weak support
+ // for the winning path. The threshold is a heuristic, not a probability.
+ if(beam_size==4 && token_count && path_cost>0.035f)
+  search(enc,frames,text,8);
+}

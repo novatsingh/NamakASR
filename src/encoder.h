@@ -33,7 +33,7 @@ static void shared(Job a){
    Job j=a;j.rows=r-l;j.x+=l*k;j.qx+=l*k;j.scale+=l;quant_fast(&j);
    #pragma omp barrier
    int cnt=(n+31)/32;
-   for(int ix=id;ix<cnt;ix+=num){
+   for(int ix=cnt*id/num;ix<cnt*(id+1)/num;ix++){
     project_tile(&a,ix*32);
    }
   }return;
@@ -93,6 +93,17 @@ static void op(int kind,int rows,int n,float *in,float *out,float *z,float *r,in
  Job a={.op=kind,.rows=rows,.n=n,.x=in,.y=out,.z=z,.r=r,.t=t,.b=lanes,.c=c,.h=h,.k=k,.u=u};run(a);
 }
 #ifndef USE_CUDA
+static void activated_projection(Mat m,float *x,float *out,int rows,int add,int left){
+ #ifdef NAMAK_FAST23
+ if(vnni==1 && m.k%16==0){
+  Job j={.op=LINEAR,.m=m,.x=x,.y=out,.rows=rows,.n=m.n,.u=add,.v=1+left,.qx=qx,.scale=scale};
+  run(j);
+  return;
+ }
+ #endif
+ op(ACT,rows,m.k,x,x,0,0,0,0,0,0,left);
+ linear(m,x,out,rows,add);
+}
 #include "compact.h"
 #endif
 static void arena_init(void);
@@ -159,8 +170,7 @@ static void ff(Pair p,int rows){
  for(int off=0;off<rows;off+=96){
   int size=imin(rows-off,96);
   linear(p.in,Y+off*p.in.k,A,size,0);
-  op(ACT,size,p.in.n,A,A,0,0,0,0,0,0,1);
-  linear(p.out,A,Y+off*p.out.n,size,1);
+  activated_projection(p.out,A,Y+off*p.out.n,size,1,1);
  }
 #endif
 }

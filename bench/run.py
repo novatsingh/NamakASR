@@ -6,7 +6,9 @@ from rapidfuzz.distance import Levenshtein
 R=Path(__file__).resolve().parents[1]/'bin'
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 clock=time.perf_counter_ns
-names=['baseline21','namakssr-engine']
+modern='--fast23' in sys.argv
+if modern:sys.argv.remove('--fast23')
+names=['baseline22','namakssr-engine'] if modern else ['baseline21','baseline22']
 model=R.parent/'models/namakssr-65m.q8'
 ids=['1284','1995','260','1320','2094']
 norm=EnglishTextNormalizer()
@@ -24,7 +26,8 @@ for key,h in zip(ids+['jfk'],expected):
 duration=sum(audio[k]['seconds'] for k in ids[:3])
 data={'audio':audio,'host':platform.platform(),'cpu':next(v.split(':')[1].strip() for v in open('/proc/cpuinfo') if v.startswith('model name')),'allowed_processors':sorted(os.sched_getaffinity(0)),'threads_max':9,'timed_audio_s':duration,'model_sha256':sha(model),'executables':{x:sha(R/x) for x in names},'results':{}}
 assert data['model_sha256']=='b68a86414a20c9c24d809efbc07c9afedf2da2daed280f99a903f99b90097728'
-assert data['executables']['baseline21']=='903689e74d7d702c5f3117f18bfdfa00d390ac4e8cbe8131020a81d0784e5807'
+assert data['executables']['baseline22']=='46fb6d41a0db02e66a15e56a9a4dc3d23521bb1e3cd0f973ace5208ca93c7db6'
+if not modern:assert data['executables']['baseline21']=='903689e74d7d702c5f3117f18bfdfa00d390ac4e8cbe8131020a81d0784e5807'
 res=data['results']
 def cli(n,f):
  cmd=[R/n,model,f+'.wav']
@@ -50,7 +53,7 @@ def warm(n):
  return {'excluded_first_ms':ts[0],'requests_ms':ts[1:],'median_ms':st.median(ts[1:]),'p95_ms':sorted(ts[1:])[37]}
 for n in names:
  res[n]={'text':{},'cold_jfk':[],'rounds':[],'wer_by_file':{}}
-for i in range(3):
+for i in range(6 if modern else 3):
  for n in names[::1 if i%2==0 else -1]:
   run={f:cli(n,f) for f in ids[:3]}
   total=sum(v['seconds'] for v in run.values())
@@ -58,8 +61,15 @@ for i in range(3):
   print(n,i,round(total,4),round(duration/total,1),flush=True)
 for i in range(5):
  for n in names[::1 if i%2 else -1]:res[n]['cold_jfk'].append(cli(n,'jfk'))
+sessions={n:[] for n in names}
+for i in range(4 if modern else 1):
+ for n in (names if i%2==0 else names[::-1]):
+  sessions[n].append(warm(n))
 for n in names:
- r=res[n];r['warm']=warm(n)
+ r=res[n]
+ ts=[t for session in sessions[n] for t in session['requests_ms']]
+ r['warm']={'excluded_first_ms':[x['excluded_first_ms'] for x in sessions[n]],
+            'requests_ms':ts,'median_ms':st.median(ts),'p95_ms':sorted(ts)[math.ceil(.95*len(ts))-1]}
  r['cold_jfk_median_ms']=1000*st.median(v['seconds'] for v in r['cold_jfk'])
  r['wall_s']=st.median(v['total_s'] for v in r['rounds'])
  r['speed']=duration/r['wall_s']
@@ -73,7 +83,12 @@ for n in names:
   r['wer_by_file'][f]={'words':len(a),'errors':err,'wer':100*err/len(a),**{k:sum(e.tag==k for e in edits) for k in ('insert','delete','replace')}}
  assert words==6825
  r.update(words=words,errors=errors,wer=errors*100/words)
- r['targets']={'speed':r['speed']>=600,'wer':r['wer']<2,'warm':r['warm']['median_ms']<40}
+ r['targets']={'speed':r['speed']>=(700 if modern else 600),'five_file_wer':r['wer']<2,'warm':r['warm']['median_ms']<40}
  print(n,r['speed'],errors,r['wer'],r['warm']['median_ms'],r['warm']['p95_ms'],flush=True)
+if modern:
+ for r in res.values():
+  r['text_sha256']={k:hashlib.sha256(v.encode()).hexdigest() for k,v in r.pop('text').items()}
+else:
+ res['namakssr-engine']=res.pop('baseline22')
 output=Path(sys.argv[1] if len(sys.argv)>1 else 'rerun.json')
 with output.open('x') as f:json.dump(data,f,indent=2)

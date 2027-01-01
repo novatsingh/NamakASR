@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0 Fast
+
+- Built the Linux planner and optimized joiner kernels with Namak 0.31.0. Kept the existing English model and weights.
+- Added adaptive search, a prediction cache and selective rescoring to the decoder.
+- Added Linux live PCM input, partial transcripts and ordered batches.
+- Published the [2,620-clip comparison](docs/fast23.md). Long-file throughput and warm latency improved, while word errors and nine-worker runtime increased.
+
 ## 2.2.1
 
 - Added standalone Windows x64 and universal macOS command-line packages with sample launchers.

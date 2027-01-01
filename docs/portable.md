@@ -17,3 +17,7 @@ Set ANDROID_HOME and ANDROID_NDK_HOME for the Android build. The APK uses a temp
 See the [workflow](../.github/workflows/native.yml) for the exact build steps. Desktop tests check an exact reference transcript and refusal to overwrite files. The Android emulator test taps Transcribe sample and checks for the reference text and the Save button. The generated C includes come from the shared source in [src](../src) using [prepare.py](../native/prepare.py).
 
 [Model terms](../licenses/SpeedASR.txt) · [Project credits](../NOTICE)
+
+## Version 2.3
+
+The mobile and desktop apps share the new prediction cache, adaptive beam and wider search on uncertain phrases. Their portable inference path retains the platform-specific projection and file segmentation. The Linux streaming reader, batch scheduler and AVX-512 fusion are separate. The Android preview has the application ID `org.namak.namakssr.v23` so that the older, separately signed preview can stay installed. The launcher label is NamakSSR 2.3.

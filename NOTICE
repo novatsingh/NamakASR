@@ -1,8 +1,9 @@
-NamakSSR 2.2.0 Fast uses the SpeedASR 65M English checkpoint, which was packed
+NamakSSR 2.3.0 Fast uses the SpeedASR 65M English checkpoint, which was packed
 and quantized for deployment. NamakSSR changes the inference engine, segment
 planner, scheduling, data layout and runtime interface. No new training was done.
 The MIT license covers original project code. The model is distributed separately
 under Apache 2.0. See licenses/SpeedASR.txt and the original credits in LICENSES.txt.
+The comparison binary for 2.2 is preserved in bin/baseline22.
 The unmodified 2.1 comparison binary retains its historical product name.
 The OpenAI Whisper normalizer is MIT licensed. See licenses/Whisper.txt.
 The benchmark uses LibriSpeech ASR corpus by Vassil Panayotov, Guoguo Chen,

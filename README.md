@@ -1,4 +1,4 @@
-<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/banner.svg" width="100%" alt="NamakSSR 2.2.1 · Turn English speech into text."></a>
+<a href="https://novatsingh.github.io/Namak/#listen"><img src="docs/banner.svg" width="100%" alt="NamakSSR 2.3.0 · Turn English speech into text."></a>
 
 <p align="center">
   <a href="https://github.com/novatsingh/NamakSSR/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/novatsingh/NamakSSR?style=flat-square&amp;labelColor=213b32&amp;color=287754"></a>
@@ -11,11 +11,17 @@
 
 Transcribe English speech on a CPU with a **65M-parameter model**. [Use the sample](https://novatsingh.github.io/Namak/#listen) or record up to 30 seconds and press **Transcribe**. The browser sends a completed clip for recognition.
 
-The live demo sends submitted audio to a public Hugging Face Space. Use the offline downloads for private material. The free server may take a moment to wake up.
+The web demo runs separately from the downloadable builds. It sends submitted audio to a public Hugging Face Space. Use the offline downloads for private material. The free server may take a moment to wake up.
 
 [▶ Listen to the 4.6 second sample](https://raw.githubusercontent.com/novatsingh/namakssr/main/examples/train.wav) &nbsp; · &nbsp; [View the expected transcript](examples/train.txt)
 
 > The train leaves at seven in the morning. Please meet me at the station.
+
+## New in 2.3 Fast
+
+Watch the transcript change while you speak, or send a folder of short clips through one loaded model. The Linux build uses Namak 0.31 to plan segments and generate CPU kernels. All packages use the existing English checkpoint without training.
+
+[Live input guide](docs/streaming.md) · [What changed and how we measured it](docs/fast23.md)
 
 ## Quick start
 
@@ -23,20 +29,20 @@ Download the file for your device. **Windows, Mac and Android packages include t
 
 | Device | Download | First run |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/NamakSSR-2.2.1-Windows-x64.zip) | Extract the entire folder and double-click `Start.cmd`. |
-| Mac with Apple Silicon or Intel | [Universal ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/NamakSSR-2.2.1-macOS-Universal.zip) | Extract the folder and open `Start.command`. |
-| Android 8+ · ARM64 or x86-64 | [Android APK](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/NamakSSR-2.2.1-Android.apk) | Install the preview, open NamakSSR and tap **Transcribe sample**. |
-| Linux x86-64-v3 | [Optimized build](https://github.com/novatsingh/namakssr/releases/tag/v2.2.0) | Follow the [Linux instructions](#linux-setup). |
+| Windows x64 | [Windows ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/NamakSSR-2.3.0-Windows-x64.zip) | Extract the entire folder and double-click `Start.cmd`. |
+| Mac with Apple Silicon or Intel | [Universal ZIP](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/NamakSSR-2.3.0-macOS-Universal.zip) | Extract the folder and open `Start.command`. |
+| Android 8+ · ARM64 or x86-64 | [Android APK](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/NamakSSR-2.3.0-Android.apk) | Install the preview, open NamakSSR and tap **Transcribe sample**. |
+| Linux x86-64-v3 | [Optimized build](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/NamakSSR-2.3.0-Linux-x64.tar.gz) | Extract and run `./namakssr --demo` inside the folder. [Dependencies](#linux-setup) |
 
-[Checksums](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/SHA256SUMS.txt) · [Android screenshot](https://github.com/novatsingh/namakssr/releases/download/v2.2.1/preview.png) · [Build and test results](https://github.com/novatsingh/namakssr/actions/runs/53110564206)
+[Checksums](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/SHA256SUMS.txt) · [Android screenshot](https://github.com/novatsingh/namakssr/releases/download/v2.3.0/preview.png) · [Build and test results](https://github.com/novatsingh/NamakSSR/actions/workflows/native.yml)
 
-<p align="center"><img src="https://novatsingh.github.io/Namak/ssr.png" width="260" alt="NamakSSR Android emulator screenshot from the 2.2.1 release test"></p>
+<p align="center"><img src="https://github.com/novatsingh/NamakSSR/releases/download/v2.3.0/preview.png" width="260" alt="NamakSSR Android emulator screenshot from the 2.3.0 release test"></p>
 
 ### Use your own audio
 
 On Android, tap **Choose audio** and select a compatible file. Tap **Transcribe selected audio** and save the transcript. All processing stays on the device.
 
-On a computer, open a terminal in the extracted folder. Supply a mono 16 kHz PCM16 WAV or MPEG-1 Layer III MP3 and a new output filename. The result is a plain text transcript.
+On Windows or macOS, open a terminal in the extracted folder. Supply a mono 16 kHz PCM16 WAV or MPEG-1 Layer III MP3 and a new output filename. The result is a plain text transcript.
 
 ```sh
 ./namakssr recording.wav transcript.txt
@@ -55,7 +61,7 @@ Long files are split at quiet points. Review the transcript for errors, especial
 
 </details>
 
-The package version is `2.2.1`. The optimized Linux engine retains its original `2.2.0` version.
+The mobile and desktop previews process files. Linux x64 also supports incremental input and short-clip batches. The new APK installs alongside 2.2.1.
 
 ## Linux setup
 
@@ -73,6 +79,15 @@ make setup
 
 You should see the sentence above. The launcher picks the optimized engine on compatible AMD CPUs and the AVX2 build on other x86-64-v3 machines. To force the compatibility build, use `NAMAKSSR_COMPAT=1 ./namakssr --demo`.
 
+## Live and batch input on Linux
+
+```sh
+./namakssr --live examples/train.wav
+./namakssr --batch examples/train.wav examples/train.wav
+```
+
+Keep the latest partial for each phrase. Commit the text once when `final` is true. [Connect a microphone and handle revisions](docs/streaming.md).
+
 ## Advanced Linux options
 
 ```sh
@@ -88,25 +103,21 @@ You should see the sentence above. The launcher picks the optimized engine on co
 
 ## Measurements
 
-![Word error rate on all 40 speakers and the 35 outside the earlier subset](docs/measurements.svg)
+Both versions ran on the same AMD EPYC 9V74 host and used the identical 69,877,120-byte model. The full LibriSpeech test-clean comparison preserves all 2,620 utterance boundaries. The separate 11-second and long-file tests follow our earlier workload definitions.
 
-**2.5855% word error rate** across all 2,620 original LibriSpeech test-clean clips, with 1,371 edits over 53,027 normalized words. Excluding the five speakers used earlier gives **2.6188%** over 2,283 clips. Read English in clean conditions differs from conversations, noisy rooms and live microphone input.
-
-[Per-speaker results](docs/corpus.json) · [Reproduce the full run](docs/benchmark.md#full-test-clean) · [Scoring script](bench/corpus.py)
-
-## Results
-
-### Earlier long-file and latency tests
-
-The same AMD EPYC 9V74 host ran both versions with the same model. Throughput measures long files. Warm latency measures an 11-second clip after loading the model.
-
-| Measure | 2.1 Fast | 2.2 Fast |
+| Measurement | 2.2 Fast | 2.3 Fast |
 | --- | ---: | ---: |
-| Median speed relative to audio duration | 468.8× | **564.4×** |
-| Word error rate on five recordings | 2.344% | **2.315%** |
-| Median warm latency | 128.8 ms | **53.1 ms** |
+| Word error rate · all 2,620 clips | 2.5855% | 2.5987% |
+| Word edits · 53,027 words | 1,371 | 1,378 |
+| Serial requests · all clips | 173.9× | 178.4× |
+| Nine independent workers · all clips | 682.6× | 662.6× |
+| Long files · median throughput | 577.1× | 592.5× |
+| Warm 11 s clip · median | 57.2 ms | 50.7 ms |
+| Warm 11 s clip · p95 | 83.3 ms | 72.1 ms |
 
-These figures describe the Zen 4 build on a small development set. The AVX2 build has separate functional checks. [Read the method and limitations](docs/benchmark.md) or [inspect the measurements](docs/results.json).
+The new engine made seven more word edits on this set. Results describe read English on one Linux CPU. Short requests, parallel throughput, long files and live microphone delay measure different things.
+
+[Methods, targets and raw results](docs/fast23.md) · [2.2 results by speaker](docs/full22.json) · [2.3 results by speaker](docs/full23.json) · [Historical 2.1 comparison](docs/benchmark.md)
 
 ## How it works
 
@@ -127,7 +138,7 @@ NAMAKSSR_COMPAT=1 make test
 python3 bench/check.py bin/namakssr-avx2
 ```
 
-To rebuild with GCC 14, use `bash build.sh --compat` for x86-64-v3 or `bash build.sh` for Zen 4. Namak 0.19.0 generates the segment planner and tensor kernels. The engine reuses the SpeedASR checkpoint without further training.
+To rebuild with GCC 14, use `bash build.sh --compat` for x86-64-v3 or `bash build.sh` for Zen 4. The build downloads and verifies Namak 0.31.0. For offline use, set `NAMAK_ARCHIVE` to the original [compiler ZIP](https://github.com/novatsingh/Namak/releases/download/v0.31.0/Namak-0.31.0.zip). The engine reuses the SpeedASR checkpoint without further training.
 
 See [MIT terms](LICENSE) for original code, [model terms](licenses/SpeedASR.txt), [third-party attribution](NOTICE) and [contribution guidelines](CONTRIBUTING.md).
 

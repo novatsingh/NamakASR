@@ -1,5 +1,7 @@
 # NamakSSR 2.2 Fast benchmark
 
+This page records the earlier comparison. See [2.3 Fast vs 2.2 Fast](fast23.md) for the current results.
+
 A fresh comparison ran both binaries sequentially on the same AMD EPYC 9V74 Linux host with nine available logical CPUs. Both used the same English SpeedASR Q8 checkpoint and beam width four. The renamed 2.2 executable produced the same text as the earlier 2.2 Fast build on all five recordings and the JFK clip. See [per-run measurements and transcript hashes](results.json).
 
 | Metric | Original 2.1 Fast | NamakSSR 2.2 Fast |
@@ -58,7 +60,7 @@ python3 -m pip install -r bench/requirements.txt
 mkdir full-clean
 curl -fL --retry 3 https://www.openslr.org/resources/12/test-clean.tar.gz -o full-clean/test-clean.tar.gz
 tar -xzf full-clean/test-clean.tar.gz -C full-clean
-python3 bench/corpus.py full-clean/LibriSpeech/test-clean > my-scores.json
+python3 bench/corpus.py full-clean/LibriSpeech/test-clean --engine baseline22 > my-scores.json
 ```
 
-On a compatible x86-64-v3 CPU, add `--engine namakssr-avx2` to the scorer. Different implementations can produce different scores. Compare [the published speaker totals](corpus.json) and keep the license and attribution from [NOTICE](../NOTICE) with any redistributed data.
+On a compatible x86-64-v3 CPU, replace `--engine baseline22` with `--engine namakssr-avx2` to test the current compatibility build to the scorer. Different implementations can produce different scores. Compare [the published speaker totals](corpus.json) and keep the license and attribution from [NOTICE](../NOTICE) with any redistributed data.

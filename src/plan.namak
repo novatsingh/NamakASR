@@ -1,7 +1,11 @@
 // Durable cut points across thread counts. All values are samples at 16 kHz.
 // Leave room for at least four and at most sixteen seconds per future job.
-fn pieces(samples: u64) -> u64 {
-    var jobs = (samples + 96000) / 192000;
+// Aim for longer context in continuous speech. Where pause shortening
+// found room for natural boundaries, spread work over smaller jobs.
+fn pieces(samples: u64, original: u64) -> u64 {
+    var target = 192000;
+    if samples * 100 < original * 97 { target = 160000; }
+    var jobs = (samples + target / 2) / target;
     if jobs < 2 { jobs = 2; }
     return jobs;
 }
@@ -15,6 +19,6 @@ fn clamp_cut(left: u64, future: u64, quiet: u64) -> u64 {
     return chosen;
 }
 fn main() {
-    print(pieces(7680000));
+    print(pieces(7680000, 7680000));
     print(clamp_cut(290000, 1, 248000));
 }

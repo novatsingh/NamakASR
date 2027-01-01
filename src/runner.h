@@ -1,7 +1,7 @@
-// NamakSSR 2.2 Linux scheduler. A single request owns the queue.
+// NamakSSR 2.3 Linux scheduler. A single request owns the queue.
 // Encoder scratch is private. The same checkpoint is mapped once.
 #include <stdatomic.h>
-extern int namakssr_plan(int n),namakssr_cut(int left,int future,int quiet);
+extern int namakssr_plan(int n,int original),namakssr_cut(int left,int future,int quiet);
 static int workers;
 typedef struct{int off,n,id;} Part;
 static Part *jobs;
@@ -29,7 +29,7 @@ static void dispatch(void){
   if(!sentences[a.id])fail("Output memory");
  }
 }
-static void *lane22(void *unused){
+static void *lane23(void *unused){
  arena_init();features=scratch+180000;encoded=scratch;
  int previous=0;LOCK;
  for(;;){
@@ -49,7 +49,7 @@ static void submit(const short *p,Part *parts,int size){
   started=1;
   for(int i=1;i<workers;i++){
    pthread_t tid;
-   if(pthread_create(&tid,0,lane22,NULL)){workers=i;break;}
+   if(pthread_create(&tid,0,lane23,NULL)){workers=i;break;}
    pthread_detach(tid);
   }
  }
@@ -102,6 +102,7 @@ static int condense(short *p,int n,int relative){
  free(e);memmove(p+out,p+start,(n-start)*2);return out+n-start;
 }
 static char *many(short *pcm,int n){
+ int original=n;
  short *raw=pcm;
  if(!raw){
   raw=mem(n*sizeof(short));
@@ -116,7 +117,7 @@ static char *many(short *pcm,int n){
   if(i<n)quick(raw,n,text);
   if(!pcm)free(raw);return text;
  }
- int m=namakssr_plan(n);
+ int m=namakssr_plan(n,original);
  int capacity=n/64000+2;
  Part *parts=mem(sizeof(Part)*capacity);sentences=mem(capacity*sizeof(char*));
  int off=0,i=0;

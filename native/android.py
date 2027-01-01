@@ -13,12 +13,13 @@ def package(title,ver,build,dist,packdata,compile_app):
         cc=ndk/f'toolchains/llvm/prebuilt/linux-x86_64/bin/{triple}-linux-android26-clang'
         compile_app(cc,arch,lib/'libspeech.so',['-shared','-fPIC','-Wl,-z,max-page-size=16384','-Wl,--no-undefined','-fvisibility=hidden','-Wl,-s'])
     packdata(build/'assets')
-    package_id='org.namak.'+title.lower()
+    activity='org.namak.'+title.lower()+'.MainActivity'
+    package_id='org.namak.'+title.lower()+'.v23'
     manifest=build/'AndroidManifest.xml'
     manifest.write_text(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package_id}" android:versionCode="1" android:versionName="{ver}">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
-    <application android:label="{title}" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar" android:icon="@drawable/icon" android:extractNativeLibs="true">
-        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden">
+    <application android:label="{title} 2.3" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar" android:icon="@drawable/icon" android:extractNativeLibs="true">
+        <activity android:name="{activity}" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

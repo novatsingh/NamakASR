@@ -1,4 +1,4 @@
-// NamakSSR 2.2.0 Namak 0.19.0: offline, fixed-shape SpeedASR transducer runtime.
+// NamakSSR 2.3.0 Fast | Namak 0.31.0: offline, fixed-shape SpeedASR transducer runtime.
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -98,6 +98,7 @@ static void init(FILE *f){
 static int nframes(int n){return n<16000?100:(n+80)/160;}
 #define CHARS (MAX_STEPS*64+2)
 #include "runner.h"
+#include "batch.h"
 #define transcribe many
 #ifndef USE_CUDA
 // Private stream for the local pad, one bounded segment per request.
@@ -154,7 +155,7 @@ static void serve(void){
  }
 }
 int ENTRY(int argc,PathChar **argv){
- if(argc==2&&MATCH(argv[1],"--version")){puts("NamakSSR 2.2.0 Namak 0.19.0 | " BACKEND " | SpeedASR 65M Q8");return 0;}
+ if(argc==2&&MATCH(argv[1],"--version")){puts("NamakSSR 2.3.0 Fast | Namak 0.31.0 | " BACKEND " | SpeedASR 65M Q8");return 0;}
  if(argc!=3&&argc!=4)fail("Usage: namakssr-engine models/namakssr-65m.q8 [--greedy] FILE.wav or FILE.mp3");
  if(argc==4){if(!MATCH(argv[2],"--greedy"))fail("Unknown option");beam_size=1;}
  double cold=now();
@@ -164,6 +165,7 @@ int ENTRY(int argc,PathChar **argv){
  init(OPENPATH(argv[1]));
 #endif
 #ifndef USE_CUDA
+ if(argc==3&&MATCH(argv[2],"--batch")){batch();return 0;}
  if(argc==3&&MATCH(argv[2],"--adaptive")){adaptive();return 0;}
 #endif
  if(MATCH(argv[argc-1],"--worker")){serve();return 0;}

@@ -6,7 +6,7 @@ os.chdir(root)
 tts=Path('namaktts.py').exists()
 title='NamakTTS' if tts else 'NamakSSR'
 exe=title.lower()
-ver='0.7.1' if tts else '2.2.1'
+ver='0.7.1' if tts else Path('VERSION').read_text().strip()
 model='namakssr-65m.q8'
 models=[Path('atlas/atlas_tts/data')/file for file in ('front.bin','weights.bin')] if tts else [Path('models')/model]
 sample=Path('examples/hello.txt' if tts else 'examples/train.wav')

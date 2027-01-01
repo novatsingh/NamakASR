@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - name: Verify tracked files
@@ -17,11 +17,17 @@ jobs:
       - name: Run checks
         shell: bash
         run: |
-          python3 -m py_compile model.py warm.py bench/*.py
-          python3 compiler/namak.py run src/plan.namak
+          python3 -m py_compile *.py bench/*.py
+          python3 bench/verify23.py
+          python3 model.py
+          if grep -qw avx2 /proc/cpuinfo; then
+            NAMAKSSR_COMPAT=1 make test
+          fi
+          export NAMAK_ARCHIVE="$RUNNER_TEMP/Namak-0.31.0.zip"
+          curl -fsSL --retry 3 https://github.com/novatsingh/Namak/releases/download/v0.31.0/Namak-0.31.0.zip -o "$NAMAK_ARCHIVE"
           bash build.sh
           bash build.sh --compat
           if grep -qw avx2 /proc/cpuinfo; then
-            python3 model.py
             NAMAKSSR_COMPAT=1 make test
+            python3 bench/check.py bin/namakssr-avx2
           fi

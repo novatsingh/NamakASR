@@ -1,6 +1,6 @@
 # NamakSSR roadmap
 
-[Current release · 2.2.1](https://github.com/novatsingh/NamakSSR/releases/tag/v2.2.1) · [Open issues](https://github.com/novatsingh/NamakSSR/issues)
+[Current release · 2.3.0](https://github.com/novatsingh/NamakSSR/releases/tag/v2.3.0) · [Open issues](https://github.com/novatsingh/NamakSSR/issues)
 
 These are proposed next steps. Dates and release numbers are open.
 

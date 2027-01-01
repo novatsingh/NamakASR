@@ -34,6 +34,6 @@ s=s.replace('"compact.h"','"compact.inc"')
 s=s[:s.index(' #if defined(__GNUC__)')]+s[s.index('#endif\n arena_init();'):]
 emit('encoder',s.replace('_mm_malloc(NAMAK_ARENA*sizeof(float),64)','malloc(NAMAK_ARENA*sizeof(float))').replace('_mm_free','free'))
 s=get('decoder').replace('#include "joiner.h"','')
-emit('decoder',s.replace('if(vnni==1 && count<=4){project4(inp,scores,count);}else',''))
+emit('decoder',s)
 s=get('runner')
 emit('boundary',s[s.index('static int boundary'):s.index('// Estimate relative')])

@@ -17,8 +17,12 @@ static void pack_joiner(void){
  }
 }
 static void project4(float x[][512],float scores[][512],int count){
- unsigned char q[4*512]={0};
+ unsigned char q[4*512];
  float scale[4]={1.f/127,1.f/127,1.f/127,1.f/127};
  for(int i=0;i<count;i++)for(int j=0;j<512;j++)q[i*512+j]=(int)nearbyintf(x[i][j]*127)+127;
- for(int i=0;i<512;i+=32)namak_q4x32(q,packed+i*512,512,512,correction+i,js+i,jb+i,scale,scores[0]+i,0);
+ // Avoid computing inactive hypotheses after pruning or prefix merging.
+ #define PROJECT(rows) case rows: for(int i=0;i<512;i+=32) \
+   namak_q##rows##x32(q,packed+i*512,512,512,correction+i,js+i,jb+i,scale,scores[0]+i,0); break
+ switch(count){PROJECT(1);PROJECT(2);PROJECT(3);PROJECT(4);default:fail("Invalid joiner width");}
+ #undef PROJECT
 }

@@ -1,6 +1,7 @@
 #include "namak_tensor.h"
 #ifndef _WIN32
-NAMAK512 static void activation16(float *d,const float *x,int n,int left){
+NAMAK512 static __m512 activation16(float *d,const float *x,int n,int left,int track){
+ __m512 peak=_mm512_set1_ps(1e-7f);
  const __m512i even=_mm512_setr_epi32(0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30);
  const __m512i odd=_mm512_add_epi32(even,_mm512_set1_epi32(1));
  for(int i=0;i<n;i+=16){
@@ -12,9 +13,12 @@ NAMAK512 static void activation16(float *d,const float *x,int n,int left){
   __m512 lo=_mm512_permutex2var_ps(l,even,r),hi=_mm512_permutex2var_ps(l,odd,r);
   __m512 s=_mm512_fmadd_ps(_mm512_sub_ps(z,_mm512_cvtepi32_ps(ix)),_mm512_sub_ps(hi,lo),lo);
   __m512 u=_mm512_mask_mov_ps(s,_mm512_cmp_ps_mask(a,_mm512_set1_ps(16.f),_CMP_GT_OQ),a);
-  if(!left)_mm512_storeu_ps(d+i,_mm512_add_ps(u,_mm512_fnmadd_ps(_mm512_set1_ps(.08f),v,_mm512_set1_ps(-.313261687f))));
-  else _mm512_storeu_ps(d+i,_mm512_sub_ps(_mm512_fnmadd_ps(_mm512_set1_ps(.08f),v,u),_mm512_set1_ps(.035f)));
+  __m512 value=left?_mm512_sub_ps(_mm512_fnmadd_ps(_mm512_set1_ps(.08f),v,u),_mm512_set1_ps(.035f))
+                    :_mm512_add_ps(u,_mm512_fnmadd_ps(_mm512_set1_ps(.08f),v,_mm512_set1_ps(-.313261687f)));
+  _mm512_storeu_ps(d+i,value);
+  if(track)peak=_mm512_max_ps(peak,_mm512_abs_ps(value));
  }
+ return peak;
 }
 #endif
 #ifndef _WIN32
@@ -41,7 +45,7 @@ static void qpacked(Job*a){
 #endif
 static inline void namak_act(float *d,const float*x,int n,int left){
 #ifndef _WIN32
- if(vnni==1&&n%16==0){activation16(d,x,n,left);return;}
+ if(vnni==1&&n%16==0){activation16(d,x,n,left,0);return;}
 #endif
  for(int i=0;i<n;i+=8){
   __m256 v=_mm256_loadu_ps(x+i),a=_mm256_sub_ps(v,_mm256_set1_ps(left?4.f:1.f));
@@ -148,6 +152,9 @@ NAMAK512 static void quant_fast(Job *j){
   __m512i mask=_mm512_set1_epi32(0x7fffffff);
   #define ABSV(l) _mm512_castsi512_ps(_mm512_and_epi32(_mm512_castps_si512(_mm512_loadu_ps(x+l)),mask))
   int l=0;
+  // Feed-forward and stem tiles retire this float row immediately.
+  // Fold the reduction into activation while the values are in registers.
+  if(j->v){a=activation16(j->x+(size_t)i*k,x,k,j->v==2,1);l=k;}
   for(;l+63<k;l+=64){
    a=_mm512_max_ps(a,ABSV(l));b=_mm512_max_ps(b,ABSV(l+16));
    c=_mm512_max_ps(c,ABSV(l+32));d=_mm512_max_ps(d,ABSV(l+48));

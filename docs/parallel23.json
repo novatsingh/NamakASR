@@ -1,0 +1,41 @@
+{
+  "clips": 2620,
+  "seconds": 19452.480625,
+  "workers": 9,
+  "threads_per_worker": 1,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "corpus_sha256": "30e6292e975f22a59f2bf6e248a1513c6096119dee2c8ac47fe430ad46d83a3b",
+  "model_sha256": "b68a86414a20c9c24d809efbc07c9afedf2da2daed280f99a903f99b90097728",
+  "results": [
+    {
+      "engine": "baseline22",
+      "engine_sha256": "46fb6d41a0db02e66a15e56a9a4dc3d23521bb1e3cd0f973ace5208ca93c7db6",
+      "elapsed_s": 28.497137899,
+      "speed_x": 682.6117308321905,
+      "words": 53027,
+      "edits": 1371,
+      "wer_percent": 2.5855,
+      "output_sha256": "e3d8805848008460074d6fddae57aa9fee750432bdf2430daed326e343dec011"
+    },
+    {
+      "engine": "namakssr-engine",
+      "engine_sha256": "4574f709d0f1c5dfcec08becbb32bb638a1048d28fe0adc7318803016d51c935",
+      "elapsed_s": 29.356456986,
+      "speed_x": 662.6303928391912,
+      "words": 53027,
+      "edits": 1378,
+      "wer_percent": 2.5987,
+      "output_sha256": "2237bf1be91a0e6afcdff2da787aa8582b7ab516d1b31f70cbd2c2382143d1c2"
+    }
+  ]
+}

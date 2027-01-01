@@ -7,15 +7,26 @@ tts=Path('namaktts.py').exists()
 pkg='org.namak.'+('namaktts' if tts else 'namakssr')
 apk=next(Path('dist').glob('*.apk'))
 print(adb('install','-r',apk))
-adb('shell','am','start','-W','-n',pkg+'/.MainActivity')
+adb('shell','am','start','-W','-n',pkg+'.v23/'+pkg+'.MainActivity')
 def wait(label,tap=False):
     deadline=time.monotonic()+110
     tree=''
+    waited=False
     while time.monotonic()<deadline:
         try:
             adb('shell','uiautomator','dump','/sdcard/window.xml')
             tree=adb('exec-out','cat','/sdcard/window.xml').decode()
-            for node in ET.fromstring(tree).iter('node'):
+            xml=ET.fromstring(tree)
+            if not waited and "Pixel Launcher isn't responding" in tree:
+                for node in xml.iter('node'):
+                    if node.get('text')=='Wait' and node.get('package')=='android':
+                        x,y,r,b=map(int,re.findall('[0-9]+',node.get('bounds')))
+                        adb('shell','input','tap',(x+r)//2,(b+y)//2)
+                        waited=True
+                        break
+                time.sleep(1)
+                continue
+            for node in xml.iter('node'):
                 if label in node.get('text','') and node.get('enabled')=='true':
                     if tap:
                         x,y,r,b=map(int,re.findall('[0-9]+',node.get('bounds')))
