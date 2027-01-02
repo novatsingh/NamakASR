@@ -1,0 +1,60 @@
+{
+  "dataset": "test-clean",
+  "clips": 2620,
+  "seconds": 19452.480625,
+  "workers": 9,
+  "threads_per_worker": 1,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "corpus_sha256": "30e6292e975f22a59f2bf6e248a1513c6096119dee2c8ac47fe430ad46d83a3b",
+  "results": [
+    {
+      "label": "2.5-Compact",
+      "round": 0,
+      "engine_sha256": "b105c4845ab3e93bd0c6d461ca64c819f11047fdfd34b641696b9664f465090d",
+      "model_sha256": "59bb63241eeb96e05971db7469e1b1ca4c4677d7f8d7bb56f90d65a87690d02f",
+      "model_bytes": 39989540,
+      "words": 53027,
+      "edits": 1357,
+      "wer_percent": 2.5591,
+      "wall_seconds": 46.9525165619998,
+      "speed_x": 414.30112908460217,
+      "median_ms": 112.2498695,
+      "p95_ms": 402.715725,
+      "startup_and_warm_s": 3.158820389999164,
+      "sum_worker_rss_KiB": 798680,
+      "sum_worker_peak_rss_KiB": 798680,
+      "sum_worker_pss_KiB": 787615,
+      "output_sha256": "a8374849096e179d9d5130bcccd4919189b7500c599e82c8232d4cef71a4af2b"
+    },
+    {
+      "label": "2.6-W4",
+      "round": 0,
+      "engine_sha256": "8b57b44e382e7627f13f4c3c3948cdf163094accf9043b89052ed7c6fe5da53b",
+      "model_sha256": "c5b18b82248b0ae0a15bed0a12b0736b0f771feae6a1cc95b86355ecea62e80f",
+      "model_bytes": 39989248,
+      "words": 53027,
+      "edits": 1357,
+      "wer_percent": 2.5591,
+      "wall_seconds": 48.766381878000175,
+      "speed_x": 398.8912007797638,
+      "median_ms": 123.321304,
+      "p95_ms": 413.135524,
+      "startup_and_warm_s": 0.6729607239994948,
+      "sum_worker_rss_KiB": 536088,
+      "sum_worker_peak_rss_KiB": 536088,
+      "sum_worker_pss_KiB": 212610,
+      "output_sha256": "a8374849096e179d9d5130bcccd4919189b7500c599e82c8232d4cef71a4af2b"
+    }
+  ]
+}

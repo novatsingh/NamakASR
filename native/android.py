@@ -35,9 +35,13 @@ def package(title,ver,build,dist,packdata,compile_app):
     run('javac','--release','11','-classpath',jar,'-d',classes,'native/MainActivity.java','native/MediaInput.java')
     run(tools/'d8','--lib',jar,'--min-api','26','--output',build,*classes.rglob('*.class'))
     run(tools/'aapt2','compile','--dir','native/res','-o',build/'resources.zip')
-    run(tools/'aapt2','link','-I',jar,'--manifest',manifest,'-A',build/'assets','-o',build/'app.apk',build/'resources.zip')
+    # AAPT2 stores mildly compressible weights verbatim. Append all assets
+    # with explicit DEFLATE before zipalign and signing. AssetManager streams
+    # them into app storage, so they need no direct file descriptor.
+    run(tools/'aapt2','link','-I',jar,'--manifest',manifest,'-o',build/'app.apk',build/'resources.zip')
     with zipfile.ZipFile(build/'app.apk','a',zipfile.ZIP_DEFLATED) as apk:
-        for f in [build/'classes.dex',*build.glob('lib/*/*.so')]:apk.write(f,f.relative_to(build))
+        for f in [build/'classes.dex',*build.glob('lib/*/*.so'),*sorted((build/'assets').glob('*'))]:
+            if f.is_file():apk.write(f,f.relative_to(build))
     run(tools/'zipalign','-f','-p','4',build/'app.apk',build/'aligned.apk')
     # Ephemeral testing certificate. Never store signing keys in artifacts or source.
     import tempfile
@@ -48,3 +52,8 @@ def package(title,ver,build,dist,packdata,compile_app):
         apk=dist/f'{title}-{ver}-Android.apk'
         run(tools/'apksigner','sign','--ks',key,'--ks-pass','env:PREVIEW_PASS','--out',apk,build/'aligned.apk',env=env)
         run(tools/'apksigner','verify','--verbose',apk)
+        with zipfile.ZipFile(apk) as archive:
+            if archive.testzip() is not None:raise ValueError('Corrupt APK member')
+            if archive.read('assets/namakasr-65m-v2.q4')!=(build/'assets/namakasr-65m-v2.q4').read_bytes():
+                raise ValueError('Packaged checkpoint differs from the verified image')
+        if apk.stat().st_size>=40_000_000:raise ValueError('APK exceeds the 40 MB limit')

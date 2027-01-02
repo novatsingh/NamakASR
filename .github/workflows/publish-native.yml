@@ -36,14 +36,36 @@ jobs:
           if [[ -n "$EVENT_SHA" && "$EVENT_SHA" != "$revision" ]]; then exit 0; fi
           version=$(cat VERSION)
           [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
-          if git ls-remote --exit-code --tags origin "refs/tags/v$version"; then exit 0; fi
+          companion=false
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version"; then
+            # Only the Android packaging follow-up to the original 2.6.0 tag.
+            [[ "$version" == 2.6.0 && "$(git rev-parse HEAD^)" == bbd98a1f82fca3e3cad714b2e275c39a11af3f43 ]] || exit 0
+            git diff --exit-code HEAD^ HEAD -- src native ':(exclude)native/android.py' VERSION
+            companion=true
+          fi
           for workflow in native test; do
             gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow.yml/runs?head_sha=$revision&branch=main&event=push&status=success" > "$RUNNER_TEMP/$workflow.json"
             jq -e --arg sha "$revision" --arg path ".github/workflows/$workflow.yml" '.workflow_runs | any(.conclusion=="success" and .head_sha==$sha and .head_branch=="main" and .event=="push" and .path==$path)' "$RUNNER_TEMP/$workflow.json" || exit 0
           done
           run=$(jq -er --arg sha "$revision" '.workflow_runs | map(select(.head_sha==$sha and .conclusion=="success")) | first | .id' "$RUNNER_TEMP/native.json")
           echo "SOURCE_RUN=$run" >> "$GITHUB_ENV"
-          echo "ready=true" >> "$GITHUB_OUTPUT"
+          if [[ "$companion" == true ]]; then
+            echo "companion=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish the tested compact APK alongside the original 2.6.0 preview
+        if: steps.gate.outputs.companion == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$SOURCE_RUN" -n app-android -D companion
+          cd companion
+          mv NamakASR-2.6.0-Android.apk NamakASR-2.6.0-Android-Compact.apk
+          test "$(stat -c%s NamakASR-2.6.0-Android-Compact.apk)" -lt 40000000
+          unzip -tq NamakASR-2.6.0-Android-Compact.apk
+          sha256sum NamakASR-2.6.0-Android-Compact.apk > Android-Compact.sha256
+          gh release upload v2.6.0 NamakASR-2.6.0-Android-Compact.apk Android-Compact.sha256
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         if: steps.gate.outputs.ready == 'true'
         with:

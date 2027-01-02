@@ -20,6 +20,17 @@ The 2.6 compact engine transcribed 5.4 hours of LibriSpeech test-clean in 48.37 
 
 [Raw measurements and digests](benchmark26.json) include all four builds. CPU timing varies on a shared host. This was one sequential pass per build, in the order 2.6 W4, 2.5 Compact, 2.5 Q8 and 2.4.2. Small speed differences need repeated runs before drawing a conclusion. The compact model made 21 fewer word edits than the original Q8 model on 53,027 reference words. The 2.5 calibration was retained. This is a regression test on a familiar English corpus.
 
+## Reverse-order check
+
+A [second pass](benchmark26-reverse.json) tested the compact builds in the opposite order. The initial throughput advantage changed direction. Combining the same 19,452.48 audio seconds from each pass and dividing by the sum of both elapsed times gives a 0.22% difference in favor of 2.5 Compact. The two measurements do not establish a speed improvement.
+
+| Compact build | First pass | Reverse pass | Combined throughput | PSS, reverse pass |
+| --- | ---: | ---: | ---: | ---: |
+| 2.5 | 389.27× | 414.30× | 401.40× | 769.2 MiB |
+| 2.6 | 402.14× | 398.89× | 400.51× | 207.6 MiB |
+
+All four compact outputs shared the same transcript digest. The second run reproduced the 73% proportional memory reduction. Startup and warmup for all nine workers took 0.67 seconds in 2.6 and 3.16 seconds in 2.5 Compact. The two Q8 builds were measured once in the four-way comparison.
+
 ## What changed
 
 Version 2.5 Compact expands the file to a private INT8 image in each worker. Version 2.6 maps 39,989,248 bytes read-only. The encoder reads packed indices from 272 weight matrices and looks up the exact signed values from the 2.5 calibration tables. Its AVX-512 and AVX2 kernels decode up to 32 or 16 output channels at a time. The largest temporary weight tile is 60 KiB per active AVX-512 thread. The dot products use byte operands and 32-bit accumulation. The stem and final projection retain Q8. The decoder still has floating-point tensors. The portable apps use the same blocked weights and a scalar tile reader with platform-specific dot products.
@@ -47,4 +58,13 @@ sha256sum -c SHA256SUMS
 OPENBLAS_NUM_THREADS=1 taskset -c 0-8 python3 bench/compare26.py /path/to/LibriSpeech/test-clean --out comparison.json
 ```
 
-Use `--rounds 2` to repeat in reverse order. The harness checks the corpus digest, transcript parity and word errors. Rebuilding with another compiler can change the binary digest and floating-point behavior. The [original 2.5 report](benchmark25.md) documents the earlier calibration experiments.
+Use `--rounds 2` to repeat the entire comparison in reverse order. To repeat only the compact pair in the order used for the second pass, run
+
+```sh
+OPENBLAS_NUM_THREADS=1 taskset -c 0-8 python3 bench/compare25.py /path/to/LibriSpeech/test-clean \
+  --entry 2.5-Compact bin/namakasr25-engine models/namakasr-65m.q4 \
+  --entry 2.6-W4 bin/namakasr26-engine models/namakasr-65m-v2.q4 \
+  --out reverse.json
+```
+
+The harness checks the corpus digest, transcript parity and word errors. Rebuilding with another compiler can change the binary digest and floating-point behavior. The [original 2.5 report](benchmark25.md) documents the earlier calibration experiments.

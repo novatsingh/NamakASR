@@ -19,7 +19,7 @@ Download the [package for your device](https://github.com/novatsingh/NamakASR/re
 
 Press Enter to finish desktop dictation. Wait for a final phrase before copying the result. Use a fresh output filename. The native fast path reads 16 kHz mono PCM16 WAV and MPEG-1 Layer III MP3. With FFmpeg installed on the desktop PATH, other WAV sample rates, stereo, FLAC, AAC/M4A, Ogg Vorbis/Opus, AIFF, WMA and audio tracks in MP4/WebM can be decoded offline. Android uses the device media codecs; format availability varies by OS and device. See [supported inputs](docs/audio-formats.md).
 
-Windows builds are unsigned. The Mac app has an ad hoc signature. Android previews use temporary signing keys. Save transcripts before uninstalling an older preview.
+Windows builds are unsigned. The Mac app has an ad hoc signature. The Android Compact APK compresses the same model for download. Android previews use temporary signing keys, including separate keys for the two 2.6.0 APKs. Save transcripts before uninstalling an older preview.
 
 **Browser privacy** — Live dictation runs locally after the 70 MB download. The separate **Transcribe** button sends a completed clip to a public Hugging Face Space. Use the offline apps for private conversations.
 
@@ -40,7 +40,7 @@ In a live application, replace the open draft on each update. Append it to the t
 
 ## Benchmark
 
-The 2.6 compact engine transcribed 5.4 hours of LibriSpeech test-clean in 48.37 seconds with nine warm workers (402.14× real time). All 2,620 transcripts matched 2.5 Compact byte for byte. Combined proportional memory fell from 769.2 to 207.6 MiB, a 73.0% reduction. Throughput fell short of the 700× target.
+Across two passes over LibriSpeech test-clean with nine warm workers, 2.6 ran at 400.51× real time versus 401.40× for 2.5 Compact. All 2,620 transcripts matched 2.5 Compact byte for byte. Combined proportional memory fell from 769.2 to 207.6 MiB, a 73.0% reduction. Throughput fell short of the 700× target.
 
 The Linux Compact download is approximately 38.12 MB compressed. The blocked checkpoint is 39,989,248 bytes. [See the four-way benchmark, latency, memory and reproduction steps](docs/benchmark26.md). For offline installation or regeneration see [model files](models/README.md).
 
