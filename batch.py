@@ -1,7 +1,8 @@
 """Transcribe up to 64 independent short recordings per batch with one checkpoint."""
 import json
 from pathlib import Path
-from model import engine_name
+from model import engine_name, model_path
+from audio_input import short_clip
 import struct
 import subprocess as sp
 import sys
@@ -20,16 +21,7 @@ def packet(clips):
 
 
 def read(path):
-    with wave.open(path,'rb') as source:
-        n=source.getnframes()
-        if (source.getnchannels(),source.getsampwidth(),source.getframerate())!=(1,2,16000):
-            raise ValueError('Expected mono 16 kHz PCM16 WAV')
-        if not 1<=n<=288000:
-            raise ValueError('Expected positive duration up to 18 seconds')
-        raw=source.readframes(n)
-        if len(raw)!=2*n:
-            raise ValueError('Truncated recording')
-        return raw
+    return short_clip(path)
 
 
 def request(worker, clips):
@@ -50,9 +42,9 @@ def request(worker, clips):
 
 def main(paths):
     if not paths:
-        raise ValueError('Usage: ./namakasr --batch clip1.wav clip2.wav ...')
+        raise ValueError('Usage: ./namakasr --batch clip1 clip2 ...')
     name=engine_name()
-    with sp.Popen([ROOT/'bin'/name,ROOT/'models/namakssr-65m.q8','--batch'],
+    with sp.Popen([ROOT/'bin'/name,model_path(),'--batch'],
                   stdin=sp.PIPE,stdout=sp.PIPE) as worker:
         if worker.stdout.read(4)!=b'NB23':
             raise RuntimeError('Cannot start batch worker')

@@ -1,4 +1,4 @@
-# NamakASR 2.4.2 Live
+# NamakASR 2.5.0 Live
 
 NamakASR transcribes English speech on your device. It runs the quantized **SpeedASR 65M** checkpoint. This project builds the inference engine, segmentation, scheduling and apps around that model. The original model weights were trained upstream.
 
@@ -17,7 +17,7 @@ Download the [latest package for your device](https://github.com/novatsingh/Nama
 | Android 8+, ARM64 or x86-64 | Tap **Start dictation** | Tap **Choose audio** |
 | Linux x86-64-v3 | [Pipe microphone audio](docs/streaming.md) | Run `./namakasr input.wav` |
 
-Press Enter to finish desktop dictation. Wait for a final phrase before copying the result. Use a fresh output filename. The file reader accepts 16 kHz mono PCM16 WAV and MPEG-1 Layer III MP3.
+Press Enter to finish desktop dictation. Wait for a final phrase before copying the result. Use a fresh output filename. The native fast path reads 16 kHz mono PCM16 WAV and MPEG-1 Layer III MP3. With FFmpeg installed on the desktop PATH, other WAV sample rates, stereo, FLAC, AAC/M4A, Ogg Vorbis/Opus, AIFF, WMA and audio tracks in MP4/WebM can be decoded offline. Android uses the device media codecs; format availability varies by OS and device. See [supported inputs](docs/audio-formats.md).
 
 Windows builds are unsigned. The Mac app has an ad hoc signature. Android previews use temporary signing keys. Save transcripts before uninstalling an older preview.
 
@@ -28,7 +28,7 @@ Windows builds are unsigned. The Mac app has an ad hoc signature. Android previe
 On Ubuntu 24.04 or Debian 13, install the dependencies and fetch the verified model once.
 
 ```sh
-sudo apt-get install git python3 make libdeflate0 libgomp1
+sudo apt-get install git python3 make libdeflate0 libgomp1 ffmpeg
 git clone --depth 1 https://github.com/novatsingh/NamakASR.git
 cd NamakASR
 make setup
@@ -38,7 +38,11 @@ make setup
 
 In a live application, replace the open draft on each update. Append it to the transcript only when `final` is true. File playback through the CLI runs as fast as the CPU allows. See [the event format, batch mode and microphone setup](docs/streaming.md).
 
-## How soon can you trust the first word?
+## Benchmark and smaller checkpoint
+
+The default remains the verified 69.88 MB Q8 checkpoint. An experimental 39.99 MB activation-calibrated packed checkpoint is available separately: it expands to INT8 in memory and is not presented as lossless. The compact Linux download was 38.06 MB. On 2,620 test-clean clips the calibrated Q4 checkpoint scored 2.5591% WER versus 2.5987% for Q8, but paired nine-worker throughput was 368.55x versus 406.47x. See [2.5 accuracy, speed, size and reproduction](docs/benchmark25.md).
+
+## Historical live latency (2.4.2)
 
 We replayed [33 complete recordings](docs/dev-other.json), one per speaker from LibriSpeech dev-other. None of the speakers were in the 40-clip activity tuning set. The initial word was correct in **20 of 33** recordings. It eventually settled on the correct word in **31 of 33**.
 
@@ -52,12 +56,12 @@ The stable-word latency excludes recordings that never settled on the right word
 
 In the earlier [40-clip development check](docs/streaming.md#latency-check), the first draft arrived a median 256.8 ms after detected activity, or 530.5 ms from recording start. Only 21 of the 40 drafts began with the correct word. Those clips were also used to tune activity detection.
 
-For completed recordings, the [2.4.2 rerun](docs/fast23.md#242-regression-check) reproduced 2.5987% word error on 2,620 LibriSpeech test-clean clips. That result describes read English with the existing Linux engine. It cannot predict the accuracy of an unfinished phrase in a noisy room.
+Historical 2.4.2 result: the [2.4.2 rerun](docs/fast23.md#242-regression-check) reproduced 2.5987% word error on 2,620 LibriSpeech test-clean clips. That result describes read English with the existing Linux engine. It cannot predict the accuracy of an unfinished phrase in a noisy room.
 
 ## Test and rebuild
 
 Run `make test` and `NAMAKASR_COMPAT=1 make test` after setup. The Linux launcher selects the optimized engine on compatible AMD processors. The historical `namakssr` filenames and launcher remain for compatibility with existing scripts and benchmark checksums. Some legacy worker diagnostics use that earlier name.
 
-Rebuild with GCC 14 using `bash build.sh` or `bash build.sh --compat`. The Linux tensor and segment code uses pinned Namak 0.31. The [portable scheduler](docs/portable.md) uses the Namak 0.38 standalone header exporter. For offline builds supply `NAMAK_ARCHIVE` for the [0.31 release ZIP](https://github.com/novatsingh/Namak/releases/tag/v0.31.0) and `NAMAK_HEADER_ARCHIVE` for the [pinned 0.38 source ZIP](https://codeload.github.com/novatsingh/Namak/zip/96e82b3bd74c66aa9cf5fd7d9de93fed590bc127). The build verifies both archives.
+Rebuild with GCC 14 using `bash build.sh` or `bash build.sh --compat`. Both the Linux tensor and segment code and the portable live scheduler use the pinned Namak 0.41 compiler. Supply `NAMAK_ARCHIVE` for an offline build from the [pinned source ZIP](https://codeload.github.com/novatsingh/Namak/zip/7b9d9ce4d852a2d2cd65451de2ed4b0be30b1611); the build verifies its SHA-256. The native inference runtime is still C with Namak-generated components. Run `python3 test_media.py` to verify the added desktop formats.
 
 [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT code](LICENSE) · [Model license](licenses/SpeedASR.txt) · [Audio credits](NOTICE)

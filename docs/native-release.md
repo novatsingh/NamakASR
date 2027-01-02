@@ -1,7 +1,7 @@
-# NamakASR 2.4.2 Live
+# NamakASR 2.5.0 Live
 
-The portable apps use a standalone scheduler exported by Namak 0.38. The English SpeedASR checkpoint and Linux inference binaries are unchanged. The repository includes a human-read audio example and a separate 33-speaker replay with raw transcripts.
+Linux code generation and the portable live scheduler use Namak 0.41. Desktop support for additional file formats requires FFmpeg on PATH; Android uses installed media codecs. The default SpeedASR Q8 checkpoint is unchanged. The experimental 39.99 MB activation-calibrated Q4 checkpoint is a separate asset, not a lossless substitute; The tested Linux compact package is 38.06 MB compressed; FFmpeg is a separate dependency. The compact model reduced WER from 2.5987% to 2.5591% on LibriSpeech test-clean, but had lower nine-worker throughput in a same-host comparison. See the benchmark in the repository.
 
-Windows and macOS users can open the Live launcher and press Enter to stop. On Android choose Start dictation. The APK uses a temporary test key. Save your transcripts before removing an older preview if installation fails because of a signature change.
+Extract the complete archive. Windows and macOS users can open the Live launcher and press Enter to stop. On Android choose Start dictation. The APK uses a temporary test key; save transcripts before uninstalling an older preview.
 
-On Linux extract the complete archive and run `./namakasr --demo`. Use `./namakasr examples/bells.mp3` for the audiobook sample and `./namakasr --live examples/train.wav` for draft and final events.
+On Linux run `./namakasr --demo`. Use `./namakasr examples/bells.mp3` for the audiobook example and `./namakasr --live examples/train.wav` for draft and final events.

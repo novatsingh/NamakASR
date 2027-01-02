@@ -21,3 +21,4 @@ __pycache__/
 /*.mp3
 /*.jsonl
 /.cache/
+/models/*.q4

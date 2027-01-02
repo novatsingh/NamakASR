@@ -1,0 +1,73 @@
+{
+  "dataset": "dev-clean",
+  "clips": 676,
+  "seconds": 4903.52025,
+  "workers": 9,
+  "threads_per_worker": 1,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "corpus_sha256": "6598c0784e9481a94e8a435f04b604154b12e7b7ece14e87c55f027941b5e757",
+  "results": [
+    {
+      "label": "q8",
+      "round": 0,
+      "engine_sha256": "4574f709d0f1c5dfcec08becbb32bb638a1048d28fe0adc7318803016d51c935",
+      "model_sha256": "b68a86414a20c9c24d809efbc07c9afedf2da2daed280f99a903f99b90097728",
+      "model_bytes": 69877120,
+      "words": 13773,
+      "edits": 373,
+      "wer_percent": 2.7082,
+      "wall_seconds": 15.143381251000392,
+      "speed_x": 323.8061677722118,
+      "median_ms": 134.059448,
+      "p95_ms": 576.044685,
+      "startup_and_warm_s": 0.8137893600005555,
+      "sum_worker_rss_KiB": 787160,
+      "output_sha256": "1a569880c90efb28f337e829bfec37af37825e7b667578992f2b917067cc9807"
+    },
+    {
+      "label": "mixed",
+      "round": 0,
+      "engine_sha256": "3f075a9bf58ab9c289c36390ce57d7044bae3981f7b348c22b966d4eabe943b4",
+      "model_sha256": "a8bdd677c9f66d05ff0bb1252e36c777715f37f25a5fd350bdd67a62d22367fa",
+      "model_bytes": 39989540,
+      "words": 13773,
+      "edits": 373,
+      "wer_percent": 2.7082,
+      "wall_seconds": 14.832603871000174,
+      "speed_x": 330.59065641111545,
+      "median_ms": 144.92255899999998,
+      "p95_ms": 548.279327,
+      "startup_and_warm_s": 1.9776887190000707,
+      "sum_worker_rss_KiB": 786956,
+      "output_sha256": "e6975bf6a104ee254b03585495bad746899b88987cd1fbe3dff8330275214c98"
+    },
+    {
+      "label": "pairs",
+      "round": 0,
+      "engine_sha256": "3f075a9bf58ab9c289c36390ce57d7044bae3981f7b348c22b966d4eabe943b4",
+      "model_sha256": "fa84dac69de25b6e0536df7663cd4580c90f9b8c1974bb29cb20a5d401e65905",
+      "model_bytes": 39095204,
+      "words": 13773,
+      "edits": 375,
+      "wer_percent": 2.7227,
+      "wall_seconds": 15.01116664499932,
+      "speed_x": 326.6581716107663,
+      "median_ms": 147.08539100000002,
+      "p95_ms": 471.254077,
+      "startup_and_warm_s": 1.1849483719997806,
+      "sum_worker_rss_KiB": 787324,
+      "output_sha256": "e81c5808c42b43f12402f91d33fc63d5e99b2f56e337a2d6ddaf519fcf851c47"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+#include "media.h"
 #define least(a,b) ((a)<(b)?(a):(b))
 #define most(a,b) ((a)>(b)?(a):(b))
 int frame_index(FILE*,int,int*,int,int*);
@@ -52,11 +53,11 @@ static short *read_audio(PathChar *path,int*count){
    }
    i+=8+len+(len&1);
   }
-  fail("Use mono 16 kHz PCM16 WAV, up to 1 hour.");
+  goto other_format;
  }
  rewind(f);s->off=mem(300010*4);
  int info[3]={0};int nf=frame_index(f,(int)size,s->off,300010,info);
- if(!nf)fail("Use MPEG-1 Layer III MP3 or mono 16 kHz PCM16 WAV.");
+ if(!nf)goto other_format;
  s->rate=info[0];s->pad=info[1];U samples=(U)nf*1152;
  if(samples<=s->pad+info[2])fail("Invalid MP3 delay");
  U n=((samples-s->pad-info[2])*16000+s->rate/2)/s->rate;
@@ -72,11 +73,19 @@ static short *read_audio(PathChar *path,int*count){
  }
 
  *count=(int)n;return NULL;
+ other_format:
+#if !defined(__ANDROID__) && !defined(__wasm__) && !defined(NAMAK_WIDE_PATH)
+ free(s->off);s->off=NULL;
+ FILE *decoded=decode_media(path,count);
+ if(decoded){fclose(s->file);s->file=decoded;s->wav=-1;return NULL;}
+#endif
+ fail("Unsupported or invalid audio. Install FFmpeg for additional desktop formats. Maximum decoded duration is 1 hour.");
+ return NULL;
 }
 static void tile(void *v,int a,int b){MP3 *mp=v;convert_chunk(mp,a+mp->origin,b+mp->origin);}
 static void window_pcm(AudioIndex *s,int start,int len,short *dst){
  if(s->wav){
-  if(fseek(s->file,s->wav+2*start,SEEK_SET)||fread(dst,2,len,s->file)!=(size_t)len)fail("Short WAV read");
+  if(fseek(s->file,(s->wav<0?0:s->wav)+2*start,SEEK_SET)||fread(dst,2,len,s->file)!=(size_t)len)fail("Short WAV read");
   return;
  }
  int first=(int)(((U)start*s->rate/16000+s->pad)/1152);

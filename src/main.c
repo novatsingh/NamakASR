@@ -1,4 +1,4 @@
-// NamakASR 2.3.0 Fast | Namak 0.31.0: offline, fixed-shape SpeedASR transducer runtime.
+// Offline fixed-shape SpeedASR transducer runtime.
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,6 +28,7 @@
 #define MATCH(v,x) !wcscmp((v),L##x)
 #define OPENPATH(v) _wfopen((v),L"rb")
 typedef wchar_t PathChar;
+#define NAMAK_WIDE_PATH
 static double now(void){LARGE_INTEGER c,f;QueryPerformanceCounter(&c);QueryPerformanceFrequency(&f);return (double)c.QuadPart/f.QuadPart;}
 #else
 #define ENTRY main
@@ -75,12 +76,22 @@ static LOCAL float *features,*encoded;
 #include <sys/mman.h>
 #include <sys/stat.h>
 extern uint32_t libdeflate_crc32(uint32_t,const void*,size_t);
+#include "model_image.h"
 static void init(FILE *f){
  if(!f)fail("Cannot open checkpoint");
  struct stat st;
- if(fstat(fileno(f),&st)||st.st_size!=model_bytes)fail("Invalid checkpoint length");
- weights=mmap(NULL,model_bytes,PROT_READ,MAP_PRIVATE,fileno(f),0);fclose(f);
- if(weights==MAP_FAILED||libdeflate_crc32(0,weights,model_bytes)!=expected_crc)fail("Bad checkpoint");
+ if(fstat(fileno(f),&st))fail("Cannot stat checkpoint");
+ uint32_t crc=expected_crc;
+ if(st.st_size==model_bytes){
+  weights=mmap(NULL,model_bytes,PROT_READ,MAP_PRIVATE,fileno(f),0);
+  if(weights==MAP_FAILED){fclose(f);fail("Cannot map checkpoint");}
+ }else if(st.st_size>16&&st.st_size<40000000){
+  weights=mmap(NULL,model_bytes,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+  if(weights==MAP_FAILED||!expand_image(f,weights,&crc)){fclose(f);fail("Invalid compact checkpoint");}
+  if(mprotect(weights,model_bytes,PROT_READ)){fclose(f);fail("Cannot protect checkpoint");}
+ }else{fclose(f);fail("Invalid checkpoint length");}
+ fclose(f);
+ if(libdeflate_crc32(0,weights,model_bytes)!=crc)fail("Bad checkpoint");
  pack_joiner();
  init_lut();
 #ifdef USE_CUDA
@@ -155,8 +166,8 @@ static void serve(void){
  }
 }
 int ENTRY(int argc,PathChar **argv){
- if(argc==2&&MATCH(argv[1],"--version")){puts("NamakASR 2.3.0 Fast | Namak 0.31.0 | " BACKEND " | SpeedASR 65M Q8");return 0;}
- if(argc!=3&&argc!=4)fail("Usage: ENGINE MODEL.q8 [--greedy] FILE.wav or FILE.mp3");
+ if(argc==2&&MATCH(argv[1],"--version")){puts("NamakASR 2.5.0 | Namak 0.41.0 | " BACKEND " | SpeedASR 65M Q8");return 0;}
+ if(argc!=3&&argc!=4)fail("Usage: ENGINE MODEL [--greedy] FILE.wav or FILE.mp3");
  if(argc==4){if(!MATCH(argv[2],"--greedy"))fail("Unknown option");beam_size=1;}
  double cold=now();
 #ifdef BUNDLED

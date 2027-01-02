@@ -32,7 +32,7 @@ def package(title,ver,build,dist,packdata,compile_app):
 </manifest>''')
     classes=build/'classes'
     classes.mkdir(exist_ok=True)
-    run('javac','--release','11','-classpath',jar,'-d',classes,'native/MainActivity.java')
+    run('javac','--release','11','-classpath',jar,'-d',classes,'native/MainActivity.java','native/MediaInput.java')
     run(tools/'d8','--lib',jar,'--min-api','26','--output',build,*classes.rglob('*.class'))
     run(tools/'aapt2','compile','--dir','native/res','-o',build/'resources.zip')
     run(tools/'aapt2','link','-I',jar,'--manifest',manifest,'-A',build/'assets','-o',build/'app.apk',build/'resources.zip')

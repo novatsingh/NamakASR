@@ -1,17 +1,21 @@
 name: Release tested native apps
 on:
   workflow_dispatch:
-  push:
+  workflow_run:
+    workflows: ['Native apps', 'Test']
+    types: [completed]
     branches: [main]
-    paths: ['docs/native-build.json']
+concurrency:
+  group: tested-native-release
+  cancel-in-progress: false
 permissions:
   contents: read
   actions: read
 jobs:
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: write
       actions: read
@@ -21,27 +25,34 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with: {persist-credentials: false, fetch-depth: 2}
-      - name: Check the workflow, source revision and result
+      - name: Check both successful workflows against the exact main commit
+        id: gate
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENT_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          run=$(jq -er '.run' docs/native-build.json)
-          [[ "$run" =~ ^[0-9]+$ ]]
-          revision=$(jq -er '.commit' docs/native-build.json)
-          [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/run.json"
-          jq -e --arg sha "$revision" '.conclusion=="success" and .head_sha==$sha and .head_branch=="main" and .event=="push" and .path==".github/workflows/native.yml"' "$RUNNER_TEMP/run.json"
-          tests=$(jq -er '.test_run' docs/native-build.json)
-          [[ "$tests" =~ ^[0-9]+$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$tests" > "$RUNNER_TEMP/tests.json"
-          jq -e --arg sha "$revision" '.conclusion=="success" and .head_sha==$sha and .head_branch=="main" and .event=="push" and .path==".github/workflows/test.yml"' "$RUNNER_TEMP/tests.json"
-          git diff --exit-code "$revision" HEAD -- . ':(exclude)docs/native-build.json'
+          echo "ready=false" >> "$GITHUB_OUTPUT"
+          revision=$(git rev-parse HEAD)
+          if [[ -n "$EVENT_SHA" && "$EVENT_SHA" != "$revision" ]]; then exit 0; fi
+          version=$(cat VERSION)
+          [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version"; then exit 0; fi
+          for workflow in native test; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow.yml/runs?head_sha=$revision&branch=main&event=push&status=success" > "$RUNNER_TEMP/$workflow.json"
+            jq -e --arg sha "$revision" --arg path ".github/workflows/$workflow.yml" '.workflow_runs | any(.conclusion=="success" and .head_sha==$sha and .head_branch=="main" and .event=="push" and .path==$path)' "$RUNNER_TEMP/$workflow.json" || exit 0
+          done
+          run=$(jq -er --arg sha "$revision" '.workflow_runs | map(select(.head_sha==$sha and .conclusion=="success")) | first | .id' "$RUNNER_TEMP/native.json")
           echo "SOURCE_RUN=$run" >> "$GITHUB_ENV"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          python-version: '3.12'
       - name: Package the checked Linux engines with the same model
+        if: steps.gate.outputs.ready == 'true'
         run: |
           version=$(cat VERSION)
           [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
-          [[ "$version" == "$(jq -er '.version' docs/native-build.json)" ]]
           name="NamakASR-$version"
           sha256sum -c SHA256SUMS
           python3 model.py
@@ -51,8 +62,13 @@ jobs:
           cp models/namakssr-65m.q8 "$RUNNER_TEMP/$name/models/"
           tar -czf "release/$name-Linux-x64.tar.gz" -C "$RUNNER_TEMP" "$name"
           tar -tzf "release/$name-Linux-x64.tar.gz" > "$RUNNER_TEMP/contents"
-          grep -Fx "$name/bin/namakssr-engine" "$RUNNER_TEMP/contents"
+          grep -Fx "$name/bin/namakasr25-engine" "$RUNNER_TEMP/contents"
+          python3 -m pip install --only-binary=:all: numpy==2.3.5
+          OPENBLAS_NUM_THREADS=1 python3 tools/pack25.py models/namakssr-65m.q8 release/namakasr-65m.q4 --stats tools/data/dev-clean-activation-moments.bin.gz
+          python3 model.py --compact --file release/namakasr-65m.q4
+          python3 tools/package_compact.py release/namakasr-65m.q4 "release/$name-Linux-x64-Compact.tar.gz"
       - name: Download exactly the three tested packages
+        if: steps.gate.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -68,20 +84,22 @@ jobs:
           for f in *.zip *.apk; do unzip -tq "$f"; done
           unzip -Z1 *.apk | grep -Fx 'lib/arm64-v8a/libspeech.so'
           unzip -Z1 *.apk | grep -Fx 'lib/x86_64/libspeech.so'
-          sha256sum *.apk *.zip *.tar.gz preview.png > SHA256SUMS.txt
+          sha256sum *.apk *.zip *.tar.gz *.q4 preview.png > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        if: steps.gate.outputs.ready == 'true'
         with:
           subject-path: 'release/*'
       - name: Publish versioned assets and Android screenshot
+        if: steps.gate.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(jq -er '.version' docs/native-build.json)
+          version=$(cat VERSION)
           [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
           if git ls-remote --exit-code --tags origin "refs/tags/v$version"; then
             echo "Release tag already exists"
             exit 1
           fi
-          title=$(jq -er '.title' docs/native-build.json)
+          title='NamakASR Live'
           gh release create "v$version" release/* --title "$title $version" --target "$GITHUB_SHA" --notes-file docs/native-release.md

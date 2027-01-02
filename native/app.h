@@ -70,10 +70,12 @@ static int stream_pcm(void){
     return 0;
 }
 int main(int argc,char **argv){
-    if(argc==2&&!strcmp(argv[1],"--version")){puts("NamakASR 2.4.2 Live");return 0;}
+    const char *model=getenv("NAMAKASR_MODEL");
+    if(!model||!*model)model="namakssr-65m.q8";
+    if(argc==2&&!strcmp(argv[1],"--version")){puts("NamakASR 2.5.0 Live");return 0;}
     if(argc==2&&(!strcmp(argv[1],"--live")||!strcmp(argv[1],"--mic"))){
         if(setjmp(recover)){fprintf(stderr,"%s\n",reason);return 1;}
-        load_model("namakssr-65m.q8");live_reset();
+        load_model(model);live_reset();
         if(!strcmp(argv[1],"--live"))return stream_pcm();
 #if defined(_WIN32) || defined(__APPLE__)
         return dictate();
@@ -81,8 +83,8 @@ int main(int argc,char **argv){
         fprintf(stderr,"Pipe PCM to --live on Linux\n");return 2;
 #endif
     }
-    if(argc<3||argc>4){fprintf(stderr,"namakasr --mic | --live | recording.wav transcript.txt\n");return 2;}
-    const char *err=speech("namakssr-65m.q8",argv[1],argv[2],argc==4?argv[3]:"natural");
+    if(argc<3||argc>4){fprintf(stderr,"namakasr --mic | --live | recording.audio transcript.txt\n");return 2;}
+    const char *err=speech(model,argv[1],argv[2],argc==4?argv[3]:"natural");
     if(err){fprintf(stderr,"%s\n",err);return 1;}
     printf("Saved %s\n",argv[2]);return 0;
 }

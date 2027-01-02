@@ -3,7 +3,9 @@ import argparse
 import array
 import json
 from pathlib import Path
-from model import engine_name
+from model import engine_name, model_path
+from audio_input import reader
+from contextlib import nullcontext
 import struct
 import subprocess as sp
 import sys
@@ -95,18 +97,15 @@ def events(reader, infer, partial_ms):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('wav',nargs='?',help='16 kHz mono PCM16 WAV. Omit for raw s16le on stdin')
+    parser.add_argument('wav',nargs='?',help='Audio or video file. Omit for raw s16le on stdin')
     parser.add_argument('--partial-ms',type=int,default=None,help='Adaptive by default, 0 for final events only')
     args=parser.parse_args()
     if args.partial_ms and not 200<=args.partial_ms<=16000:
         parser.error('Choose 200..16000 ms or 0')
     engine = engine_name()
-    cmd = [ROOT/'bin'/engine,ROOT/'models/namakssr-65m.q8','--adaptive']
-    source = wave.open(args.wav,'rb') if args.wav else None
-    try:
-        if source and (source.getframerate(),source.getnchannels(),source.getsampwidth())!=(RATE,1,2):
-            parser.error('Use mono PCM16 WAV at 16 kHz')
-        read = source.readframes if source else lambda n: sys.stdin.buffer.read(n*2)
+    cmd = [ROOT/'bin'/engine,model_path(),'--adaptive']
+    source = reader(args.wav) if args.wav else nullcontext(lambda n: sys.stdin.buffer.read(n*2))
+    with source as read:
         with sp.Popen(cmd,stdin=sp.PIPE,stdout=sp.PIPE) as worker:
             if worker.stdout.read(4)!=b'NA20':
                 raise RuntimeError('Cannot initialize recognition worker')
@@ -115,9 +114,6 @@ def main():
             worker.stdin.close()
             if worker.wait():
                 raise RuntimeError('Recognition worker failed')
-    finally:
-        if source:
-            source.close()
 
 
 if __name__=='__main__':

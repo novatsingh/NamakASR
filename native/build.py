@@ -22,6 +22,7 @@ def packdata(folder):
     for p in ['LICENSE', 'NOTICE', 'licenses/SpeedASR.txt', 'LICENSES.txt']:
         sh.copy(p, folder / Path(p).name)
 run(sys.executable, 'model.py')
+run(sys.executable, 'native/schedule.py')
 run(sys.executable, 'native/prepare.py', build)
 def compile_app(cc,tag,out,flags):
     args=['-std=gnu11','-O3','-fno-strict-aliasing','-Inative','-I'+str(build),*flags,'native/engine.c']
@@ -68,7 +69,7 @@ else:
     launcher=folder/'Start.command'
     launcher.write_text('#!/bin/bash\ncd "$(dirname "$0")" || exit 1\nout="Result-$RANDOM-$RANDOM.'+ext+'"\n./'+exe+' "${1:-'+sample.name+'}" "$out" && open "$out"\n')
     launcher.chmod(0o755)
-manual='Use 16 kHz mono PCM16 WAV or MPEG-1 Layer III MP3. The output is a text file.'
+manual='Native: 16 kHz mono PCM16 WAV and MPEG-1 Layer III MP3. Install FFmpeg on PATH to read additional formats, including FLAC, M4A, AAC, Ogg, Opus, AIFF, WMA and audio in MP4 or WebM. The output is a text file.'
 (folder/'START-HERE.txt').write_text(f'{title} {ver}\n\nExtract the complete folder first. Run {launcher.name} to try {sample.name}.\n{manual}\n\nFrom a terminal in this folder, run\n./{exe} {sample.name} result.{ext}\nUse a new output name each time.\n\nhttps://github.com/novatsingh/{exe}\n')
 if target=='windows':
     (folder/'Live.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nnamakasr.exe --mic\r\npause\r\n')

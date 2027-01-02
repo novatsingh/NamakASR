@@ -42,13 +42,21 @@ static float dot(const float *a,const float *b,int n){
 #else
 #include "input.h"
 #include "boundary.inc"
+#include "model_image.h"
 
 static void load_model(const char *path){
     if(weights)return;
     FILE *file=fopen(path,"rb");
-    if(!file)fail("Missing namakssr-65m.q8");
+    if(!file)fail("Cannot open model checkpoint");
     unsigned char *data=mem(model_bytes);
-    int ok=fread(data,1,model_bytes,file)==model_bytes && fgetc(file)==EOF;
+    int ok=0;
+    uint32_t expected=expected_crc;
+    if(fseek(file,0,SEEK_END)==0){
+        long size=ftell(file);
+        rewind(file);
+        if(size==model_bytes)ok=fread(data,1,model_bytes,file)==model_bytes && fgetc(file)==EOF;
+        else if(size>0 && size<model_bytes)ok=expand_image(file,data,&expected);
+    }
     fclose(file);
     uint32_t lut[256],sum=~0u;
     for(int j=0;j<256;j++){
@@ -57,7 +65,7 @@ static void load_model(const char *path){
         lut[j]=c;
     }
     if(ok)for(int i=0;i<model_bytes;i++)sum=lut[(sum^data[i])&255]^(sum>>8);
-    if(!ok || ~sum!=expected_crc){ free(data); fail("Model checksum failed"); }
+    if(!ok || ~sum!=expected){ free(data); fail("Model checksum failed"); }
     weights=data;
     init_lut(); fbank_init(); init_encoder();
 }

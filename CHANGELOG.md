@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.0
+
+- Pin Namak 0.41 for Linux code generation and native live scheduling.
+- Decode common local audio and video containers through optional FFmpeg on desktop and platform codecs on Android. Retain the native PCM16 WAV and MPEG-1 MP3 readers.
+- Add a bounded, checksummed experimental packed model loader and a reproducible quantizer. Keep the original Q8 checkpoint as the default.
+- Add format integration tests and a same-host corpus comparison.
+
+
 ## 2.4.2 Live
 
 - Generate the portable scheduler through the Namak 0.38 header interface and check 6,400 boundary cases.

@@ -57,7 +57,7 @@ public final class MainActivity extends Activity {
         });
         body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(22),dp(24),dp(22),dp(32));
         sc.addView(body);setContentView(sc);
-        label("N A M A K    /    O F F L I N E    /    2.4.2",12,ACCENT,0).setTypeface(Typeface.MONOSPACE);
+        label("N A M A K    /    O F F L I N E    /    2.5.0",12,ACCENT,0).setTypeface(Typeface.MONOSPACE);
         label("NamakASR Live",32,LIGHT,10).setTypeface(Typeface.DEFAULT_BOLD);
         label("English dictation on this device. Words can change until a pause.",16,MUTED,4);
         mic=button("Start dictation",true,v->{
@@ -73,9 +73,9 @@ public final class MainActivity extends Activity {
         save.setVisibility(View.GONE);
         demo=button("Live sample",false,v->start(false));
         choose=button("Choose audio",false,v->startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
-            .setType("audio/*").addCategory(Intent.CATEGORY_OPENABLE),1));
+            .setType("*/*").putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"audio/*","video/*"}).addCategory(Intent.CATEGORY_OPENABLE),1));
         go=button("Transcribe sample",false,v->transcribe());
-        label("Files     MP3 or 16 kHz mono PCM16 WAV",13,MUTED,12);
+        label("Files     audio and video supported by device codecs",13,MUTED,12);
     }
     private void stop(){
         if(streaming){stopped=true;mic.setEnabled(false);status.setText("Finishing…");}
@@ -125,16 +125,17 @@ public final class MainActivity extends Activity {
     private void transcribe(){
         Uri selected=input;busy(false);
         WORKER.execute(()->{
-            File src=new File(getCacheDir(),"input"),dest=new File(getCacheDir(),"transcript.txt");
+            File src=new File(getCacheDir(),"input"),normalized=new File(getCacheDir(),"normalized.wav"),dest=new File(getCacheDir(),"transcript.txt");
             try{
                 dest.delete();
                 copy(selected==null?getAssets().open("train.wav"):getContentResolver().openInputStream(selected),new FileOutputStream(src));
-                String err=runNative(model().getPath(),src.getPath(),dest.getPath(),"");
+                if(selected!=null)MediaInput.normalize(src,normalized);
+                String err=runNative(model().getPath(),(selected==null?src:normalized).getPath(),dest.getPath(),"");
                 if(!err.isEmpty())throw new IOException(err);
                 String text=new String(Files.readAllBytes(dest.toPath()),StandardCharsets.UTF_8).trim();
                 finishText(text.isEmpty()?"No speech detected":"Complete",text);
             }catch(Exception e){finishText("Try again. "+e.getMessage(),"");}
-            finally{src.delete();dest.delete();}
+            finally{src.delete();normalized.delete();dest.delete();}
         });
     }
     private final class Session {

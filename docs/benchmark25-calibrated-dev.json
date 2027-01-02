@@ -1,0 +1,39 @@
+{
+  "dataset": "dev-clean",
+  "clips": 676,
+  "seconds": 4903.52025,
+  "workers": 9,
+  "threads_per_worker": 1,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "corpus_sha256": "6598c0784e9481a94e8a435f04b604154b12e7b7ece14e87c55f027941b5e757",
+  "results": [
+    {
+      "label": "calibrated",
+      "round": 0,
+      "engine_sha256": "b105c4845ab3e93bd0c6d461ca64c819f11047fdfd34b641696b9664f465090d",
+      "model_sha256": "59bb63241eeb96e05971db7469e1b1ca4c4677d7f8d7bb56f90d65a87690d02f",
+      "model_bytes": 39989540,
+      "words": 13773,
+      "edits": 368,
+      "wer_percent": 2.6719,
+      "wall_seconds": 14.499915016000159,
+      "speed_x": 338.17579238148176,
+      "median_ms": 133.0957905,
+      "p95_ms": 595.096333,
+      "startup_and_warm_s": 3.4865717659995425,
+      "sum_worker_rss_KiB": 787192,
+      "output_sha256": "a37535fafc55a1e8d1ecf49809c6cd1818b6a334b89d4a89b19ffc6f3cd1694a"
+    }
+  ]
+}

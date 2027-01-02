@@ -8,16 +8,24 @@ MODEL=ROOT/"models"/NAME
 SIZE=69877120
 DIGEST="b68a86414a20c9c24d809efbc07c9afedf2da2daed280f99a903f99b90097728"
 
+COMPACT=ROOT/"models"/"namakasr-65m.q4"
+COMPACT_SIZE=39989540
+COMPACT_DIGEST="59bb63241eeb96e05971db7469e1b1ca4c4677d7f8d7bb56f90d65a87690d02f"
+
+def model_path():
+    return Path(os.getenv("NAMAKASR_MODEL",str(MODEL)))
+
 def engine_name():
     # Keep the on-disk names tied to the published benchmark checksums.
     selected=os.getenv('NAMAKASR_ENGINE',os.getenv('NAMAKSSR_ENGINE',''))
-    return 'namakssr-engine' if selected in ('namakasr-engine','namakssr-engine') else 'namakssr-avx2'
+    return 'namakasr25-engine' if selected in ('namakasr-engine','namakssr-engine','namakasr25-engine') else 'namakasr25-avx2'
 
-def verify(path):
-    if path.stat().st_size!=SIZE:
+def verify(path,compact=False):
+    size,digest=(COMPACT_SIZE,COMPACT_DIGEST) if compact else (SIZE,DIGEST)
+    if path.stat().st_size!=size:
         raise ValueError("Unexpected file size")
     with path.open("rb") as f:
-        if hashlib.file_digest(f,"sha256").hexdigest()!=DIGEST:
+        if hashlib.file_digest(f,"sha256").hexdigest()!=digest:
             raise ValueError("Model checksum mismatch")
 
 REVISION="1f1511f09d3f33d150595bef6eeb8a079fe3c2cd"
@@ -41,7 +49,23 @@ def install():
     group.add_argument("--file",type=Path,help="Existing local checkpoint")
     group.add_argument("--repo",help="GitHub owner/repository for v2.2.0")
     group.add_argument("--check",action="store_true",help="Verify the installed model offline")
+    parser.add_argument("--compact",action="store_true",help="Install or verify experimental packed checkpoint")
     args=parser.parse_args()
+    if args.compact:
+        if args.check or (COMPACT.exists() and not args.file):
+            verify(COMPACT,True)
+        elif args.file:
+            verify(args.file,True)
+            COMPACT.parent.mkdir(exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=COMPACT.parent) as tmp:
+                out=Path(tmp)/"model"
+                with args.file.open("rb") as source,out.open("wb") as f: copy(source,f)
+                verify(out,True)
+                os.replace(out,COMPACT)
+        else:
+            parser.error("Use --compact --file PATH (see the compact checkpoint instructions)")
+        print("Experimental compact model verified.")
+        return
     if MODEL.exists() or args.check:
         verify(MODEL)
         print("Installed model verified.")

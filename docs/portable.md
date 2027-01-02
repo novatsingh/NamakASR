@@ -18,9 +18,9 @@ See the [workflow](../.github/workflows/native.yml) for the exact build steps. D
 
 [Model terms](../licenses/SpeedASR.txt) · [Project credits](../NOTICE)
 
-## Version 2.4
+## Version 2.5
 
-`native/schedule.py` uses Namak 0.38.0 with `emit --strict --header live_tick` on `src/live.namak`. The exported function has no runtime dependencies. The Linux build regenerates the header and CI checks it for drift. Portable projection uses signed SIMD with a scalar fallback. Windows uses WinMM, macOS uses Audio Queue Services and Android uses AudioRecord. Android's application ID is `org.namak.namakasr.v24`.
+`native/schedule.py` uses Namak 0.41.0 with `emit --strict --header live_tick` on `src/live.namak`. The exported function has no runtime dependencies. The Linux build regenerates the header and CI checks it for drift. Portable projection uses signed SIMD with a scalar fallback. Windows uses WinMM, macOS uses Audio Queue Services and Android uses AudioRecord. Android's application ID is `org.namak.namakasr.v24`.
 
 Desktop CI sends the train recording to the packaged program at real-time cadence. The emulator replays the same audio through the installed JNI path and checks microphone start and stop separately. No physical microphone or speaker is required. The Windows and Mac tests exercise raw PCM input, not a physical capture driver.
 
