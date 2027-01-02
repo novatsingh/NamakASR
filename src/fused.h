@@ -23,10 +23,19 @@ NAMAK512 static __m512 activation16(float *d,const float *x,int n,int left,int t
 #endif
 #ifndef _WIN32
 #include "join.h"
+#include "w4_x86.h"
 // Greedily tile each group of columns, leaving at most three rows for a masked tail.
 static inline void project_tile(Job *a,int col){
  Mat m=a->m;int k=m.k,n=m.n;
+ _Alignas(64) signed char tile[32*1920];
  const signed char*w=(const signed char*)a->model+m.w+col*k;
+ Job local;
+ if(a->group){
+  if(k>1920)fail("Unsupported W4 width");
+  w4_decode512(a,col,tile);
+  if(n-col>=32)w4_decode512(a,col+16,tile+16*k);
+  local=*a;local.tile=tile;local.tile_col=col;a=&local;w=tile;
+ }
  const int*sum=(const int*)wt(a,m.sum)+col;
  const float *s=wt(a,m.s)+col,*bias=wt(a,m.bias)+col;
  int i=0;

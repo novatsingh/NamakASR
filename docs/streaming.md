@@ -40,7 +40,7 @@ The reader checks 20 ms blocks. Approximately half a second of relative quiet af
 ./namakasr --warm first.wav second.wav
 ```
 
-Both commands accept 16 kHz mono PCM16 WAV clips up to 18 seconds. Batch mode distributes files over CPU lanes, shares the checkpoint and returns results in input order. It groups up to 64 clips at a time. Warm mode processes one clip at a time. For longer recordings use `./namakasr recording.wav` or `--live`.
+Both commands accept clips up to 18 seconds. Install FFmpeg for [additional input formats](audio-formats.md). Batch mode distributes files over CPU lanes, shares the checkpoint and returns results in input order. It groups up to 64 clips at a time. Warm mode processes one clip at a time. For longer recordings use `./namakasr recording.wav` or `--live`.
 
 ## Latency check
 

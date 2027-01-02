@@ -1,6 +1,6 @@
 // Packed checkpoint loading. Expand once, then reuse the established INT8 operators.
 // Accept the compact checkpoint selected on the development set.
-#include "compact_layout.h"
+#include "w4.h"
 static uint32_t image_u32(const unsigned char *p){
     return (uint32_t)p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);
 }

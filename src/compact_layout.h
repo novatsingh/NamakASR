@@ -1,3 +1,4 @@
+#pragma once
 /* Matrix dimensions and offsets derived from weights.h. */
 static const Mat compact_matrices[]={
     {128,384,183360,232512,234048,235584},

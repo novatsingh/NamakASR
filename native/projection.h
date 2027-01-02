@@ -62,22 +62,28 @@ static void project(Job *a){
 #endif
     const Mat m=a->m;
     const float *bias=wt(a,m.bias), *scale_w=wt(a,m.s);
-    for(int base=0;base<a->rows;base+=4){
-        int nr=imin(4,a->rows-base);
-        float scales[4];
-        // qx is shared with other layers. Only stage four rows at a time.
-        int8_t bank[4][2432];
-        if(m.k>2432)fail("Unexpected projection width");
-        for(int r=0;r<nr;r++){
-            const float *x=a->x+(base+r)*m.k;
-            float peak=1e-7f;
-            for(int k=0;k<m.k;k++)peak=fmaxf(peak,fabsf(x[k]));
-            scales[r]=peak/63.f;
-            float inv=63.f/peak;
-            for(int k=0;k<m.k;k++)bank[r][k]=(int8_t)nearbyintf(x[k]*inv);
-        }
-        for(int col=0;col<m.n;col+=16){
-            const int8_t *w=(const int8_t*)(a->model+m.w+col*m.k);
+    // Quantize once into the encoder arena, then reuse each decoded output
+    // tile for all the rows in this projection.
+    int8_t *bank=(int8_t*)a->qx;
+    for(int i=0;i<a->rows;i++){
+        const float *x=a->x+i*m.k;
+        float peak=1e-7f;
+        for(int k=0;k<m.k;k++)peak=fmaxf(peak,fabsf(x[k]));
+        a->scale[i]=peak/63.f;
+        float inv=63.f/peak;
+        for(int k=0;k<m.k;k++)bank[i*m.k+k]=(int8_t)nearbyintf(x[k]*inv);
+    }
+    for(int col=0;col<m.n;col+=16){
+        int8_t tile[16*1920];
+        const int8_t *weights;
+        if(a->group){
+            if(m.k>1920)fail("Unsupported W4 width");
+            w4_scalar(a,col,tile);
+            weights=tile;
+        }else weights=(const int8_t*)(a->model+m.w+col*m.k);
+        for(int base=0;base<a->rows;base+=4){
+            int nr=imin(4,a->rows-base);
+            const int8_t *w=weights;
             int sum[4][16]={0};
 #ifdef LANES
             Vec acc[4][16/LANES];
@@ -86,7 +92,7 @@ static void project(Job *a){
                 Vec tile[16/LANES];
                 for(int j=0;j<16/LANES;j++)tile[j]=LOAD(w+j*LANES*4);
                 for(int r=0;r<nr;r++){
-                    int word;memcpy(&word,&bank[r][k],4);
+                    int word;memcpy(&word,bank+(base+r)*m.k+k,4);
                     Vec q=DUP(word);
                     for(int j=0;j<16/LANES;j++)acc[r][j]=ADD(acc[r][j],DOT(tile[j],q));
                 }
@@ -94,14 +100,14 @@ static void project(Job *a){
             memcpy(sum,acc,sizeof sum);
 #else
             for(int k=0;k<m.k;k+=4,w+=64)for(int r=0;r<nr;r++){
-                const int8_t *q=bank[r]+k;
+                const int8_t *q=bank+(base+r)*m.k+k;
                 for(int j=0;j<16;j++)sum[r][j]+=q[0]*w[4*j]+q[1]*w[4*j+1]+q[2]*w[4*j+2]+q[3]*w[4*j+3];
             }
 #endif
             for(int r=0;r<nr;r++){
                 float *y=a->y+(base+r)*m.n+col;
                 for(int j=0;j<16;j++){
-                    float z=bias[col+j]+sum[r][j]*(scale_w[col+j]*scales[r]);
+                    float z=bias[col+j]+sum[r][j]*(scale_w[col+j]*a->scale[base+r]);
                     y[j]=a->u?y[j]+z:z;
                 }
             }

@@ -28,7 +28,7 @@ s=s[:s.index('#if !defined(USE_CUDA)')]+'''
 #include "projection.h"
 static void run(Job a){
  a.model=model;
- if(a.op==LINEAR)project(&a);
+ if(a.op==LINEAR){w4_resolve(&a);project(&a);}
  else compute(&a,0,a.rows);
 }
 '''+s[s.index('static void linear(Mat'):]

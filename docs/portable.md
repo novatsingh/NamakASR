@@ -1,10 +1,10 @@
 # Native NamakASR
 
-The portable engine uses the same 65M Q8 checkpoint, English feature extraction, encoder structure, vocabulary and beam search as the main engine. It consumes one audio stream at a time and uses a portable signed dot product. Long audio is split at quiet boundaries. The Linux performance measurements in the main README apply only to the optimized engine.
+The portable engine uses the 65M blocked W4 checkpoint, English feature extraction, encoder structure, vocabulary and beam search as the main engine. It consumes one audio stream at a time and uses a portable signed dot product. Long audio is split at quiet boundaries. The Linux performance measurements in the main README apply only to the optimized engine.
 
 ## Build
 
-From the repository root use Python 3.11+ to run one of the commands below. Setup downloads and verifies the same model as the Linux build.
+From the repository root use Python 3.11+ to run one of the commands below. Run `python3 model.py --compact` before building, or generate the image via `make compact` on Linux. The platform builds verify the SHA-256 before packaging.
 
 | Host | Build |
 | --- | --- |
@@ -18,7 +18,7 @@ See the [workflow](../.github/workflows/native.yml) for the exact build steps. D
 
 [Model terms](../licenses/SpeedASR.txt) · [Project credits](../NOTICE)
 
-## Version 2.5
+## Version 2.6
 
 `native/schedule.py` uses Namak 0.41.0 with `emit --strict --header live_tick` on `src/live.namak`. The exported function has no runtime dependencies. The Linux build regenerates the header and CI checks it for drift. Portable projection uses signed SIMD with a scalar fallback. Windows uses WinMM, macOS uses Audio Queue Services and Android uses AudioRecord. Android's application ID is `org.namak.namakasr.v24`.
 

@@ -32,6 +32,7 @@ static float dot(const float *a,const float *b,int n){
     return total;
 }
 #include "ops.h"
+#include "w4.h"
 #include "rows.inc"
 #include "features.h"
 #include "encoder.inc"
@@ -48,13 +49,16 @@ static void load_model(const char *path){
     if(weights)return;
     FILE *file=fopen(path,"rb");
     if(!file)fail("Cannot open model checkpoint");
-    unsigned char *data=mem(model_bytes);
+    unsigned char *data=NULL;
+    size_t bytes=model_bytes;
     int ok=0;
     uint32_t expected=expected_crc;
     if(fseek(file,0,SEEK_END)==0){
         long size=ftell(file);
         rewind(file);
-        if(size==model_bytes)ok=fread(data,1,model_bytes,file)==model_bytes && fgetc(file)==EOF;
+        if(size==W4_BYTES){bytes=W4_BYTES;expected=W4_CRC;}
+        data=mem(bytes);
+        if(size==model_bytes || size==W4_BYTES)ok=fread(data,1,bytes,file)==bytes && fgetc(file)==EOF;
         else if(size>0 && size<model_bytes)ok=expand_image(file,data,&expected);
     }
     fclose(file);
@@ -64,8 +68,9 @@ static void load_model(const char *path){
         for(int b=0;b<8;b++)c=(c>>1)^((c&1)?0xedb88320u:0);
         lut[j]=c;
     }
-    if(ok)for(int i=0;i<model_bytes;i++)sum=lut[(sum^data[i])&255]^(sum>>8);
+    if(ok)for(size_t i=0;i<bytes;i++)sum=lut[(sum^data[i])&255]^(sum>>8);
     if(!ok || ~sum!=expected){ free(data); fail("Model checksum failed"); }
+    if(bytes==W4_BYTES)w4_init();
     weights=data;
     init_lut(); fbank_init(); init_encoder();
 }

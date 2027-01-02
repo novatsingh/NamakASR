@@ -4,7 +4,7 @@ static signed char packed[512*512] __attribute__((aligned(64)));
 static int correction[512];
 static float js[512],jb[512];
 static void pack_joiner(void){
- const float *w=(float*)(weights+head[0]),*b=(float*)(weights+head[1]);
+ const float *w=(float*)(weights+image_offset(head[0])),*b=(float*)(weights+image_offset(head[1]));
  for(int i=0;i<500;i++){
   const float *row=w+512*i;float peak=1e-10f;
   for(int j=0;j<512;j++)peak=fmaxf(peak,fabsf(row[j]));

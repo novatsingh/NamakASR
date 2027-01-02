@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.0
+
+- Run the calibrated compact model from a blocked 4-bit image, sharing read-only model pages between Linux workers.
+- Add AVX2 and AVX-512 tile decoders, a portable implementation, and exhaustive tile comparisons.
+- Retain the original Q8 and 2.5 readers. Package the new compact model for the native apps.
+- Report proportional memory, resident memory, transcript digests and timing in the four-way CPU comparison.
+
 ## 2.5.0
 
 - Pin Namak 0.41 for Linux code generation and native live scheduling.

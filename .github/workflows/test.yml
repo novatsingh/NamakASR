@@ -30,7 +30,7 @@ jobs:
           git diff --exit-code -- native/schedule.h
           if grep -qw avx2 /proc/cpuinfo; then
             NAMAKSSR_COMPAT=1 make test
-            python3 bench/check.py bin/namakasr25-avx2
+            python3 bench/check.py bin/namakasr26-avx2
             NAMAKASR_COMPAT=1 python3 test_media.py
           fi
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -40,10 +40,11 @@ jobs:
         shell: bash
         run: |
           python3 -m pip install --only-binary=:all: numpy==2.3.5
-          OPENBLAS_NUM_THREADS=1 python3 tools/pack25.py models/namakssr-65m.q8 models/namakasr-65m.q4 --stats tools/data/dev-clean-activation-moments.bin.gz
-          python3 model.py --compact --check
-          python3 tools/package_compact.py models/namakasr-65m.q4 "$RUNNER_TEMP/NamakASR-compact.tar.gz"
+          make compact
+          python3 tools/package_compact.py models/namakasr-65m-v2.q4 "$RUNNER_TEMP/NamakASR-compact.tar.gz"
           if grep -qw avx2 /proc/cpuinfo; then
-            NAMAKASR_COMPAT=1 NAMAKASR_MODEL="$PWD/models/namakasr-65m.q4" ./namakasr --demo > "$RUNNER_TEMP/compact.txt"
-            diff -u examples/train.txt "$RUNNER_TEMP/compact.txt"
+            gcc -std=gnu11 -O3 -ffast-math -march=x86-64-v3 -iquote src native/test_w4.c -lm -o "$RUNNER_TEMP/test_w4"
+            "$RUNNER_TEMP/test_w4" models/namakasr-65m.q4 models/namakasr-65m-v2.q4
+            NAMAKASR_COMPAT=1 NAMAKASR_MODEL="$PWD/models/namakasr-65m-v2.q4" make test
+            NAMAKASR_COMPAT=1 python3 test_w4.py
           fi

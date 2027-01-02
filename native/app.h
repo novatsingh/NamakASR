@@ -71,8 +71,8 @@ static int stream_pcm(void){
 }
 int main(int argc,char **argv){
     const char *model=getenv("NAMAKASR_MODEL");
-    if(!model||!*model)model="namakssr-65m.q8";
-    if(argc==2&&!strcmp(argv[1],"--version")){puts("NamakASR 2.5.0 Live");return 0;}
+    if(!model||!*model)model="namakasr-65m-v2.q4";
+    if(argc==2&&!strcmp(argv[1],"--version")){puts("NamakASR 2.6.0 Live");return 0;}
     if(argc==2&&(!strcmp(argv[1],"--live")||!strcmp(argv[1],"--mic"))){
         if(setjmp(recover)){fprintf(stderr,"%s\n",reason);return 1;}
         load_model(model);live_reset();

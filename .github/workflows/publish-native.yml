@@ -62,16 +62,15 @@ jobs:
           cp models/namakssr-65m.q8 "$RUNNER_TEMP/$name/models/"
           tar -czf "release/$name-Linux-x64.tar.gz" -C "$RUNNER_TEMP" "$name"
           tar -tzf "release/$name-Linux-x64.tar.gz" > "$RUNNER_TEMP/contents"
-          grep -Fx "$name/bin/namakasr25-engine" "$RUNNER_TEMP/contents"
-          python3 -m pip install --only-binary=:all: numpy==2.3.5
-          OPENBLAS_NUM_THREADS=1 python3 tools/pack25.py models/namakssr-65m.q8 release/namakasr-65m.q4 --stats tools/data/dev-clean-activation-moments.bin.gz
-          python3 model.py --compact --file release/namakasr-65m.q4
-          python3 tools/package_compact.py release/namakasr-65m.q4 "release/$name-Linux-x64-Compact.tar.gz"
+          grep -Fx "$name/bin/namakasr26-engine" "$RUNNER_TEMP/contents"
       - name: Download exactly the three tested packages
         if: steps.gate.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh run download "$SOURCE_RUN" -n compact-model -D release
+          python3 model.py --compact --file release/namakasr-65m-v2.q4
+          python3 tools/package_compact.py release/namakasr-65m-v2.q4 "release/NamakASR-$(cat VERSION)-Linux-x64-Compact.tar.gz"
           for os in android windows mac; do
             gh run download "$SOURCE_RUN" -n "app-$os" -D release
           done

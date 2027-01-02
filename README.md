@@ -1,4 +1,4 @@
-# NamakASR 2.5.0 Live
+# NamakASR 2.6.0 Live
 
 NamakASR transcribes English speech on your device. It runs the quantized **SpeedASR 65M** checkpoint. This project builds the inference engine, segmentation, scheduling and apps around that model. The original model weights were trained upstream.
 
@@ -8,7 +8,7 @@ In the audiobook sample the reader says “wending their way.” On Linux, the r
 
 ## Quick start
 
-Download the [latest package for your device](https://github.com/novatsingh/NamakASR/releases/latest). Extract the entire folder. The model is included.
+Download the [package for your device](https://github.com/novatsingh/NamakASR/releases/latest) and extract the entire folder. Choose **Linux x64 Compact** for the blocked 4-bit model. The larger Linux archive includes Q8 and the source tree. Windows, macOS and Android packages include the compact checkpoint.
 
 | Device | Dictate | Transcribe a file |
 | --- | --- | --- |
@@ -38,9 +38,11 @@ make setup
 
 In a live application, replace the open draft on each update. Append it to the transcript only when `final` is true. File playback through the CLI runs as fast as the CPU allows. See [the event format, batch mode and microphone setup](docs/streaming.md).
 
-## Benchmark and smaller checkpoint
+## Benchmark
 
-The default remains the verified 69.88 MB Q8 checkpoint. An experimental 39.99 MB activation-calibrated packed checkpoint is available separately: it expands to INT8 in memory and is not presented as lossless. The compact Linux download was 38.06 MB. On 2,620 test-clean clips the calibrated Q4 checkpoint scored 2.5591% WER versus 2.5987% for Q8, but paired nine-worker throughput was 368.55x versus 406.47x. See [2.5 accuracy, speed, size and reproduction](docs/benchmark25.md).
+The 2.6 compact engine transcribed 5.4 hours of LibriSpeech test-clean in 48.37 seconds with nine warm workers (402.14× real time). All 2,620 transcripts matched 2.5 Compact byte for byte. Combined proportional memory fell from 769.2 to 207.6 MiB, a 73.0% reduction. Throughput fell short of the 700× target.
+
+The Linux Compact download is approximately 38.12 MB compressed. The blocked checkpoint is 39,989,248 bytes. [See the four-way benchmark, latency, memory and reproduction steps](docs/benchmark26.md). For offline installation or regeneration see [model files](models/README.md).
 
 ## Historical live latency (2.4.2)
 

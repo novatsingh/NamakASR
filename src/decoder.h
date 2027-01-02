@@ -16,13 +16,13 @@ static void predict(Hyp *a){
  if(slot->valid&&!memcmp(ids,slot->ids,sizeof slot->ids)){
   memcpy(a->p,slot->projection,sizeof a->p);return;
  }
- float v[512];const float *e=(float*)(weights+embed[0]),*cw=(float*)(weights+dconv[0]);
+ float v[512];const float *e=(float*)(weights+image_offset(embed[0])),*cw=(float*)(weights+image_offset(dconv[0]));
  const int *prefix=a->ids+a->n;
  for(int j=0;j<512;j++){
   float s=0;for(int z=0;z<4;z++)for(int k=0;k<3;k++)if(prefix[k]>=0)s+=cw[(j*4+z)*3+k]*e[prefix[k]*512+(j/4)*4+z];
   v[j]=fmaxf(s,0);
  }
- const float *w=(float*)(weights+proj[0]),*b=(float*)(weights+proj[1]);
+ const float *w=(float*)(weights+image_offset(proj[0])),*b=(float*)(weights+image_offset(proj[1]));
  for(int j=0;j<512;j++)a->p[j]=dot(v,w+j*512,512)+b[j];
  memcpy(slot->ids,ids,sizeof slot->ids);
  memcpy(slot->projection,a->p,sizeof a->p);
@@ -59,7 +59,7 @@ static void search(float *enc,int frames,char *text,int beam_size){
  if(frames>MAX_STEPS)fail("Encoder frame overflow");
  Hyp sets[2][MAX_BEAM]={0},*h=sets[0],*next=sets[1];
  h[0].ids[0]=h[0].ids[1]=-1;predict(h);
- const float *w=(float*)(weights+head[0]),*bias=(float*)(weights+head[1]);
+ const float *w=(float*)(weights+image_offset(head[0])),*bias=(float*)(weights+image_offset(head[1]));
  int count=1;
  for(int i=0;i<frames;i++){
   Pick top[MAX_BEAM];for(int b=0;b<beam_size;b++)top[b]=(Pick){0,0,-1e30f};
@@ -113,7 +113,7 @@ static void search(float *enc,int frames,char *text,int beam_size){
  token_count=h[b].n;path_cost=-h[b].score/(float)(h[b].n+3);
  char raw[MAX_STEPS*64+1],*s=raw;
  for(int i=0;i<h[b].n;i++){
-  char *token=(char*)(weights+vocab+64*h[b].ids[i+3]);size_t len=strnlen(token,63);
+  char *token=(char*)(weights+image_offset(vocab)+64*h[b].ids[i+3]);size_t len=strnlen(token,63);
   memcpy(s,token,len);s+=len;
  }
  *s=0;restore(raw,text);

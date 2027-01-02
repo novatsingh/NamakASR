@@ -7,25 +7,25 @@ on:
 permissions:
   contents: read
 jobs:
-  objects:
+  compact:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with: {persist-credentials: false}
-      - name: Lower the portable voice to native objects
-        if: hashFiles('namaktts.py') != ''
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y llvm-19
-          python3 native/build.py objects
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: hashFiles('namaktts.py') != ''
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          name: voice-objects
-          path: build/objects/*.o
+          python-version: '3.12'
+      - name: Generate the verified W4 image once for all platforms
+        run: |
+          python3 -m pip install --only-binary=:all: numpy==2.3.5
+          make compact
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compact-model
+          path: models/namakasr-65m-v2.q4
           if-no-files-found: error
   desktop:
-    needs: objects
+    needs: compact
     strategy:
       fail-fast: false
       matrix:
@@ -43,10 +43,9 @@ jobs:
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        if: hashFiles('namaktts.py') != ''
         with:
-          name: voice-objects
-          path: build/objects
+          name: compact-model
+          path: models
       - name: Compile and test native executable
         run: python native/build.py ${{ matrix.target }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -55,17 +54,16 @@ jobs:
           path: dist/*.zip
           if-no-files-found: error
   android:
-    needs: objects
+    needs: compact
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with: {persist-credentials: false}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        if: hashFiles('namaktts.py') != ''
         with:
-          name: voice-objects
-          path: build/objects
+          name: compact-model
+          path: models
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         with:
           distribution: temurin

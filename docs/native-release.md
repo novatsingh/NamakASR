@@ -1,7 +1,9 @@
-# NamakASR 2.5.0 Live
+# NamakASR 2.6.0 Live
 
-Linux code generation and the portable live scheduler use Namak 0.41. Desktop support for additional file formats requires FFmpeg on PATH; Android uses installed media codecs. The default SpeedASR Q8 checkpoint is unchanged. The experimental 39.99 MB activation-calibrated Q4 checkpoint is a separate asset, not a lossless substitute; The tested Linux compact package is 38.06 MB compressed; FFmpeg is a separate dependency. The compact model reduced WER from 2.5987% to 2.5591% on LibriSpeech test-clean, but had lower nine-worker throughput in a same-host comparison. See the benchmark in the repository.
+The 2.6 compact engine transcribed 5.4 hours of LibriSpeech test-clean in 48.37 seconds with nine warm workers (402.14× real time). All 2,620 transcripts matched 2.5 Compact byte for byte. Combined proportional memory fell from 769.2 to 207.6 MiB, a 73.0% reduction. Throughput fell short of the 700× target.
 
-Extract the complete archive. Windows and macOS users can open the Live launcher and press Enter to stop. On Android choose Start dictation. The APK uses a temporary test key; save transcripts before uninstalling an older preview.
+Choose the Linux Compact archive for W4, or the larger Linux source archive for Q8. Both support the older checkpoint formats. Windows, macOS and Android apps ship with the compact model. Desktop decoding beyond native WAV and MPEG-1 MP3 requires FFmpeg on PATH. Android uses installed system codecs.
 
-On Linux run `./namakasr --demo`. Use `./namakasr examples/bells.mp3` for the audiobook example and `./namakasr --live examples/train.wav` for draft and final events.
+Extract the full desktop archive. On Linux run `./namakasr --demo`. On Windows or macOS open the Live launcher. Android previews use temporary signing keys. Save transcripts before uninstalling an older preview.
+
+[Benchmark and limitations](https://github.com/novatsingh/NamakASR/blob/v2.6.0/docs/benchmark26.md)

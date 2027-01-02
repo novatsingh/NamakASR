@@ -6,7 +6,7 @@ os.chdir(root)
 title = 'NamakASR'
 exe = title.lower()
 ver = Path('VERSION').read_text().strip()
-models = [Path('models/namakssr-65m.q8')]
+models = [Path('models/namakasr-65m-v2.q4')]
 sample = Path('examples/train.wav')
 target=sys.argv[1]
 build=Path('build')/target
@@ -21,7 +21,7 @@ def packdata(folder):
     for p in [*models,sample]:sh.copy(p,folder)
     for p in ['LICENSE', 'NOTICE', 'licenses/SpeedASR.txt', 'LICENSES.txt']:
         sh.copy(p, folder / Path(p).name)
-run(sys.executable, 'model.py')
+run(sys.executable, 'model.py', '--compact', '--check')
 run(sys.executable, 'native/schedule.py')
 run(sys.executable, 'native/prepare.py', build)
 def compile_app(cc,tag,out,flags):

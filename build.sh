@@ -15,10 +15,10 @@ python3 "$compiler" emit --strict src/plan.namak > "$dir/plan.c"
 echo 'int namakasr_plan(int n,int original){return (int)fn_pieces(n,original);} int namakasr_cut(int n,int f,int q){return (int)fn_clamp_cut(n,f,q);}' >> "$dir/plan.c"
 gcc -O3 -std=gnu11 -Dmain=planner_example -c "$dir/plan.c" -o "$dir/plan.o"
 mkdir -p bin
-target=bin/namakasr25-engine
+target=bin/namakasr26-engine
 flags=(-march=znver4 -mprefer-vector-width=512)
 case "${1:-}" in
-  --compat) flags=(-march=x86-64-v3 -DNAMAK_COMPAT); target=bin/namakasr25-avx2 ;;
+  --compat) flags=(-march=x86-64-v3 -DNAMAK_COMPAT); target=bin/namakasr26-avx2 ;;
   "") ;;
   *) echo "Usage: bash build.sh [--compat]" >&2; exit 2 ;;
 esac

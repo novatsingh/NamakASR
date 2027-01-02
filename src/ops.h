@@ -2,7 +2,7 @@
 // into the immutable model. The CUDA driver passes this POD by value.
 enum {C2, DW2, TRANS, NORM, ADD, ACT, SWAPDIM, DOWN, UP, COPYROW, POS, SCORE, SOFT, MIX, GATE, DW1, BYPASS, NONLIN, ZHEAD, REDUCE, LINEAR, QUANT};
 typedef struct {int k,n,w,s,sum,bias;} Mat;
-typedef struct {int op,rows,n,t,b,c,h,k,u,v;float *x,*y,*z,*r;unsigned char *model;Mat m;unsigned char *qx;float *scale;} Job;
+typedef struct {int op,rows,n,t,b,c,h,k,u,v;float *x,*y,*z,*r;unsigned char *model;Mat m;unsigned char *qx;float *scale;int group;const signed char *tile;int tile_col;} Job;
 #ifdef __CUDACC__
 #define HD __device__ __forceinline__
 #else

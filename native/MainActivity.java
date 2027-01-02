@@ -113,7 +113,7 @@ public final class MainActivity extends Activity {
         }
     }
     private File model()throws IOException{
-        String name="namakssr-65m.q8";
+        String name="namakasr-65m-v2.q4";
         File file=new File(getFilesDir(),name);
         if(!file.exists()){
             File temp=new File(getFilesDir(),name+".tmp");

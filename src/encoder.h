@@ -13,7 +13,7 @@ static float *limits, *active_limits;
 #else
 #define device_alloc(n) mem(n)
 #endif
-#define W(o) ((float*)(model+(o)))
+#define W(o) ((float*)(model+image_offset(o)))
 #if !defined(USE_CUDA) && !defined(_WIN32)
 #include "scores.h"
 #endif
@@ -65,6 +65,7 @@ static void shared(Job a){
 }
 static void run(Job a){
  a.model=model;
+ if(a.op==LINEAR)w4_resolve(&a);
  if(intra&&vnni==1&&(a.op==LINEAR||a.op==C2||a.op==MIX||a.op==SCORE||a.rows*a.n>=20000)){shared(a);return;}
 #ifdef USE_CUDA
  if(a.op==SCORE || a.op==GATE)a.r=active_limits;
@@ -82,6 +83,7 @@ static void run(Job a){
 #ifndef _WIN32
   if(vnni==1){qpacked(&a);return;}
 #endif
+  if(a.group){w4_avx2(&a);return;}
   team(vnni==1?q512:(vnni==2?qintel:q256),&a,(a.rows+tile-1)/tile*(a.m.n/16),(long long)a.rows*a.m.n*a.m.k>450000);
  }else if(!fastop(&a))team(compute,&a,a.rows,a.rows*a.n>=18000||a.op==MIX||a.op==C2||a.op==DW2);
 #endif

@@ -1,8 +1,9 @@
 """Offline smoke test on a compatible CPU."""
 import json,subprocess,sys
 from pathlib import Path
-from model import ROOT,MODEL,verify
-verify(MODEL)
+from model import ROOT,COMPACT_SIZE,model_path,verify
+checkpoint=model_path()
+verify(checkpoint,checkpoint.stat().st_size==COMPACT_SIZE)
 for cli_name in ('namakasr','namakssr'):
     output=subprocess.check_output([ROOT/cli_name,'--help'],text=True)
     assert output.startswith('Usage: ./namakasr ')

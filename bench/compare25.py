@@ -93,9 +93,13 @@ def score(directory, entries, workers, limit=0, rounds=1):
                     for rows in pool.map(consume,procs):
                         texts.update(rows)
                 elapsed=time.perf_counter()-start
-                rss = 0
+                rss = peak = pss = 0
                 for p in procs:
-                    rss += int(next(x.split()[1] for x in Path(f"/proc/{p.pid}/status").read_text().splitlines() if x.startswith("VmRSS:")))
+                    stats = Path(f"/proc/{p.pid}/status").read_text().splitlines()
+                    rss += int(next(x.split()[1] for x in stats if x.startswith("VmRSS:")))
+                    peak += int(next(x.split()[1] for x in stats if x.startswith("VmHWM:")))
+                    rollup = Path(f"/proc/{p.pid}/smaps_rollup").read_text().splitlines()
+                    pss += int(next(x.split()[1] for x in rollup if x.startswith("Pss:")))
             finally:
                 for p in procs:
                     p.stdin.close()
@@ -115,7 +119,7 @@ def score(directory, entries, workers, limit=0, rounds=1):
                      model_bytes=Path(model).stat().st_size,words=words,edits=edits,
                      wer_percent=round(100*edits/words,4),wall_seconds=elapsed,speed_x=duration/elapsed,
                      median_ms=statistics.median(times),p95_ms=times[math.ceil(.95*len(times))-1],
-                     startup_and_warm_s=startup,sum_worker_rss_KiB=rss,output_sha256=hyp.hexdigest())
+                     startup_and_warm_s=startup,sum_worker_rss_KiB=rss,sum_worker_peak_rss_KiB=peak,sum_worker_pss_KiB=pss,output_sha256=hyp.hexdigest())
             print(json.dumps(row),flush=True)
             results.append(row)
     return dict(dataset=directory.name,clips=len(inputs),seconds=duration,workers=workers,

@@ -13,6 +13,11 @@ static void project_scalar(Job *a){
         for(int k=0;k<m.k;k++)q[k]=(int8_t)nearbyintf(x[k]*inv);
         for(int col=0;col<m.n;col+=16){
             const int8_t *w=(const int8_t*)(a->model+m.w+col*m.k);
+            int8_t tile[16*1920];
+            if(a->group){
+                if(m.k>1920)fail("Unsupported W4 width");
+                w4_scalar(a,col,tile);w=tile;
+            }
             int sum[16]={0};
             for(int k=0;k<m.k;k+=4,w+=64){
                 for(int j=0;j<16;j++){

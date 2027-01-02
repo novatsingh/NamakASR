@@ -32,7 +32,7 @@ VNNI_ATTR static void q512(void *ctx,int l,int r){
  const Job *a=ctx;Mat m=a->m;const int k=m.k,n=m.n;
  for(int i=l;i<r;i++){
   int row=i/(n/16)*8,col=i%(n/16)*16;
-  const int *p=(const int*)(a->model+m.w+col*k);
+  const int *p=a->tile?(const int*)(a->tile+(col-a->tile_col)*k):(const int*)(a->model+m.w+col*k);
   __m512i corr=_mm512_mullo_epi32(_mm512_set1_epi32(-127),_mm512_loadu_si512(wt(a,m.sum)+col));
   __m512i v[8];for(int j=0;j<8;j++)v[j]=corr;
   int lim=imin(a->rows-row,8);
@@ -57,7 +57,7 @@ static void q256(void *ctx,int l,int r){
  const Job *a=ctx;Mat m=a->m;int k=m.k,n=m.n;
  for(int i=l;i<r;i++){
   int row=i/(n/16)*4,col=i%(n/16)*16;
-  const int *p=(const int*)(a->model+m.w+col*k);
+  const int *p=a->tile?(const int*)(a->tile+(col-a->tile_col)*k):(const int*)(a->model+m.w+col*k);
   __m256i v[4][2],one=_mm256_set1_epi16(1);
   for(int b=0;b<2;b++){
    __m256i corr=_mm256_mullo_epi32(_mm256_set1_epi32(-63),_mm256_loadu_si256((__m256i*)(wt(a,m.sum)+col+b*8)));
@@ -87,7 +87,7 @@ __attribute__((target("avxvnni"))) static void qintel(void *ctx,int l,int r){
  const Job *a=ctx;Mat m=a->m;int k=m.k,n=m.n;
  for(int i=l;i<r;i++){
   int row=i/(n/16)*4,col=i%(n/16)*16;
-  const int *p=(const int*)(a->model+m.w+col*k);
+  const int *p=a->tile?(const int*)(a->tile+(col-a->tile_col)*k):(const int*)(a->model+m.w+col*k);
   __m256i v[4][2];
   for(int b=0;b<2;b++){
    __m256i corr=_mm256_mullo_epi32(_mm256_set1_epi32(-127),_mm256_loadu_si256((__m256i*)(wt(a,m.sum)+col+b*8)));

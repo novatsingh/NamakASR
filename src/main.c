@@ -64,6 +64,7 @@ static void start_lane_pool(void);
 static LOCAL int intra;
 #include "pool.h"
 #include "ops.h"
+#include "w4.h"
 #include "cpu.h"
 #ifndef USE_CUDA
 #include "fused.h"
@@ -82,8 +83,11 @@ static void init(FILE *f){
  struct stat st;
  if(fstat(fileno(f),&st))fail("Cannot stat checkpoint");
  uint32_t crc=expected_crc;
- if(st.st_size==model_bytes){
-  weights=mmap(NULL,model_bytes,PROT_READ,MAP_PRIVATE,fileno(f),0);
+ size_t map_bytes=model_bytes;
+ if(st.st_size==model_bytes || st.st_size==W4_BYTES){
+  map_bytes=st.st_size;
+  if(map_bytes==W4_BYTES){crc=W4_CRC;w4_init();}
+  weights=mmap(NULL,map_bytes,PROT_READ,MAP_PRIVATE,fileno(f),0);
   if(weights==MAP_FAILED){fclose(f);fail("Cannot map checkpoint");}
  }else if(st.st_size>16&&st.st_size<40000000){
   weights=mmap(NULL,model_bytes,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
@@ -91,7 +95,7 @@ static void init(FILE *f){
   if(mprotect(weights,model_bytes,PROT_READ)){fclose(f);fail("Cannot protect checkpoint");}
  }else{fclose(f);fail("Invalid checkpoint length");}
  fclose(f);
- if(libdeflate_crc32(0,weights,model_bytes)!=crc)fail("Bad checkpoint");
+ if(libdeflate_crc32(0,weights,map_bytes)!=crc)fail("Bad checkpoint");
  pack_joiner();
  init_lut();
 #ifdef USE_CUDA
@@ -166,7 +170,7 @@ static void serve(void){
  }
 }
 int ENTRY(int argc,PathChar **argv){
- if(argc==2&&MATCH(argv[1],"--version")){puts("NamakASR 2.5.0 | Namak 0.41.0 | " BACKEND " | SpeedASR 65M Q8");return 0;}
+ if(argc==2&&MATCH(argv[1],"--version")){puts("NamakASR 2.6.0 | Namak 0.41.0 | " BACKEND " | SpeedASR 65M W4A8 / Q8");return 0;}
  if(argc!=3&&argc!=4)fail("Usage: ENGINE MODEL [--greedy] FILE.wav or FILE.mp3");
  if(argc==4){if(!MATCH(argv[2],"--greedy"))fail("Unknown option");beam_size=1;}
  double cold=now();
